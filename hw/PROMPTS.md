@@ -34,3 +34,42 @@ RULES
 
 SELF-CHECK before finishing, and put the results in your final report: story count & every story has priority + role from the 3 roles; BR count = 16; list of numeric rules each with 3 edges; NFR count and the SLO/quality numbers you used next to their source line in the problem file; Mermaid blocks count = 4 (and their types); G3/G4/G5/G6 each covered in DESIGN; 5 web-requirement parts present; 3 bugs. Keep the final report under 200 words.
 ```
+
+## D2 · Test Plan
+
+```text
+Write the D2 Test Plan (in Thai, same style as the course docs) for course homework problem 3 InvoiceFlow (Track B).
+
+Write ONLY: D:/chanwanich/cwn-id21/repos/cwn-id21-track-b/hw/test/TEST-PLAN.md
+Then APPEND (do not rewrite existing content) a section "## D2 · Test Plan" containing this exact prompt text verbatim to D:/chanwanich/cwn-id21/repos/cwn-id21-track-b/hw/PROMPTS.md. Do not touch other files. Do not run git.
+
+READ
+- D:/chanwanich/cwn-id21/repos/cwn-id21-track-b/hw/docs/REQUIREMENTS.md (every FR and BR id), USER-STORIES.md, DESIGN.md (pages, data-testid, test accounts, test API), TEST-DATA.md (edge data in mock filename format n<net_c>_v<vat_c>_g<gross_c>_m<M>)
+- D:/chanwanich/Teaching_CWN2026/05_Final_Homework/problems/03_invoiceflow.md §9 "Test Case ขั้นต่ำเฉพาะข้อ" (16 minimum TCs; every one must appear, keep their ids/intent)
+- D:/chanwanich/Teaching_CWN2026/05_Final_Homework/README.md lines 436–445 (Phase D), 725–850 (web requirements; §5 lists what the instructor's V suite checks), 965–978 (rubric D1–D5)
+
+REQUIREMENTS FOR THE FILE (rubric D2a–D2d)
+- ≥ 30 Test Cases with ids `TC-…` (aim 40–50). Each: id, title, linked requirement ids (FR/BR/US), preconditions (account/role, mode AI_MODE=mock), steps (Playwright-automatable: page, data-testid, input file names in mock format), expected result (exact status / HTTP code / header value / number), priority.
+- Include every minimum TC from the problem file §9, marked as such.
+- Cover the global rules G1–G12 at their edge values (e.g. G1 30/31/0, G2 5 MiB exactly and +1 byte, G3 5/6, G4 urgent streak 3/4, G5 fail 2 then success / fail 3 → ERROR via test API, G6 P+n 199/200/201 with Retry-After: 60, G8 9/10/11 chars, G9 rounding & NA, G10 below/at/above threshold, G11 CSV header order, G12 role permissions) and every R1–R4 edge from TEST-DATA.md.
+- Traceability table: every FR and every BR id in REQUIREMENTS.md → ≥ 1 TC. Add a check line stating counts (FR covered x/x, BR covered 16/16).
+- Exit Criteria: ≥ 2 numeric conditions (e.g. pass rate, zero failing Must-priority TCs, every TC has a GIF).
+- Each TC must name the GIF file it will produce: evidence/gif/TC-<id>.gif.
+- Note at top: plan written before the web exists; ids of data-testid follow DESIGN.md.
+
+SELF-CHECK by script before finishing and report (≤ 150 words): TC count, minimum-TC ids present, FR x/x and BR 16/16 coverage, number of numeric exit criteria.
+```
+
+## B1–B2 · แตกบล็อก · DAG · Gantt
+
+ใช้สกิล `dag-planner` ใน container `multi-account` (บัญชียังไม่ล็อกอิน จึงวางแผนด้วยโควตาสมมติ)
+
+```bash
+D=/root/ai-accounts/.Claude/shared/skills/dag-planner/scripts/dagplan.py
+python3 $D doctor
+python3 $D dag invoiceflow --blocks invoiceflow/blocks.json
+python3 $D plan invoiceflow --accounts yolo1:80,yolo2:80,cyolo1:80
+python3 $D plan invoiceflow-whatif --accounts yolo1:5,yolo2:80,cyolo1:80   # What-if: yolo1 โควตาหมด
+```
+
+`blocks.json` 12 บล็อกเขียนจาก `docs/REQUIREMENTS.md` และ `docs/DESIGN.md` ตามกติกาแตกบล็อกของ `dag-planner` (บล็อกแรก = โครงโปรเจกต์ · บล็อกสุดท้าย = รวม + ทดสอบ `exclusive`)
