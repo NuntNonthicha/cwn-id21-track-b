@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+*storage*state*.json
+node_modules/
+.next/
+hidden_eval/
+*.pt
+*.safetensors
+adapter.tar.gz
