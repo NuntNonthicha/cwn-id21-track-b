@@ -8,3 +8,5 @@ hidden_eval/
 *.pt
 *.safetensors
 adapter.tar.gz
+*storageState*.json
+.auth/
