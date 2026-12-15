@@ -67,7 +67,7 @@
       "difficulty": 2,
       "output": "mock-ai/server.mjs",
       "done": "mock-ai ตอบ /v1/chat/completions (stream และไม่ stream) พร้อม logprobs จากชื่อไฟล์ n<net_c>_v<vat_c>_g<gross_c>_m<M> (g0 = gross null · ชื่อแบบอื่น = n10000_v700_g10700_m0 · conf_pct 90) · NGINX least_conn + proxy_buffering off ตรวจ API key แนบ X-Upstream/X-Request-Id เขียนล็อกตาม log_format ของ README",
-      "detail": "รูปแบบจำลองในหัวข้อ 4 ของ /workspace/course/05_Final_Homework/problems/03_invoiceflow.md · log_format ตาม /workspace/course/05_Final_Homework/README.md หัวข้อ 'รูปแบบล็อก NGINX'",
+      "detail": "รูปแบบจำลองในหัวข้อ 4 ของ /workspace/course/05_Final_Homework/problems/03_invoiceflow.md · log_format ตาม /workspace/course/05_Final_Homework/README.md หัวข้อ 'รูปแบบล็อก NGINX' · [กติกา T0 15 ธ.ค.] NGINX ≥ 1.18 · ใส่ client_max_body_size 32m; · nginx.conf ที่ commit ห้ามมี API key จริง (ใช้ตัวแทนแล้วแทนค่าตอนเปิดเครื่อง) · x_upstream อาจมีหลายที่อยู่คั่นด้วยจุลภาค ให้ parser รองรับ · แทร็ก B ต้องมี proxy_next_upstream error timeout non_idempotent;",
       "exclusive": false
     },
     {
@@ -131,7 +131,7 @@
       "worker": "yolo",
       "max_rounds": 3,
       "done": "สคริปต์โหลด katanaml-org/invoices-donut-data-v1 · split.json train 425 / val 50 ไม่แตะ split test · LoRA บน Qwen/Qwen3-VL-2B-Instruct seed จาก NONCE · image_size เดียวทั้งเทรน/วัด/serving · หยุดเองก่อน 40 นาที · เขียน train-log.csv val-log.csv (ts_utc, tag) curves.png model-card.json train-config.json DATA-CARD.md · adapter.tar.gz · วัด acc_all ของ baseline (ไม่ใส่ adapter) และ trained บน validation → val_predictions.jsonl",
-      "detail": "ตามหัวข้อ 2–3 และ 6 ของ problems/03_invoiceflow.md และ /workspace/course/05_Final_Homework/README.md หัวข้อระยะ M, 'ค่าที่ได้จาก nonce', 'รูปแบบของไฟล์ผล' · เลือกเทรน 1 GPU หรือ DDP 2 GPU แล้วบันทึกใน train-config.json · แปลงยอดเงินเป็นเซนต์ตามหัวข้อ 2 · ไฟล์ผลเขียนลง ~/hw/results/train/",
+      "detail": "ตามหัวข้อ 2–3 และ 6 ของ problems/03_invoiceflow.md และ /workspace/course/05_Final_Homework/README.md หัวข้อระยะ M, 'ค่าที่ได้จาก nonce', 'รูปแบบของไฟล์ผล' · เลือกเทรน 1 GPU หรือ DDP 2 GPU แล้วบันทึกใน train-config.json · แปลงยอดเงินเป็นเซนต์ตามหัวข้อ 2 · ไฟล์ผลเขียนลง ~/hw/results/train/ · [กติกา T0] ตรึงรุ่นไลบรารีให้ตรงกับเครื่องเช่า (transformers v5) · ตรวจพื้นที่ดิสก์ก่อนเทรน",
       "exclusive": false
     },
     {
@@ -145,7 +145,7 @@
       "difficulty": 2,
       "output": "ai/serve/cluster.sh",
       "done": "cluster.sh start c1|c2|c3 และ kill-gpu 1 ทำงานได้ · replica GPU 0 พอร์ต 8001 (CUDA_VISIBLE_DEVICES=0) GPU 1 พอร์ต 8002 (=1) · เปิด LoRA adapter และ baseline (ไม่ใส่ adapter) ได้ · ส่ง logprobs · nginx.conf nginx_c1.conf nginx_c2.conf least_conn, proxy_buffering off, log_format ของ README",
-      "detail": "ตาม /workspace/course/05_Final_Homework/README.md หัวข้อ '2 แทร็ก' และ 'การวัด Serving' (c1 = --max-num-seqs 1 · c2 = continuous batching 1 replica · c3 = 2 replica) · max_tokens 256 · temperature 0",
+      "detail": "ตาม /workspace/course/05_Final_Homework/README.md หัวข้อ '2 แทร็ก' และ 'การวัด Serving' (c1 = --max-num-seqs 1 · c2 = continuous batching 1 replica · c3 = 2 replica) · max_tokens 256 · temperature 0 · [กติกา T0 15 ธ.ค.] NGINX ≥ 1.18 · ใส่ client_max_body_size 32m; · nginx.conf ที่ commit ห้ามมี API key จริง (ใช้ตัวแทนแล้วแทนค่าตอนเปิดเครื่อง) · x_upstream อาจมีหลายที่อยู่คั่นด้วยจุลภาค ให้ parser รองรับ · แทร็ก B ต้องมี proxy_next_upstream error timeout non_idempotent; · เครื่องเช่า: ระวังรุ่น image vastai/pytorch และ transformers v5 / vLLM ที่ต้องเข้ากันกับ Qwen3-VL · ตรวจพื้นที่ดิสก์ก่อนเริ่ม",
       "exclusive": false
     },
     {
@@ -160,7 +160,7 @@
       "difficulty": 3,
       "output": "ai/loadgen/loadgen.py",
       "done": "eval ส่ง hidden_eval ตาม ORDER ผ่าน 127.0.0.1:8080 พร้อมกัน 4 คำขอ คิด conf จาก logprob ของ token ช่อง gross เขียน baseline_predictions.jsonl / predictions.jsonl ตาม schema · loadgen stream:true ขั้น N ของแทร็ก B กติกาหยุด SLO (p95 ttft ≤ 3,000 ms · p5 speed ≥ 15.0) เขียน loadgen_raw.jsonl summary.json ตามนิยามของ hw_checker · failover หยุด 8002 ที่วินาทีที่ 30 นับ stream_broken · dashboard จับภาพทุก 20 วินาที",
-      "detail": "ตาม /workspace/course/05_Final_Homework/README.md หัวข้อ 'การวัดคุณภาพบนชุดวัดผลลับ', 'การวัด Serving', 'ระบบหลักฐาน' ขั้นที่ 4–5 · ttft และ speed_tps ตามสูตร · percentile แบบ nearest-rank",
+      "detail": "ตาม /workspace/course/05_Final_Homework/README.md หัวข้อ 'การวัดคุณภาพบนชุดวัดผลลับ', 'การวัด Serving', 'ระบบหลักฐาน' ขั้นที่ 4–5 · ttft และ speed_tps ตามสูตร · percentile แบบ nearest-rank · [กติกา T0] ล็อกเริ่มตอน eval ได้ · ล็อกใหญ่เกิน 50 MB ให้ gzip · failover: นับคำขอที่ค้างอยู่ระหว่างทาง ต้องอยู่ในช่วง [30,40) และเวลาใน error log ±1 วินาที · t_first = chunk แรกที่มีข้อความคำตอบ · หยุด recorder ด้วย kill <pid> (ห้าม -9) แล้วรอบรรทัด exit on signal ... final_push=ok",
       "exclusive": false
     },
     {
