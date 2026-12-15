@@ -29,7 +29,7 @@ Also write:
 
 RULES
 - Every number must match the problem file / README exactly; never invent SLO or thresholds. If something is ambiguous, write it as an explicit assumption in the doc.
-- Placeholders where unknown: examinee number is 21, machine label `hw-21b-<nonce6>` (nonce not yet issued).
+- Placeholders where unknown: examinee number is 21, machine label `hw-21b-2ogiw8` (nonce not yet issued).
 - Do not modify anything outside the output folder. Do not run git.
 
 SELF-CHECK before finishing, and put the results in your final report: story count & every story has priority + role from the 3 roles; BR count = 16; list of numeric rules each with 3 edges; NFR count and the SLO/quality numbers you used next to their source line in the problem file; Mermaid blocks count = 4 (and their types); G3/G4/G5/G6 each covered in DESIGN; 5 web-requirement parts present; 3 bugs. Keep the final report under 200 words.

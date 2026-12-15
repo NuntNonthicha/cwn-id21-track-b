@@ -1,6 +1,6 @@
 # PLAN · invoiceflow
 
-**โจทย์:** สร้างระบบ InvoiceFlow (แทร็ก B ข้อ 3 · เลขผู้สอบ 21 · ป้ายเครื่อง hw-21b-<nonce6>) ครบทั้งเว็บ Next.js + PostgreSQL Outbox + Dispatcher + โหมดจำลอง NGINX/mock-ai พอร์ต 3430 และชุด AI: เทรน Qwen3-VL-2B + LoRA (≤ 60 นาที), Serving vLLM 2 replica หลัง NGINX least_conn, eval/loadgen/failover และ Live Training Dashboard ตามเอกสารใน /workspace/cwn-id21-track-b/hw/docs
+**โจทย์:** สร้างระบบ InvoiceFlow (แทร็ก B ข้อ 3 · เลขผู้สอบ 21 · ป้ายเครื่อง hw-21b-2ogiw8) ครบทั้งเว็บ Next.js + PostgreSQL Outbox + Dispatcher + โหมดจำลอง NGINX/mock-ai พอร์ต 3430 และชุด AI: เทรน Qwen3-VL-2B + LoRA (≤ 60 นาที), Serving vLLM 2 replica หลัง NGINX least_conn, eval/loadgen/failover และ Live Training Dashboard ตามเอกสารใน /workspace/cwn-id21-track-b/hw/docs
 
 วางแผนเมื่อ 14/12/2026 17:02 · MAX_AGENTS 6 · บัญชี cyolo1, yolo1, yolo2 · ตัวปรับเวลา k (ยังไม่มี calib.json → k=1)
 

@@ -2,7 +2,7 @@
 
 > **โปรเจกต์:** InvoiceFlow — อ่านใบแจ้งหนี้และตรวจยอด (แทร็ก B)  
 > **อ้างอิง:** โจทย์กลาง `05_Final_Homework/README.md` · ไฟล์โจทย์ `05_Final_Homework/problems/03_invoiceflow.md` (อ้างเลขบรรทัด) · [USER-STORIES.md](USER-STORIES.md)  
-> **ค่าประจำข้อ:** เลขผู้สอบ `21` · ป้ายเครื่อง `hw-21b-<nonce6>` · `nonce` และ `SEED` ยังไม่ได้รับ (ผู้สอนแจกวัน T0)
+> **ค่าประจำข้อ:** เลขผู้สอบ `21` · ป้ายเครื่อง `hw-21b-2ogiw8` · `nonce` และ `SEED` ยังไม่ได้รับ (ผู้สอนแจกวัน T0)
 
 ---
 
@@ -22,7 +22,7 @@
 | **FR-10** | รายงานรายวัน `/report` | เปิดมาเป็นวันนี้ (Asia/Bangkok) · 1 แถวต่อแผนก · `total` `ok` `warn` `alert` `invalid` `error` `ok_rate` ตาม G9 · สีแดงเมื่อ `ok_rate` < 80.0 (G10) |
 | **FR-11** | ส่งออก CSV | `report-export-csv` ดาวน์โหลด CSV คอลัมน์ `date,unit,total,ok,warn,alert,invalid,error,ok_rate` (G11) ตัวเลขตรง `report-row` |
 | **FR-12** | หน้า `/telemetry` | `telemetry-pending` = จำนวนรายการปกติ `QUEUED` + `PROCESSING` · `upstream-row` 1 แถวต่อ upstream มี `data-upstream` · `data-state` · `data-count` |
-| **FR-13** | `build-stamp` | ทุกหน้ามี `build-stamp` แสดง `STUDENT_TAG` (`hw-21b-<nonce6>`) · `AI_MODE` · commit แบบสั้น · เวลา UTC ของเซิร์ฟเวอร์ (โหมด GPU เพิ่ม instance id ของ Vast.ai) |
+| **FR-13** | `build-stamp` | ทุกหน้ามี `build-stamp` แสดง `STUDENT_TAG` (`hw-21b-2ogiw8`) · `AI_MODE` · commit แบบสั้น · เวลา UTC ของเซิร์ฟเวอร์ (โหมด GPU เพิ่ม instance id ของ Vast.ai) |
 | **FR-14** | โหมดจำลองและ Test API | `docker-compose.yml` มี `web` `db` `nginx` `mock-ai-0` `mock-ai-1` · mock ตอบตามชื่อไฟล์ `n<net_c>_v<vat_c>_g<gross_c>_m<M>` (ไฟล์โจทย์บรรทัด 215–217) · `poison` · `fail2` · `GET /api/health` · `POST /api/test/reset` · `POST /api/test/dispatcher` |
 | **FR-15** | `BUG_MODE=1` | ทำให้กติกา 3 ข้อในกลุ่ม R1–R4 และ G3–G6 ผิดที่ค่าขอบตาม `BUGS-SECRET.md` · `BUG_MODE=0` ต้องถูกทุกข้อ |
 | **FR-16** | ไปป์ไลน์เทรน วัดผล และ Serving | สคริปต์เตรียมข้อมูล (split `train` 425 ใบ · `validation` 50 ใบ · ห้ามใช้ `test` 26 ใบ) · เทรน LoRA ไม่เกิน 60 นาที · วัด Baseline และโมเดลที่เทรนผ่าน NGINX · เปิด vLLM `c1`/`c2`/`c3` · `loadgen` · Failover |
@@ -83,7 +83,7 @@
 | **NFR-07** | การเปิดระบบและเวลาประมวลผลโหมดจำลอง | `docker compose up -d --build` แล้ว `GET /api/health` ตอบ 200 `{"status":"ok"}` ภายใน **600 วินาที** · ชุด 30 รายการได้สถานะสุดท้ายครบภายใน **60 วินาที** (`MOCK_DELAY_MS=200`) | README บรรทัด 737, 741 |
 | **NFR-08** | ความปลอดภัยและความลับ | NGINX พอร์ต `8080` เป็นพอร์ตเดียวที่เปิดออกอินเทอร์เน็ต และตรวจ API key ทุกคำขอ · ห้าม commit `.env` / API key · ภาพชุดวัดผลลับอ่านบนเครื่องเช่าเท่านั้น · ภาพหน้าจอ/วิดีโอเบลอคีย์ อีเมล ยอดเงิน · ห้ามใช้ split `test` (26 ใบ) ในการเทรน เลือก checkpoint หรือปรับ prompt | บทสัมภาษณ์บรรทัด 142 · ไฟล์โจทย์บรรทัด 161 · README บรรทัด 256, 334 |
 | **NFR-09** | ทรัพยากรและเวลาเทรน | เครื่องเช่า 1 เครื่อง GPU รุ่นเดียวกัน **2 ใบ** VRAM ใบละ **≥ 24 GB** เช่าต่อเนื่องครั้งเดียวตั้งแต่ระยะ M ถึงจบระยะ C แล้วลบเครื่อง · ช่วง `train` **ไม่เกิน 60 นาที** · `image_size` ค่าเดียวกันทั้งเทรน วัด และ Serving | บทสัมภาษณ์บรรทัด 146 · ไฟล์โจทย์บรรทัด 162, 181 · README บรรทัด 332 |
-| **NFR-10** | การตรวจย้อนหลัง | ล็อก NGINX ตามรูปแบบ `hw` มีป้าย `hw-21b-<nonce6>` ทุกบรรทัด · `X-Request-Id` / `X-Upstream` เก็บกับรายการในฐานข้อมูลและไฟล์ผลแบบ 1 : 1 · ประวัติแก้ผลไม่ถูกลบ | README บรรทัด 256 · บทสัมภาษณ์บรรทัด 98 |
+| **NFR-10** | การตรวจย้อนหลัง | ล็อก NGINX ตามรูปแบบ `hw` มีป้าย `hw-21b-2ogiw8` ทุกบรรทัด · `X-Request-Id` / `X-Upstream` เก็บกับรายการในฐานข้อมูลและไฟล์ผลแบบ 1 : 1 · ประวัติแก้ผลไม่ถูกลบ | README บรรทัด 256 · บทสัมภาษณ์บรรทัด 98 |
 
 ---
 

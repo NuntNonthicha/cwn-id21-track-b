@@ -2,7 +2,7 @@
 
 > **โปรเจกต์:** InvoiceFlow — อ่านใบแจ้งหนี้และตรวจยอด (แทร็ก B)  
 > **อ้างอิง:** [REQUIREMENTS.md](../docs/REQUIREMENTS.md) · [USER-STORIES.md](../docs/USER-STORIES.md) · [DESIGN.md](../docs/DESIGN.md) · [TEST-DATA.md](../docs/TEST-DATA.md) · ไฟล์โจทย์ `05_Final_Homework/problems/03_invoiceflow.md` §9 · โจทย์กลาง README ระยะ D (บรรทัด 436–445) · ข้อกำหนดของเว็บเพื่อการตรวจ (บรรทัด 725–808)  
-> **ค่าประจำข้อ:** เลขผู้สอบ `21` · ป้ายเครื่อง `hw-21b-<nonce6>`
+> **ค่าประจำข้อ:** เลขผู้สอบ `21` · ป้ายเครื่อง `hw-21b-2ogiw8`
 
 > **หมายเหตุ:** แผนนี้เขียน **ก่อนมีเว็บ** · ชื่อหน้า `data-testid` แอตทริบิวต์ `data-*` บัญชีทดสอบ และ Test API ใช้ตาม [DESIGN.md](../docs/DESIGN.md) ส่วนที่ 4 · ค่าที่ DESIGN ยังไม่กำหนด (เช่น path ของ API แก้ผล ชื่อโมดูลของ unit test) จะกำหนดตอนสร้างเว็บ แล้วแก้แผนนี้พร้อมบันทึกใน `PLAN-REVIEW.md`
 
@@ -24,7 +24,7 @@
 | รายการ | ค่า |
 |---|---|
 | เปิดระบบ | `cd hw/app && cp .env.example .env && docker compose up -d --build` · service `web` `db` `nginx` `mock-ai-0` `mock-ai-1` |
-| `.env` | `AI_MODE=mock` · `ENABLE_TEST_API=1` · `TEST_KEY=hw-test-key` · `BUG_MODE=0` (ยกเว้น TC-BUG-1) · `MOCK_DELAY_MS=200` · `STUDENT_TAG=hw-21b-<nonce6>` |
+| `.env` | `AI_MODE=mock` · `ENABLE_TEST_API=1` · `TEST_KEY=hw-test-key` · `BUG_MODE=0` (ยกเว้น TC-BUG-1) · `MOCK_DELAY_MS=200` · `STUDENT_TAG=hw-21b-2ogiw8` |
 | พร้อมรัน | `GET http://127.0.0.1:3430/api/health` → 200 `{"status":"ok"}` ภายใน 600 วินาที |
 | เครื่องมือ | Playwright (`test/e2e/`) · บันทึกวิดีโอทุกข้อแล้วแปลงเป็น GIF 10 fps กว้าง 960 px ≤ 3 MB ≤ 20 วินาที (README บรรทัด 639) |
 | ไฟล์ทดสอบ | สร้างด้วยสคริปต์ตาม TEST-DATA §5: JPG/PNG จริง 64 × 64 พิกเซล · PNG ขนาดพอดีไบต์ด้วย chunk `tEXt` · ไม่ commit ไฟล์ใหญ่ |
@@ -118,7 +118,7 @@
 
 | รหัส | ชื่อ | อ้างอิง | ความสำคัญ | เงื่อนไขก่อน | ขั้นตอน | ผลที่คาดหวัง | GIF |
 |---|---|---|---|---|---|---|---|
-| **TC-G5-1** | ล้มเหลว 3 ครั้ง → `ERROR` ไม่มีครั้งที่ 4 | G5 · FR-06 · FR-14 · NFR-10 · US-07 | Must | `staff1` · จดเวลาเริ่ม t0 | `RESET` → `SUBMIT([n10000_v700_g10700_m0_poison.jpg])` → `WAIT_FINAL` → รอต่อ 5 วินาที → อ่าน `hw/app/logs/nginx_access.log` บรรทัดที่ `$msec` ≥ t0 | `data-status` = `ERROR` · `data-original-status` = `ERROR` · `data-attempts` = `3` · ช่องที่อ่านได้ทั้ง 7 ว่าง (`answer = null`) · ล็อกมีบรรทัด `POST /v1/chat/completions` สถานะ `500` = **3** พอดี (หลังรอ 5 วินาทียังเป็น 3) · ทุกบรรทัดลงท้าย `hw-21b-<nonce6>` | `evidence/gif/TC-G5-1.gif` |
+| **TC-G5-1** | ล้มเหลว 3 ครั้ง → `ERROR` ไม่มีครั้งที่ 4 | G5 · FR-06 · FR-14 · NFR-10 · US-07 | Must | `staff1` · จดเวลาเริ่ม t0 | `RESET` → `SUBMIT([n10000_v700_g10700_m0_poison.jpg])` → `WAIT_FINAL` → รอต่อ 5 วินาที → อ่าน `hw/app/logs/nginx_access.log` บรรทัดที่ `$msec` ≥ t0 | `data-status` = `ERROR` · `data-original-status` = `ERROR` · `data-attempts` = `3` · ช่องที่อ่านได้ทั้ง 7 ว่าง (`answer = null`) · ล็อกมีบรรทัด `POST /v1/chat/completions` สถานะ `500` = **3** พอดี (หลังรอ 5 วินาทียังเป็น 3) · ทุกบรรทัดลงท้าย `hw-21b-2ogiw8` | `evidence/gif/TC-G5-1.gif` |
 | **TC-G5-2** | ชุดผสม: ล้มเหลว 2 แล้วสำเร็จ · poison · รายการอื่นครบ (แบบ V10) | G5 · FR-06 · US-07 | Must | `staff1` | `RESET` → `SUBMIT` 5 ไฟล์ `n10000_v700_g10700_m0_ok.jpg` · `n10000_v700_g10700_m0_fail2.jpg` · `n10000_v700_g10700_m0_poison.jpg` · `n10000_v700_g10702_m0_x1.jpg` · `n10000_v700_g10700_m1_x2.jpg` → `WAIT_FINAL` | `ok` → `OK` attempts `1` · `fail2` → `OK` attempts `3` · `poison` → `ERROR` attempts `3` · `x1` → `ALERT` attempts `1` · `x2` → `WARN` attempts `1` · ไม่มีแถวใด attempts > 3 | `evidence/gif/TC-G5-2.gif` |
 | **TC-G5-3** | ระดับ unit: timeout 59/60/61 วินาที และ JSON เสีย | G5 · FR-06 · FR-05 · US-07 | Must | ไม่ต้องเปิดเว็บ · นาฬิกาจำลอง + stub HTTP | Playwright test runner เรียกฟังก์ชัน Dispatcher โดยตรง: ① stub ตอบ 200 ที่ 59 · 60 · 61 วินาที ② stub ตอบ 200 แต่ `content` = `{"invoice_no": "1"` ทั้ง 3 ครั้ง ③ stub ตอบ 200 แต่ไม่มี `logprobs` | ① 59 และ 60 → สำเร็จ attempts `1` · 61 → นับล้มเหลว ลองครั้งที่ 2 ② `ERROR` · `answer = null` · attempts `3` ③ นับล้มเหลว | `evidence/gif/TC-G5-3.gif` (บันทึกหน้า Playwright HTML report ของข้อนี้) |
 
@@ -164,7 +164,7 @@
 
 | รหัส | ชื่อ | อ้างอิง | ความสำคัญ | เงื่อนไขก่อน | ขั้นตอน | ผลที่คาดหวัง | GIF |
 |---|---|---|---|---|---|---|---|
-| **TC-LB-1** | 30 รายการกระจาย 2 upstream (แบบ V15) | FR-04 · FR-12 · NFR-10 · US-19 | Must | `staff1` · `admin1` · จดเวลา t0 | `RESET` → `SUBMIT` 30 ไฟล์ `n10000_v700_g10700_m0_lb01.jpg` … `_lb30` → `WAIT_FINAL(60)` → `LOGIN(admin1)` `/telemetry` → อ่าน `nginx_access.log` ตั้งแต่ t0 | `upstream-row` = 2 แถว · `data-count` > 0 ทั้งคู่ · ผลรวม `data-count` = 30 · `data-state` = `up` ทั้งคู่ · ล็อกมี `$upstream_addr` ต่างกัน 2 ค่า · ทุกบรรทัดลงท้าย `hw-21b-<nonce6>` | `evidence/gif/TC-LB-1.gif` |
+| **TC-LB-1** | 30 รายการกระจาย 2 upstream (แบบ V15) | FR-04 · FR-12 · NFR-10 · US-19 | Must | `staff1` · `admin1` · จดเวลา t0 | `RESET` → `SUBMIT` 30 ไฟล์ `n10000_v700_g10700_m0_lb01.jpg` … `_lb30` → `WAIT_FINAL(60)` → `LOGIN(admin1)` `/telemetry` → อ่าน `nginx_access.log` ตั้งแต่ t0 | `upstream-row` = 2 แถว · `data-count` > 0 ทั้งคู่ · ผลรวม `data-count` = 30 · `data-state` = `up` ทั้งคู่ · ล็อกมี `$upstream_addr` ต่างกัน 2 ค่า · ทุกบรรทัดลงท้าย `hw-21b-2ogiw8` | `evidence/gif/TC-LB-1.gif` |
 | **TC-FO-1** | หยุด `mock-ai-1` แล้วส่ง 20 ไม่มี `ERROR` (แบบ V16) | NFR-06 · FR-12 · FR-06 · US-07 · US-19 | Must | `staff1` · `admin1` · test รัน `docker compose` ได้ | `RESET` → `docker compose stop mock-ai-1` → รอ 10 วินาที → `SUBMIT` 20 ไฟล์ `n10000_v700_g10700_m0_fo01.jpg` … `_fo20` → `WAIT_FINAL(60)` → `/telemetry` → teardown `docker compose start mock-ai-1` | 20 แถว `data-status` = `OK` (ไม่มี `ERROR`) · `upstream-row` ที่ `data-state` = `down` = 1 แถว และ `up` = 1 แถว | `evidence/gif/TC-FO-1.gif` |
 
 ### 4.11 หน้าผลขนาดใหญ่ · BUG_MODE · ไปป์ไลน์เทรน

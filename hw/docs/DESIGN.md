@@ -1,7 +1,7 @@
 # System Design Document · โจทย์ 3 · InvoiceFlow
 
 > **โปรเจกต์:** InvoiceFlow — อ่านใบแจ้งหนี้และตรวจยอด (แทร็ก B: `Qwen/Qwen3-VL-2B-Instruct` + LoRA · vLLM · NGINX)  
-> **ค่าประจำข้อ:** เลขผู้สอบ `21` · ป้ายเครื่อง `hw-21b-<nonce6>` (ยังไม่ได้รับ nonce)  
+> **ค่าประจำข้อ:** เลขผู้สอบ `21` · ป้ายเครื่อง `hw-21b-2ogiw8` (ยังไม่ได้รับ nonce)  
 > **อ้างอิง:** โจทย์กลาง `05_Final_Homework/README.md` · ไฟล์โจทย์ `05_Final_Homework/problems/03_invoiceflow.md` · [REQUIREMENTS.md](REQUIREMENTS.md)
 
 ---
@@ -308,7 +308,7 @@ Contract เดียวกันทั้ง `AI_MODE=gpu` (vLLM) และ `AI
 ### 2.6 NGINX
 
 ```nginx
-log_format hw '$request_id|$msec|$upstream_addr|$upstream_response_time|$request_time|$status|$request_method|$uri|hw-21b-<nonce6>';
+log_format hw '$request_id|$msec|$upstream_addr|$upstream_response_time|$request_time|$status|$request_method|$uri|hw-21b-2ogiw8';
 upstream vlm {
     least_conn;
     server 127.0.0.1:8001 max_fails=1 fail_timeout=30s;   # GPU 0 CUDA_VISIBLE_DEVICES=0
@@ -413,7 +413,7 @@ docker compose up -d --build
 ```
 
 - `GET http://127.0.0.1:3430/api/health` → 200 `{"status":"ok"}` ภายใน **600 วินาที** โดยไม่แก้ไฟล์ใด
-- `.env.example`: `AI_MODE=mock` · `AI_BASE_URL=http://nginx:8080` · `AI_API_KEY=hw-mock-key` · `AI_MODEL=invoiceflow-vlm` · `ENABLE_TEST_API=1` · `TEST_KEY=hw-test-key` · `BUG_MODE=0` · `MOCK_DELAY_MS=200` · `STUDENT_TAG=hw-21b-<nonce6>`
+- `.env.example`: `AI_MODE=mock` · `AI_BASE_URL=http://nginx:8080` · `AI_API_KEY=hw-mock-key` · `AI_MODEL=invoiceflow-vlm` · `ENABLE_TEST_API=1` · `TEST_KEY=hw-test-key` · `BUG_MODE=0` · `MOCK_DELAY_MS=200` · `STUDENT_TAG=hw-21b-2ogiw8`
 - service: **`web` · `db` · `nginx` · `mock-ai-0` · `mock-ai-1`** (Dispatcher อยู่ใน `web`)
 - NGINX โหมดจำลอง: `least_conn` + Failover + `log_format hw` → `hw/app/logs/nginx_access.log` (bind mount)
 - ชุด 30 รายการได้สถานะสุดท้ายครบภายใน **60 วินาที**
