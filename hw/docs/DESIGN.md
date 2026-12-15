@@ -1,7 +1,7 @@
 # System Design Document · โจทย์ 3 · InvoiceFlow
 
 > **โปรเจกต์:** InvoiceFlow — อ่านใบแจ้งหนี้และตรวจยอด (แทร็ก B: `Qwen/Qwen3-VL-2B-Instruct` + LoRA · vLLM · NGINX)  
-> **ค่าประจำข้อ:** เลขผู้สอบ `21` · ป้ายเครื่อง `hw-21b-2ogiw8` (ยังไม่ได้รับ nonce)  
+> **ค่าประจำข้อ:** เลขผู้สอบ `21` · ป้ายเครื่อง `hw-21b-2ogiw8`  
 > **อ้างอิง:** โจทย์กลาง `05_Final_Homework/README.md` · ไฟล์โจทย์ `05_Final_Homework/problems/03_invoiceflow.md` · [REQUIREMENTS.md](REQUIREMENTS.md)
 
 ---
@@ -25,7 +25,7 @@ flowchart LR
     end
 
     subgraph Mock["โหมดจำลอง AI_MODE=mock"]
-        MN["nginx 1.27 พอร์ต 8080<br>least_conn + failover + log hw"]
+        MN["NGINX ≥ 1.18 พอร์ต 8080<br>least_conn + failover + log hw"]
         M0["mock-ai-0<br>ตอบจากชื่อไฟล์"]
         M1["mock-ai-1<br>ตอบจากชื่อไฟล์"]
         MN -->|"least_conn"| M0
@@ -33,7 +33,7 @@ flowchart LR
     end
 
     subgraph Gpu["เครื่องเช่า 1 โหนด x 2 GPU - AI_MODE=gpu"]
-        GN["NGINX 1.27 พอร์ต 8080<br>ตรวจ Bearer key / least_conn / passive failover"]
+        GN["NGINX ≥ 1.18 พอร์ต 8080<br>ตรวจ Bearer key / least_conn / passive failover"]
         V0["vLLM GPU 0 - 127.0.0.1 พอร์ต 8001<br>Qwen3-VL-2B + LoRA"]
         V1["vLLM GPU 1 - 127.0.0.1 พอร์ต 8002<br>Qwen3-VL-2B + LoRA"]
         GN -->|"least_conn / proxy_buffering off"| V0
@@ -319,7 +319,8 @@ server {
     if ($http_authorization != "Bearer <AI_API_KEY>") { return 401; }
     proxy_buffering off;
     proxy_read_timeout 60s;
-    proxy_next_upstream error timeout http_502 http_503 http_504 non_idempotent;
+    proxy_next_upstream error timeout non_idempotent;
+    client_max_body_size 32m;
     add_header X-Request-Id $request_id always;
     add_header X-Upstream   $upstream_addr always;
     location /v1/ { proxy_pass http://vlm; }
