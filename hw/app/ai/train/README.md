@@ -58,6 +58,8 @@ bash app/ai/train/run_eval_val.sh         # eval: http ผ่าน 127.0.0.1:80
 
 ## ไฟล์ที่สร้างได้แล้วบนเครื่องนี้ (`results/train/`, รอบแก้ไข 2)
 
+> 2026-12-16: นำชุดซ้อมนี้ออกจาก git แล้ว (เคยอยู่ที่ `app/ai/train/results/train/`) เพื่อไม่ให้ปนกับผลจริง · บนเครื่องเช่า `prepare_data.py` และ `train_lora.py` สร้างใหม่ทั้งหมดที่ `~/hw/results/train/` (ค่าเริ่มต้นของ `common.RESULTS_DIR`) · ซ้อมเองได้ด้วยคำสั่งด้านล่าง ผลจะอยู่นอก git (`.gitignore`)
+
 สร้างด้วยการรันจริงโดยไม่ต้องใช้ GPU (`HW_RESULTS=ai/train/results`): `prepare_data.py` ดาวน์โหลดเฉพาะ parquet ของ train/validation และ `train_lora.py --plan-only` ไม่ใช้ torch
 
 - `split.json`: train 425 / val 50 · ภาพซ้ำระหว่างสองชุด 0 · ไม่มีชุด test

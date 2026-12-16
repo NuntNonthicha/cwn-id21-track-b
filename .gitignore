@@ -10,3 +10,5 @@ hidden_eval/
 adapter.tar.gz
 *storageState*.json
 .auth/
+*.tsbuildinfo
+hw/app/ai/train/results/
