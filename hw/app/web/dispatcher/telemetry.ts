@@ -1,0 +1,57 @@
+/**
+ * Telemetry helpers (DESIGN.md §3.3 last bullet, §3.4). Pure parts + SQL text; the table is `telemetry`
+ * (schema.sql · = UPSTREAM_STATS in the ER diagram), keyed by the exact X-Upstream value.
+ */
+
+export const DOWN_SILENCE_MS = 30_000;
+
+/**
+ * Split an NGINX `$upstream_addr` value. Servers tried in turn are separated by ", ", internal redirects by " : ".
+ * The last address is the one that produced the response; earlier ones failed (proxy_next_upstream).
+ * "" / "-" / null → [].
+ */
+export function parseUpstreamAddr(v: string | null | undefined): string[] {
+  if (!v) return [];
+  return v
+    .split(/\s*,\s*|\s+:\s+/)
+    .map((s) => s.trim())
+    .filter((s) => s !== '' && s !== '-');
+}
+
+export interface UpstreamRow {
+  upstream: string;
+  response_count: number;
+  last_ok: boolean | null;
+  last_response_at: Date | string | null;
+}
+
+export type UpstreamState = 'up' | 'down';
+
+/**
+ * §3.4: `down` when the last request to that upstream failed, or it has not answered in the last 30 s while another
+ * upstream has. Otherwise `up`.
+ */
+export function upstreamStates(rows: readonly UpstreamRow[], now: number = Date.now()): Array<UpstreamRow & { state: UpstreamState }> {
+  const recent = (r: UpstreamRow) =>
+    r.last_response_at !== null && now - new Date(r.last_response_at).getTime() <= DOWN_SILENCE_MS;
+  return rows.map((r) => {
+    const othersRecent = rows.some((o) => o.upstream !== r.upstream && recent(o));
+    const down = r.last_ok === false || (!recent(r) && othersRecent);
+    return { ...r, state: down ? 'down' : 'up' };
+  });
+}
+
+/** One response received from `upstream` (counts it, sets last_ok). Params: $1 upstream, $2 ok. */
+export const SQL_RECORD_RESPONSE = `
+INSERT INTO telemetry (upstream, response_count, last_ok, last_response_at)
+VALUES ($1, 1, $2, now())
+ON CONFLICT (upstream) DO UPDATE
+   SET response_count = telemetry.response_count + 1,
+       last_ok = EXCLUDED.last_ok,
+       last_response_at = now()`;
+
+/** An upstream NGINX tried first but that failed (no response from it). Param: $1 upstream. */
+export const SQL_RECORD_SKIPPED = `
+INSERT INTO telemetry (upstream, response_count, last_ok, last_response_at)
+VALUES ($1, 0, false, NULL)
+ON CONFLICT (upstream) DO UPDATE SET last_ok = false`;

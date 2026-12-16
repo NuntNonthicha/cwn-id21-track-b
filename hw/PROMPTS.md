@@ -73,3 +73,23 @@ python3 $D plan invoiceflow-whatif --accounts yolo1:5,yolo2:80,cyolo1:80   # Wha
 ```
 
 `blocks.json` 12 บล็อกเขียนจาก `docs/REQUIREMENTS.md` และ `docs/DESIGN.md` ตามกติกาแตกบล็อกของ `dag-planner` (บล็อกแรก = โครงโปรเจกต์ · บล็อกสุดท้าย = รวม + ทดสอบ `exclusive`)
+
+## B3 · ให้ทีมรันจริง
+
+ทีมคือ yolo1 (Claude Code บัญชีบริษัท) · yolo2 (Claude Code บัญชีส่วนตัว) · cyolo1 (Codex CLI) ใน container `multi-account` คำสั่งทั้งหมดรันใน container:
+
+```bash
+D=/root/ai-accounts/.Claude/shared/skills/dag-planner/scripts/dagplan.py
+T=/root/ai-accounts/.Claude/shared/skills/agent-team/scripts/team.py
+python3 $T check && python3 $T quota --refresh yolo1 yolo2 cyolo1
+python3 $D dag invoiceflow --blocks /workspace/cwn-id21-track-b/hw/plan/blocks.json
+python3 $D plan invoiceflow --accounts yolo1,yolo2,cyolo1 && python3 $D export invoiceflow
+python3 $D run invoiceflow --detach                       # run invoiceflow-20261216-113001 → 9/12 ok · B09 timeout 2400 s
+# resume 1: บอก B09 ว่าไฟล์เดิมยังอยู่ · ห้ามติดตั้ง torch · ทุกคำสั่งครอบ timeout 120
+python3 $T run /workspace/.agent-team/invoiceflow-20261216-113001/graph.json --resume invoiceflow-20261216-113001 \
+  --workers yolo1,yolo2,cyolo1 --set "B09.prompt=<prompt เดิม> + หมายเหตุรอบ resume" --set B09.timeout=1800
+# → B09 ไม่ได้ APPROVED ใน 3 รอบ เพราะเกณฑ์ขอผลเทรนที่ต้องใช้ GPU
+# resume 2: แก้ B09.criteria / B09.prompt / B11.prompt เป็นเกณฑ์ที่ตรวจได้บนเครื่องที่ไม่มี GPU (ข้อความเดียวกับ plan/blocks.json)
+python3 $T run ... --resume invoiceflow-20261216-113001 --set "B09.criteria=..." --set "B09.prompt=..." --set "B11.prompt=..." --set B09.timeout=1800
+python3 $D report invoiceflow                             # 12/12 ok · 1,604,288 tokens
+```

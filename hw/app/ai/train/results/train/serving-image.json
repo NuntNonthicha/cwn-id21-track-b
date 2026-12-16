@@ -1,0 +1,77 @@
+{
+  "image_size": 1280,
+  "rule": "scale so the longest edge = 1280 px (keep aspect), round each side to the nearest multiple of 32 (min 32); EXIF transpose -> RGB -> BICUBIC -> JPEG quality 90",
+  "formula": "s = 1280/max(w,h); W = max(32, round(w*s/32)*32); H = max(32, round(h*s/32)*32)  (round = Python round, half-to-even)",
+  "multiple": 32,
+  "jpeg_quality": 90,
+  "resample": "BICUBIC",
+  "test_vectors": [
+    {
+      "in": [
+        2481,
+        3508
+      ],
+      "out": [
+        896,
+        1280
+      ]
+    },
+    {
+      "in": [
+        3508,
+        2481
+      ],
+      "out": [
+        1280,
+        896
+      ]
+    },
+    {
+      "in": [
+        1240,
+        1754
+      ],
+      "out": [
+        896,
+        1280
+      ]
+    },
+    {
+      "in": [
+        1700,
+        2200
+      ],
+      "out": [
+        992,
+        1280
+      ]
+    },
+    {
+      "in": [
+        800,
+        600
+      ],
+      "out": [
+        1280,
+        960
+      ]
+    }
+  ],
+  "python_helper": "app/ai/train/common.py::prepare_image_bytes  (CLI: app/ai/train/serving_image.py resize IN OUT)",
+  "where": {
+    "train": "train_lora.py -> common.prepare_image_bytes",
+    "validation": "eval_val.py -> common.prepare_image_bytes (http + local)",
+    "serving": "client resizes BEFORE POST /v1/chat/completions (Dispatcher, loadgen, eval); vLLM processor does not resize again because both sides are multiples of 32 and W*H is far below the processor max_pixels"
+  },
+  "check": "python3 app/ai/train/serving_image.py check <image the client sent>  -> exit 0 if conforming",
+  "request": {
+    "temperature": 0,
+    "max_tokens": 256,
+    "logprobs": true,
+    "top_logprobs": 1
+  },
+  "models": {
+    "baseline": "invoiceflow-vlm",
+    "trained": "invoiceflow"
+  }
+}

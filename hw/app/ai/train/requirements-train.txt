@@ -1,0 +1,13 @@
+# B09 · pinned to the rented-machine stack (T0 rule: transformers v5).
+# vllm 0.35.0 (serving, block B10) requires transformers>=5.16.1,<5.26 and torch==2.14.0,
+# so training uses the same versions -> one env for train + serve, adapter format matches.
+torch==2.14.0
+torchvision==0.29.2
+transformers==5.25.1
+peft==0.22.0
+accelerate==1.16.0
+huggingface_hub==2.7.0
+pyarrow>=17
+pillow==13.0.0
+numpy>=1.26
+matplotlib==3.11.2
