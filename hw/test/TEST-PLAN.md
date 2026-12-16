@@ -15,7 +15,7 @@
 | โหมด | `AI_MODE=mock` ทุกข้อ | `AI_MODE=gpu` (ฉาก GPU ในระยะ C) |
 | หน้าที่ | FR-01 ถึง FR-16 ครบ | — |
 | กติกา | G1–G12 · R1–R4 ครบ 16 ข้อ ที่ค่าขอบ | — |
-| NFR | NFR-06 (Failover โหมดจำลอง) · NFR-07 (เปิดระบบ · 30 รายการใน 60 วินาที) · NFR-10 (ป้ายในล็อก) | NFR-01–05 · NFR-09 วัดในระยะ M/C (`COMPARE.md` · `SERVING.md`) |
+| NFR | NFR-06 (Failover โหมดจำลอง) · NFR-07 (เปิดระบบ · 30 รายการใน 60 วินาที) · NFR-08 (API key · พอร์ต · ความลับ → TC-SEC-1) · NFR-10 (ป้ายในล็อก · request-id 1 : 1 · ประวัติแก้ผล → TC-G8-4) | NFR-01–05 · NFR-09 วัดในระยะ M/C (`COMPARE.md` · `SERVING.md`) |
 
 ช่องโหว่ที่รู้: วันของรายการ (G9) ตัดเที่ยงคืน Asia/Bangkok ทดสอบ e2e ไม่ได้เพราะคุมนาฬิกาเซิร์ฟเวอร์ไม่ได้ · ทดสอบแค่ว่า `report-date` เปิดมาเป็นวันนี้ตาม Asia/Bangkok
 
@@ -120,7 +120,7 @@
 |---|---|---|---|---|---|---|---|
 | **TC-G5-1** | ล้มเหลว 3 ครั้ง → `ERROR` ไม่มีครั้งที่ 4 | G5 · FR-06 · FR-14 · NFR-10 · US-07 | Must | `staff1` · จดเวลาเริ่ม t0 | `RESET` → `SUBMIT([n10000_v700_g10700_m0_poison.jpg])` → `WAIT_FINAL` → รอต่อ 5 วินาที → อ่าน `hw/app/logs/nginx_access.log` บรรทัดที่ `$msec` ≥ t0 | `data-status` = `ERROR` · `data-original-status` = `ERROR` · `data-attempts` = `3` · ช่องที่อ่านได้ทั้ง 7 ว่าง (`answer = null`) · ล็อกมีบรรทัด `POST /v1/chat/completions` สถานะ `500` = **3** พอดี (หลังรอ 5 วินาทียังเป็น 3) · ทุกบรรทัดลงท้าย `hw-21b-2ogiw8` | `evidence/gif/TC-G5-1.gif` |
 | **TC-G5-2** | ชุดผสม: ล้มเหลว 2 แล้วสำเร็จ · poison · รายการอื่นครบ (แบบ V10) | G5 · FR-06 · US-07 | Must | `staff1` | `RESET` → `SUBMIT` 5 ไฟล์ `n10000_v700_g10700_m0_ok.jpg` · `n10000_v700_g10700_m0_fail2.jpg` · `n10000_v700_g10700_m0_poison.jpg` · `n10000_v700_g10702_m0_x1.jpg` · `n10000_v700_g10700_m1_x2.jpg` → `WAIT_FINAL` | `ok` → `OK` attempts `1` · `fail2` → `OK` attempts `3` · `poison` → `ERROR` attempts `3` · `x1` → `ALERT` attempts `1` · `x2` → `WARN` attempts `1` · ไม่มีแถวใด attempts > 3 | `evidence/gif/TC-G5-2.gif` |
-| **TC-G5-3** | ระดับ unit: timeout 59/60/61 วินาที และ JSON เสีย | G5 · FR-06 · FR-05 · US-07 | Must | ไม่ต้องเปิดเว็บ · นาฬิกาจำลอง + stub HTTP | Playwright test runner เรียกฟังก์ชัน Dispatcher โดยตรง: ① stub ตอบ 200 ที่ 59 · 60 · 61 วินาที ② stub ตอบ 200 แต่ `content` = `{"invoice_no": "1"` ทั้ง 3 ครั้ง ③ stub ตอบ 200 แต่ไม่มี `logprobs` | ① 59 และ 60 → สำเร็จ attempts `1` · 61 → นับล้มเหลว ลองครั้งที่ 2 ② `ERROR` · `answer = null` · attempts `3` ③ นับล้มเหลว | `evidence/gif/TC-G5-3.gif` (บันทึกหน้า Playwright HTML report ของข้อนี้) |
+| **TC-G5-3** | ระดับ unit: timeout 59/60/61 วินาที และ JSON เสีย | G5 · FR-06 · FR-05 · US-07 | Must | ไม่ต้องเปิดเว็บ · นาฬิกาจำลอง + stub HTTP | Playwright test runner เรียกฟังก์ชัน Dispatcher โดยตรง: ① stub ตอบ 200 ที่ 59 · 60 · 61 วินาที ② stub ตอบ 200 แต่ `content` = `{"invoice_no": "1"` ทั้ง 3 ครั้ง ③ stub ตอบ 200 แต่ไม่มี `logprobs` ทั้ง 3 ครั้ง | ① 59 และ 60 → สำเร็จ attempts `1` · 61 → นับล้มเหลว ลองครั้งที่ 2 ② `ERROR` · `answer = null` · attempts `3` ③ นับเป็นความพยายามล้มเหลวเหมือน JSON แปลงไม่ได้ (FR-05 ต้องใช้ `logprobs` คิด `conf_pct`) → `ERROR` · `answer = null` · attempts `3` | `evidence/gif/TC-G5-3.gif` (บันทึกหน้า Playwright HTML report ของข้อนี้) |
 
 ### 4.6 เพดานคิว G6 (429 + Retry-After) และ `/telemetry`
 
@@ -139,7 +139,7 @@
 | **TC-G8-1** | เหตุผล 9 ตัวอักษรปฏิเสธ | G8 · FR-09 · US-15 | Must | ร่วม | แก้ `o1` ด้วยเหตุผล `" 123456789 "` (หลังตัดช่องว่าง 9) | `override-error` แสดง · HTTP 422 · `data-status` = `WARN` · `data-original-status` = `WARN` | `evidence/gif/TC-G8-1.gif` |
 | **TC-G8-2** | เหตุผล 10 · 11 ตัวอักษร และนับเป็น code point | G8 · FR-09 · US-15 | Must | ร่วม | แก้ `o2` ด้วย `" 1234567890 "` (10) · `o3` ด้วย `" 12345678901 "` (11) · `o4` ด้วย `"ยืนยันแล้ว"` (10 code point แต่ 7 ช่องที่ตาเห็น) | ทั้ง 3 รายการรับ · `data-status` = `OK` · `data-original-status` = `WARN` · `override-error` ไม่แสดง | `evidence/gif/TC-G8-2.gif` |
 | **TC-G8-3** | ผู้ไม่ใช่ผู้ตรวจทานแก้ผลไม่ได้ | G8 · G12 · FR-02 · FR-09 · US-15 | Must | ร่วม · จับคำขอแก้ผลจาก `reviewer1` ไว้ 1 ครั้ง (แก้ `o1` ด้วยเหตุผล 9 ตัวที่ถูกปฏิเสธ) | ① `LOGIN(staff1)` `/results` นับ `override-open` ② `REPLAY(staff1)` เปลี่ยนเหตุผลเป็น `"เหตุผลยาวพอแล้วนะ"` ③ `REPLAY(admin1)` แบบเดียวกัน ④ `reviewer1` อ่าน `ROW(o1)` | ① `override-open` = 0 ② 403 ③ 403 ④ `data-status` ยัง `WARN` | `evidence/gif/TC-G8-3.gif` |
-| **TC-G8-4** | แก้ซ้ำ 2 ครั้ง สถานะเดิมยังอยู่ · ผลที่ระบบอ่านไม่ถูกเขียนทับ | G8 · FR-09 · NFR-10 · US-15 | Must | `RESET` → `staff1` ส่ง `n10000_v700_g10700_m1_o5.jpg` → `WAIT_FINAL` | ① จดข้อความทั้งแถว ② แก้ `WARN` → `OK` เหตุผล `"แก้ครั้งที่หนึ่ง ตรวจแล้ว"` ③ แก้ `OK` → `ALERT` เหตุผล `"แก้ครั้งที่สอง ตรวจซ้ำ"` ④ อ่านแถวอีกครั้ง | `data-status` = `ALERT` · `data-original-status` = `WARN` · เลขที่ว่าง · วันที่ = `MOCK` · ยอด `107.00` · `conf_pct` 90 · M 1 · D 0 · `data-request-id` เท่าก่อนแก้ | `evidence/gif/TC-G8-4.gif` |
+| **TC-G8-4** | แก้ซ้ำ 2 ครั้ง สถานะเดิมยังอยู่ · ผลที่ระบบอ่านไม่ถูกเขียนทับ | G8 · FR-09 · NFR-10 · US-15 | Must | `RESET` → `staff1` ส่ง `n10000_v700_g10700_m1_o5.jpg` → `WAIT_FINAL` | ① จดข้อความทั้งแถว ② แก้ `WARN` → `OK` เหตุผล `"แก้ครั้งที่หนึ่ง ตรวจแล้ว"` ③ แก้ `OK` → `ALERT` เหตุผล `"แก้ครั้งที่สอง ตรวจซ้ำ"` ④ อ่านแถวอีกครั้ง | `data-status` = `ALERT` · `data-original-status` = `WARN` · เลขที่ว่าง · วันที่ = `MOCK` · ยอด `107.00` · `conf_pct` 90 · M 1 · D 0 · `data-request-id` เท่าก่อนแก้ · ⑤ `docker compose exec db psql` นับแถวในตาราง `overrides` ของรายการนี้ = **2** (ประวัติไม่ถูกลบ) และ `items.request_id` · `items.x_upstream` เท่ากับ `data-request-id` · `data-upstream` ของแถว (NFR-10) | `evidence/gif/TC-G8-4.gif` |
 
 ### 4.8 รายงานรายวัน G9 · G10 · CSV G11
 
@@ -172,8 +172,11 @@
 | รหัส | ชื่อ | อ้างอิง | ความสำคัญ | เงื่อนไขก่อน | ขั้นตอน | ผลที่คาดหวัง | GIF |
 |---|---|---|---|---|---|---|---|
 | **TC-RES-1** | `/results` 300 แถวในหน้าเดียว ใหม่อยู่บน | FR-08 · US-14 | Should | `staff1` · `reviewer1` | `RESET` → `staff1` ส่ง 10 ชุด × 30 (`n10000_v700_g10700_m0_p001.jpg` … `_p300`, ชุด k = `p(30k−29)` … `p(30k)`) → `WAIT_FINAL(120)` → `reviewer1` `/results` | `result-row` = 300 · ไม่มีปุ่มหรือลิงก์เปลี่ยนหน้า · แถวแรกเป็นไฟล์ของชุดที่ 10 (`p271`–`p300`) · แถวสุดท้ายเป็นไฟล์ของชุดที่ 1 (`p001`–`p030`) | `evidence/gif/TC-RES-1.gif` |
-| **TC-BUG-1** | `BUG_MODE=1` ทำให้ไม่ผ่าน ≥ 3 กติกา · `BUG_MODE=0` ผ่านครบ | FR-15 · US-09 · US-10 | Must | ยังไม่เปิดดู `BUGS-SECRET.md` (ระยะ D5) | ① ตั้ง `BUG_MODE=1` ใน `.env` → `docker compose up -d web` → รอ health 200 ② `npx playwright test --grep "TC-R[1-4]-\|TC-PRI-\|TC-G[3-6]-"` เก็บผลที่ `test/evidence/bughunt/` ③ ตั้ง `BUG_MODE=0` → รันชุดเดียวกัน | ② ข้อที่ไม่ผ่านครอบคลุม ≥ **3** กติกาต่างกันในกลุ่ม R1–R4 · G3–G6 ③ ไม่ผ่าน = **0** ข้อ | `evidence/gif/TC-BUG-1.gif` (บันทึกหน้า HTML report ของรอบ ② และ ③) |
-| **TC-ML-1** | ไฟล์ผลของไปป์ไลน์เทรนสอดคล้องกติกา | FR-16 · NFR-09 · US-21 · US-22 | Should | ระยะ M/C จบแล้ว · ไม่ต้องเปิดเว็บ | Playwright test runner อ่านไฟล์: `results/train/split.json` · `results/train/model-card.json` · `results/train/train-config.json` · `results/serving/summary.json` | `split.json`: `train` 425 รายการ · `val` 50 รายการ · ไม่มี `sha256` ซ้ำระหว่างสองชุด · `model-card.json` `train_seconds` ≤ 3600 · `train-config.json` มี `image_size` · `summary.json` มี key `c1` `c2` `c3` `failover` | `evidence/gif/TC-ML-1.gif` (บันทึกหน้า HTML report ของข้อนี้) |
+| **TC-BUG-1** | `BUG_MODE=1` ทำให้ไม่ผ่าน ≥ 3 กติกา · `BUG_MODE=0` ผ่านครบ | FR-15 · US-09 · US-10 | Must | ยังไม่เปิดดู `BUGS-SECRET.md` (ระยะ D5) | ① ตั้ง `BUG_MODE=1` ใน `.env` → `docker compose up -d web` → รอ health 200 ② รันคำสั่ง `BUG-GREP` (ใต้ตาราง) เก็บผลที่ `test/evidence/bughunt/` ③ ตั้ง `BUG_MODE=0` → รันชุดเดียวกัน | ② ข้อที่ไม่ผ่านครอบคลุม ≥ **3** กติกาต่างกันในกลุ่ม R1–R4 · G3–G6 ③ ไม่ผ่าน = **0** ข้อ | `evidence/gif/TC-BUG-1.gif` (บันทึกหน้า HTML report ของรอบ ② และ ③) |
+| **TC-ML-1** | ไฟล์ผลของไปป์ไลน์เทรนสอดคล้องกติกา | FR-16 · NFR-09 · US-21 · US-22 | Should | ระยะ M/C จบแล้ว · ไม่ต้องเปิดเว็บ | Playwright test runner อ่านไฟล์: `results/train/split.json` · `results/train/model-card.json` · `results/train/train-config.json` · `results/serving/summary.json` | `split.json`: `train` 425 รายการ · `val` 50 รายการ · ไม่มี `sha256` ซ้ำระหว่างสองชุด · `model-card.json` `train_seconds` ≤ 3600 · `train-config.json` มี `image_size` · `summary.json` มี key `c1` `c2` `c3` `failover` · `model-card.json`: `acc_all` ของโมเดลที่เทรนบน validation ≥ **80.0** และ − ของ Baseline ≥ **5.0** (ค่าบนชุดลับคิดโดย `hw_checker`) · ทุกขั้นใน `c1` `c2` `c3` ที่ `pass: true` มี p95 `ttft_ms` ≤ **3,000** · p5 `speed_tps` ≥ **15.0** · error rate < **1%** · `failover` error ช่วง [40, 90) = **0** | `evidence/gif/TC-ML-1.gif` (บันทึกหน้า HTML report ของข้อนี้) |
+| **TC-SEC-1** | NGINX ตรวจ API key · เปิดออกเฉพาะ 8080 · ไม่มีความลับใน repo | NFR-08 · FR-14 | Must | ระบบเปิดอยู่ · รันจากโฟลเดอร์ `hw/app` | ① `request.post('http://127.0.0.1:8080/v1/chat/completions')` ไม่มี header `Authorization` ② ส่งด้วย `Authorization: Bearer wrong` ③ `docker compose ps --format json` อ่านพอร์ตที่ publish ④ `git ls-files` ของ repo และค้นทุกไฟล์ที่ track ด้วยรูปแบบ `sk-` · `ghp_` · `github_pat_` · `hf_` · `AKIA` ⑤ อ่าน `.gitignore` และ `hw/results/quality/` | ① ② HTTP **401** ③ service ที่ publish พอร์ตมีแค่ `nginx` (`8080`) และ `web` (`127.0.0.1:3430` สำหรับทดสอบในเครื่อง) · `db` `mock-ai-0` `mock-ai-1` ไม่ publish ④ ไม่มีไฟล์ `.env` ถูก track · พบรูปแบบคีย์ **0** ครั้ง ⑤ `.gitignore` มี `.env` และโฟลเดอร์ input ของ `hidden_eval` · `hw/results/quality/` มีเฉพาะ `manifest.csv` | `evidence/gif/TC-SEC-1.gif` |
+
+คำสั่ง `BUG-GREP` ของ TC-BUG-1 (เขียนนอกตารางเพื่อไม่ต้อง escape `|` ของ Markdown): `npx playwright test --grep "TC-(R[1-4]|PRI|G[3-6])-"` · ก่อนสรุปผลให้นับว่ารัน Test Case กี่ข้อและรหัสอะไรในทั้งสองโหมด ต้องได้รายการเดียวกัน
 
 ---
 
@@ -196,7 +199,7 @@
 | FR-11 | ส่งออก CSV | TC-G11-1 |
 | FR-12 | หน้า `/telemetry` | TC-G6-1 · TC-G6-3 · TC-G12-3 · TC-LB-1 · TC-FO-1 |
 | FR-13 | `build-stamp` | TC-AUTH-1 |
-| FR-14 | โหมดจำลองและ Test API | TC-SYS-1 · TC-MOCK-1 · TC-MOCK-2 · TC-G5-1 |
+| FR-14 | โหมดจำลองและ Test API | TC-SYS-1 · TC-MOCK-1 · TC-MOCK-2 · TC-G5-1 · TC-SEC-1 |
 | FR-15 | `BUG_MODE=1` | TC-BUG-1 |
 | FR-16 | ไปป์ไลน์เทรน วัดผล และ Serving | TC-ML-1 |
 
@@ -221,7 +224,7 @@
 | R3 | M 0 · 1 · 2 | TC-R3-1 · TC-R3-2 · TC-R3-3 · TC-PRI-1 · TC-PRI-2 |
 | R4 | `null` · 1 · 2 | TC-R4-1 · TC-R4-2 · TC-R4-3 · TC-PRI-2 |
 
-**ตรวจครบ:** FR covered 16/16 · BR covered 16/16 · Test Case ขั้นต่ำของไฟล์โจทย์ 16/16 · Test Case ทั้งหมด 56 ข้อ (Must 53 · Should 3)
+**ตรวจครบ:** FR covered 16/16 · BR covered 16/16 · Test Case ขั้นต่ำของไฟล์โจทย์ 16/16 · Test Case ทั้งหมด 57 ข้อ (Must 54 · Should 3)
 
 ### 5.3 หมวด V ของผู้สอน → Test Case
 
@@ -245,9 +248,9 @@
 
 | # | เงื่อนไข | ค่าที่ต้องได้ |
 |---|---|---|
-| E1 | Test Case ความสำคัญ Must ที่ไม่ผ่าน | **0** ข้อ จาก 53 |
-| E2 | อัตราผ่านทั้งหมด | ≥ **95%** (≥ 54 จาก 56 ข้อ) · ข้อที่ไม่ผ่านทุกข้อจัดเป็น เว็บผิด / แผนผิด / สคริปต์ผิด |
+| E1 | Test Case ความสำคัญ Must ที่ไม่ผ่าน | **0** ข้อ จาก 54 |
+| E2 | อัตราผ่านทั้งหมด | ≥ **95%** (≥ 55 จาก 57 ข้อ) · ข้อที่ไม่ผ่านทุกข้อจัดเป็น เว็บผิด / แผนผิด / สคริปต์ผิด |
 | E3 | Test Case ขั้นต่ำของไฟล์โจทย์ (★) | ผ่าน **16/16** |
-| E4 | GIF | **56/56** ข้อมีไฟล์ `evidence/gif/TC-<id>.gif` · แต่ละไฟล์ ≤ **3 MB** · ยาว ≤ **20 วินาที** · กว้าง 960 px · รวม ≤ **90 MB** |
+| E4 | GIF | **57/57** ข้อมีไฟล์ `evidence/gif/TC-<id>.gif` · แต่ละไฟล์ ≤ **3 MB** · ยาว ≤ **20 วินาที** · กว้าง 960 px · รวม ≤ **90 MB** |
 | E5 | ความนิ่งของชุดทดสอบ | รันเต็มชุด **2** รอบติดกัน ผลรายข้อตรงกัน · flaky = **0** |
 | E6 | Traceability | FR **16/16** · BR **16/16** มี Test Case ที่ผ่าน ≥ 1 ข้อ |
