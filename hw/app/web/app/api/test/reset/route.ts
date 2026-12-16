@@ -10,17 +10,10 @@ import { pool } from '@/lib/db';
 import { error, json, testApiAllowed } from '../../_lib/http';
 import { uploadDir } from '../../_lib/uploads';
 import { resetDispatcherState } from '@/dispatcher';
+import { syncTelemetryRows } from '@/dispatcher/telemetry';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
-
-/** Upstream rows kept after reset (one per configured upstream, DESIGN §3.4). */
-function seedUpstreams(): string[] {
-  return (process.env.TELEMETRY_UPSTREAMS || 'mock-ai-0:8080,mock-ai-1:8080')
-    .split(',')
-    .map((s) => s.trim())
-    .filter(Boolean);
-}
 
 export async function POST(req: Request) {
   if (!testApiAllowed(req)) return error(403, 'forbidden');
@@ -31,13 +24,7 @@ export async function POST(req: Request) {
     await client.query('TRUNCATE overrides, items, batches');
     await client.query('ALTER SEQUENCE items_enqueue_order_seq RESTART WITH 1');
     await client.query('ALTER SEQUENCE items_dispatch_seq RESTART WITH 1');
-    const seeds = seedUpstreams();
-    await client.query('DELETE FROM telemetry WHERE NOT (upstream = ANY($1::text[]))', [seeds]);
-    await client.query(
-      `INSERT INTO telemetry (upstream) SELECT unnest($1::text[])
-       ON CONFLICT (upstream) DO UPDATE SET response_count = 0, last_ok = NULL, last_response_at = NULL`,
-      [seeds],
-    );
+    await syncTelemetryRows(client, true);
     await resetDispatcherState(client);
     await client.query('COMMIT');
   } catch (e) {

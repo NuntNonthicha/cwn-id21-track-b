@@ -6,9 +6,6 @@ INSERT INTO accounts (username, password_hash, role, unit) VALUES
   ('admin1', crypt('Hw-test-pass', gen_salt('bf')), 'admin', NULL)
 ON CONFLICT (username) DO NOTHING;
 
-INSERT INTO telemetry (upstream) VALUES ('mock-ai-0:8080'), ('mock-ai-1:8080')
-ON CONFLICT (upstream) DO NOTHING;
-
 INSERT INTO system_state (key, value) VALUES
   ('dispatcher_paused', 'false'),
   ('urgent_streak', '0'),

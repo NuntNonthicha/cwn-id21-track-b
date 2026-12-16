@@ -101,7 +101,8 @@ export async function callAi(input: AiCallInput, cfg: AiConfig): Promise<AiCallR
   const body = JSON.stringify(buildRequestBody(cfg.model, `data:${mimeOf(image)};base64,${image.toString('base64')}`));
 
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), cfg.timeoutMs);
+  // G5: only a reply slower than timeoutMs ("เกิน 60 วินาที") fails, so abort 1 ms after the limit.
+  const timer = setTimeout(() => ctrl.abort(), cfg.timeoutMs + 1);
   try {
     const res = await (cfg.fetchImpl ?? fetch)(completionsUrl(cfg.baseUrl), {
       method: 'POST',
