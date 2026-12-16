@@ -1,0 +1,1366 @@
+{
+  "config": {
+    "argv": [
+      "/usr/bin/node",
+      "/workspace/plans/invoiceflow/test-e2e/node_modules/.bin/playwright",
+      "test",
+      "--grep",
+      "TC-(R[1-4]|PRI|G[3-6])-",
+      "--reporter=json"
+    ],
+    "configFile": "/workspace/plans/invoiceflow/test-e2e/playwright.config.ts",
+    "rootDir": "/workspace/plans/invoiceflow/test-e2e/specs",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/workspace/plans/invoiceflow/evidence/bughunt/bug_mode_1/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/workspace/plans/invoiceflow/test-e2e/specs",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 240000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/workspace/plans/invoiceflow/evidence/bughunt/bug_mode_1/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/workspace/plans/invoiceflow/test-e2e/specs",
+        "snapshotDir": "/workspace/plans/invoiceflow/test-e2e/specs",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 240000,
+        "use": {
+          "baseURL": "http://127.0.0.1:3430",
+          "viewport": {
+            "width": 960,
+            "height": 600
+          },
+          "video": {
+            "mode": "on",
+            "size": {
+              "width": 960,
+              "height": 600
+            }
+          },
+          "trace": "off",
+          "screenshot": "off"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "02-rules.spec.ts",
+      "file": "02-rules.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-R1-1 n10000_v700_g10700_m0.jpg → OK (M 0 · D 0)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3720,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:47:29.724Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/evidence/bughunt/bug_mode_1/test-results/02-rules-TC-R1-1-n10000-v700-g10700-m0-jpg-→-OK-M-0-·-D-0-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-150688021744ddd8e088",
+          "file": "02-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R1-2 n10000_v700_g10701_m0.jpg → OK (M 0 · D 1)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4051,
+                  "error": {
+                    "message": "Error: data-status\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"OK\"\u001b[39m\nReceived: \u001b[31m\"ALERT\"\u001b[39m",
+                    "stack": "Error: data-status\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"OK\"\u001b[39m\nReceived: \u001b[31m\"ALERT\"\u001b[39m\n    at /workspace/plans/invoiceflow/test-e2e/specs/02-rules.spec.ts:35:42",
+                    "location": {
+                      "file": "/workspace/plans/invoiceflow/test-e2e/specs/02-rules.spec.ts",
+                      "column": 42,
+                      "line": 35
+                    },
+                    "snippet": " \u001b[90m 33 |\u001b[39m     \u001b[36mconst\u001b[39m a \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m attrs(page\u001b[33m,\u001b[39m f\u001b[33m,\u001b[39m [\u001b[32m'status'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'original-status'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'attempts'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'conf-pct'\u001b[39m])\u001b[33m;\u001b[39m\n \u001b[90m 34 |\u001b[39m     \u001b[36mconst\u001b[39m c \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m rowCells(page\u001b[33m,\u001b[39m f)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 35 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(a\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m \u001b[32m'data-status'\u001b[39m)\u001b[33m.\u001b[39mtoBe(status)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                          \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 36 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(a[\u001b[32m'original-status'\u001b[39m]\u001b[33m,\u001b[39m \u001b[32m'data-original-status'\u001b[39m)\u001b[33m.\u001b[39mtoBe(status)\u001b[33m;\u001b[39m\n \u001b[90m 37 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(a\u001b[33m.\u001b[39mattempts\u001b[33m,\u001b[39m \u001b[32m'data-attempts'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[32m'1'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 38 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(c[\u001b[32m'M'\u001b[39m]\u001b[33m,\u001b[39m \u001b[32m'M column'\u001b[39m)\u001b[33m.\u001b[39mtoBe(m)\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/plans/invoiceflow/test-e2e/specs/02-rules.spec.ts",
+                        "column": 42,
+                        "line": 35
+                      },
+                      "message": "Error: data-status\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"OK\"\u001b[39m\nReceived: \u001b[31m\"ALERT\"\u001b[39m\n\n \u001b[90m 33 |\u001b[39m     \u001b[36mconst\u001b[39m a \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m attrs(page\u001b[33m,\u001b[39m f\u001b[33m,\u001b[39m [\u001b[32m'status'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'original-status'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'attempts'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'conf-pct'\u001b[39m])\u001b[33m;\u001b[39m\n \u001b[90m 34 |\u001b[39m     \u001b[36mconst\u001b[39m c \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m rowCells(page\u001b[33m,\u001b[39m f)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 35 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(a\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m \u001b[32m'data-status'\u001b[39m)\u001b[33m.\u001b[39mtoBe(status)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                          \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 36 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(a[\u001b[32m'original-status'\u001b[39m]\u001b[33m,\u001b[39m \u001b[32m'data-original-status'\u001b[39m)\u001b[33m.\u001b[39mtoBe(status)\u001b[33m;\u001b[39m\n \u001b[90m 37 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(a\u001b[33m.\u001b[39mattempts\u001b[33m,\u001b[39m \u001b[32m'data-attempts'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[32m'1'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 38 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(c[\u001b[32m'M'\u001b[39m]\u001b[33m,\u001b[39m \u001b[32m'M column'\u001b[39m)\u001b[33m.\u001b[39mtoBe(m)\u001b[33m;\u001b[39m\n\u001b[2m    at /workspace/plans/invoiceflow/test-e2e/specs/02-rules.spec.ts:35:42\u001b[22m"
+                    },
+                    {
+                      "location": {
+                        "file": "/workspace/plans/invoiceflow/test-e2e/specs/02-rules.spec.ts",
+                        "column": 63,
+                        "line": 36
+                      },
+                      "message": "Error: data-original-status\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"OK\"\u001b[39m\nReceived: \u001b[31m\"ALERT\"\u001b[39m\n\n \u001b[90m 34 |\u001b[39m     \u001b[36mconst\u001b[39m c \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m rowCells(page\u001b[33m,\u001b[39m f)\u001b[33m;\u001b[39m\n \u001b[90m 35 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(a\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m \u001b[32m'data-status'\u001b[39m)\u001b[33m.\u001b[39mtoBe(status)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 36 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(a[\u001b[32m'original-status'\u001b[39m]\u001b[33m,\u001b[39m \u001b[32m'data-original-status'\u001b[39m)\u001b[33m.\u001b[39mtoBe(status)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 37 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(a\u001b[33m.\u001b[39mattempts\u001b[33m,\u001b[39m \u001b[32m'data-attempts'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[32m'1'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 38 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(c[\u001b[32m'M'\u001b[39m]\u001b[33m,\u001b[39m \u001b[32m'M column'\u001b[39m)\u001b[33m.\u001b[39mtoBe(m)\u001b[33m;\u001b[39m\n \u001b[90m 39 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(c[\u001b[32m'D'\u001b[39m]\u001b[33m,\u001b[39m \u001b[32m'D column'\u001b[39m)\u001b[33m.\u001b[39mtoBe(d)\u001b[33m;\u001b[39m\n\u001b[2m    at /workspace/plans/invoiceflow/test-e2e/specs/02-rules.spec.ts:36:63\u001b[22m"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:47:33.619Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/evidence/bughunt/bug_mode_1/test-results/02-rules-TC-R1-2-n10000-v700-g10701-m0-jpg-→-OK-M-0-·-D-1-/video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/plans/invoiceflow/evidence/bughunt/bug_mode_1/test-results/02-rules-TC-R1-2-n10000-v700-g10701-m0-jpg-→-OK-M-0-·-D-1-/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/plans/invoiceflow/test-e2e/specs/02-rules.spec.ts",
+                    "column": 42,
+                    "line": 35
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-6b6269e4ebf9332b55e7",
+          "file": "02-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R1-3 n10000_v700_g10702_m0.jpg → ALERT (M 0 · D 2)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3597,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:47:38.805Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/evidence/bughunt/bug_mode_1/test-results/02-rules-TC-R1-3-n10000-v7-1f03b-2-m0-jpg-→-ALERT-M-0-·-D-2-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-487039acc78e501fd0f1",
+          "file": "02-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R1-4 n10000_v700_g10698_m0.jpg → ALERT (M 0 · D 2)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3616,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:47:42.575Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/evidence/bughunt/bug_mode_1/test-results/02-rules-TC-R1-4-n10000-v7-f5e6c-8-m0-jpg-→-ALERT-M-0-·-D-2-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-b868c738f69ee6f98e50",
+          "file": "02-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R2-1 n934579_v65420_g999999_m0.jpg → OK (M 0 · D 0)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3523,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:47:46.197Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/evidence/bughunt/bug_mode_1/test-results/02-rules-TC-R2-1-n934579-v-b9844-9999-m0-jpg-→-OK-M-0-·-D-0-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-68ec6799fedc9dd622b3",
+          "file": "02-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R2-2 n934579_v65421_g1000000_m0.jpg → WARN (M 0 · D 0)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 3468,
+                  "error": {
+                    "message": "Error: data-status\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"WARN\"\u001b[39m\nReceived: \u001b[31m\"OK\"\u001b[39m",
+                    "stack": "Error: data-status\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"WARN\"\u001b[39m\nReceived: \u001b[31m\"OK\"\u001b[39m\n    at /workspace/plans/invoiceflow/test-e2e/specs/02-rules.spec.ts:35:42",
+                    "location": {
+                      "file": "/workspace/plans/invoiceflow/test-e2e/specs/02-rules.spec.ts",
+                      "column": 42,
+                      "line": 35
+                    },
+                    "snippet": " \u001b[90m 33 |\u001b[39m     \u001b[36mconst\u001b[39m a \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m attrs(page\u001b[33m,\u001b[39m f\u001b[33m,\u001b[39m [\u001b[32m'status'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'original-status'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'attempts'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'conf-pct'\u001b[39m])\u001b[33m;\u001b[39m\n \u001b[90m 34 |\u001b[39m     \u001b[36mconst\u001b[39m c \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m rowCells(page\u001b[33m,\u001b[39m f)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 35 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(a\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m \u001b[32m'data-status'\u001b[39m)\u001b[33m.\u001b[39mtoBe(status)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                          \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 36 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(a[\u001b[32m'original-status'\u001b[39m]\u001b[33m,\u001b[39m \u001b[32m'data-original-status'\u001b[39m)\u001b[33m.\u001b[39mtoBe(status)\u001b[33m;\u001b[39m\n \u001b[90m 37 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(a\u001b[33m.\u001b[39mattempts\u001b[33m,\u001b[39m \u001b[32m'data-attempts'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[32m'1'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 38 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(c[\u001b[32m'M'\u001b[39m]\u001b[33m,\u001b[39m \u001b[32m'M column'\u001b[39m)\u001b[33m.\u001b[39mtoBe(m)\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/plans/invoiceflow/test-e2e/specs/02-rules.spec.ts",
+                        "column": 42,
+                        "line": 35
+                      },
+                      "message": "Error: data-status\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"WARN\"\u001b[39m\nReceived: \u001b[31m\"OK\"\u001b[39m\n\n \u001b[90m 33 |\u001b[39m     \u001b[36mconst\u001b[39m a \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m attrs(page\u001b[33m,\u001b[39m f\u001b[33m,\u001b[39m [\u001b[32m'status'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'original-status'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'attempts'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'conf-pct'\u001b[39m])\u001b[33m;\u001b[39m\n \u001b[90m 34 |\u001b[39m     \u001b[36mconst\u001b[39m c \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m rowCells(page\u001b[33m,\u001b[39m f)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 35 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(a\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m \u001b[32m'data-status'\u001b[39m)\u001b[33m.\u001b[39mtoBe(status)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                          \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 36 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(a[\u001b[32m'original-status'\u001b[39m]\u001b[33m,\u001b[39m \u001b[32m'data-original-status'\u001b[39m)\u001b[33m.\u001b[39mtoBe(status)\u001b[33m;\u001b[39m\n \u001b[90m 37 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(a\u001b[33m.\u001b[39mattempts\u001b[33m,\u001b[39m \u001b[32m'data-attempts'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[32m'1'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 38 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(c[\u001b[32m'M'\u001b[39m]\u001b[33m,\u001b[39m \u001b[32m'M column'\u001b[39m)\u001b[33m.\u001b[39mtoBe(m)\u001b[33m;\u001b[39m\n\u001b[2m    at /workspace/plans/invoiceflow/test-e2e/specs/02-rules.spec.ts:35:42\u001b[22m"
+                    },
+                    {
+                      "location": {
+                        "file": "/workspace/plans/invoiceflow/test-e2e/specs/02-rules.spec.ts",
+                        "column": 63,
+                        "line": 36
+                      },
+                      "message": "Error: data-original-status\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"WARN\"\u001b[39m\nReceived: \u001b[31m\"OK\"\u001b[39m\n\n \u001b[90m 34 |\u001b[39m     \u001b[36mconst\u001b[39m c \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m rowCells(page\u001b[33m,\u001b[39m f)\u001b[33m;\u001b[39m\n \u001b[90m 35 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(a\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m \u001b[32m'data-status'\u001b[39m)\u001b[33m.\u001b[39mtoBe(status)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 36 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(a[\u001b[32m'original-status'\u001b[39m]\u001b[33m,\u001b[39m \u001b[32m'data-original-status'\u001b[39m)\u001b[33m.\u001b[39mtoBe(status)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 37 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(a\u001b[33m.\u001b[39mattempts\u001b[33m,\u001b[39m \u001b[32m'data-attempts'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[32m'1'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 38 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(c[\u001b[32m'M'\u001b[39m]\u001b[33m,\u001b[39m \u001b[32m'M column'\u001b[39m)\u001b[33m.\u001b[39mtoBe(m)\u001b[33m;\u001b[39m\n \u001b[90m 39 |\u001b[39m     expect\u001b[33m.\u001b[39msoft(c[\u001b[32m'D'\u001b[39m]\u001b[33m,\u001b[39m \u001b[32m'D column'\u001b[39m)\u001b[33m.\u001b[39mtoBe(d)\u001b[33m;\u001b[39m\n\u001b[2m    at /workspace/plans/invoiceflow/test-e2e/specs/02-rules.spec.ts:36:63\u001b[22m"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:47:49.726Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/evidence/bughunt/bug_mode_1/test-results/02-rules-TC-R2-2-n934579-v-b621c-00-m0-jpg-→-WARN-M-0-·-D-0-/video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/plans/invoiceflow/evidence/bughunt/bug_mode_1/test-results/02-rules-TC-R2-2-n934579-v-b621c-00-m0-jpg-→-WARN-M-0-·-D-0-/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/plans/invoiceflow/test-e2e/specs/02-rules.spec.ts",
+                    "column": 42,
+                    "line": 35
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-4687c9363172f6871473",
+          "file": "02-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R2-3 n934579_v65422_g1000001_m0.jpg → WARN (M 0 · D 0)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3728,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:47:54.504Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/evidence/bughunt/bug_mode_1/test-results/02-rules-TC-R2-3-n934579-v-722f1-01-m0-jpg-→-WARN-M-0-·-D-0-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-469fa98e17f3ff559844",
+          "file": "02-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R3-1 n10000_v700_g10700_m0.jpg → OK (M 0 · D 0)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3635,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:47:58.443Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/evidence/bughunt/bug_mode_1/test-results/02-rules-TC-R3-1-n10000-v700-g10700-m0-jpg-→-OK-M-0-·-D-0-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-8ec52c37fab2a1fc4d25",
+          "file": "02-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R3-2 n10000_v700_g10700_m1.jpg → WARN (M 1 · D 0)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3585,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:48:02.085Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/evidence/bughunt/bug_mode_1/test-results/02-rules-TC-R3-2-n10000-v700-g10700-m1-jpg-→-WARN-M-1-·-D-0-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-caad833fb4ca9ae0b57b",
+          "file": "02-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R3-3 n10000_v700_g10700_m2.jpg → ALERT (M 2 · D 0)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3298,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:48:05.678Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/evidence/bughunt/bug_mode_1/test-results/02-rules-TC-R3-3-n10000-v7-8dd8b-0-m2-jpg-→-ALERT-M-2-·-D-0-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-3f15cb4e7fd00cb347c6",
+          "file": "02-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R4-1 n0_v0_g0_m0.jpg → INVALID (M 0 · D —)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3700,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:48:08.979Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/evidence/bughunt/bug_mode_1/test-results/02-rules-TC-R4-1-n0-v0-g0-m0-jpg-→-INVALID-M-0-·-D-—-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-e85cd0170af8ce819791",
+          "file": "02-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R4-2 n1_v0_g1_m0.jpg → OK (M 0 · D 0)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3094,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:48:12.684Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/evidence/bughunt/bug_mode_1/test-results/02-rules-TC-R4-2-n1-v0-g1-m0-jpg-→-OK-M-0-·-D-0-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-238bbcc99d615960b0f5",
+          "file": "02-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R4-3 n2_v0_g2_m0.jpg → OK (M 0 · D 0)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3384,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:48:15.783Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/evidence/bughunt/bug_mode_1/test-results/02-rules-TC-R4-3-n2-v0-g2-m0-jpg-→-OK-M-0-·-D-0-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-cd7d44abaeeb9c53e550",
+          "file": "02-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-PRI-1 n934579_v65421_g1000000_m2.jpg → ALERT (M 2 · D 0)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3157,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:48:19.172Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/evidence/bughunt/bug_mode_1/test-results/02-rules-TC-PRI-1-n934579--956b6-0-m2-jpg-→-ALERT-M-2-·-D-0-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-8ae3eb565bec8143d77a",
+          "file": "02-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-PRI-2 n10000_v700_g0_m2.jpg → INVALID (M 2 · D —)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3436,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:48:22.339Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/evidence/bughunt/bug_mode_1/test-results/02-rules-TC-PRI-2-n10000-v700-g0-m2-jpg-→-INVALID-M-2-·-D-—-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-ee02c5ff1dec56994a0b",
+          "file": "02-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "03-batch.spec.ts",
+      "file": "03-batch.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-G3-1 ด่วน 4 และ 5 รายการรับ · data-urgent ถูก",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1573,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:48:25.794Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/evidence/bughunt/bug_mode_1/test-results/03-batch-TC-G3-1-ด่วน-4-และ-5-รายการรับ-·-data-urgent-ถูก/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4fdad4abdc5211f09848-cdd72e46510ff36c960f",
+          "file": "03-batch.spec.ts",
+          "line": 72,
+          "column": 1
+        },
+        {
+          "title": "TC-G3-2 ด่วน 6 รายการปฏิเสธทั้งชุด",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1697,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:48:27.374Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/evidence/bughunt/bug_mode_1/test-results/03-batch-TC-G3-2-ด่วน-6-รายการปฏิเสธทั้งชุด/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4fdad4abdc5211f09848-94fdad3fb7472a3f9c4c",
+          "file": "03-batch.spec.ts",
+          "line": 85,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "04-g4.spec.ts",
+      "file": "04-g4.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-G4-1 ปกติ 10 + ด่วน 5 + 5 (แบบ V9)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5062,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:48:29.097Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/evidence/bughunt/bug_mode_1/test-results/04-g4-TC-G4-1-ปกติ-10-ด่วน-5-5-แบบ-V9-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "84b5c99dcc3b90135fb1-c627e7919b463f5b914f",
+          "file": "04-g4.spec.ts",
+          "line": 17,
+          "column": 1
+        },
+        {
+          "title": "TC-G4-2 ด่วนติดกัน 3 → ถัดไปด่วนได้ · ติดกัน 4 → ถัดไปต้องปกติ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2908,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:48:34.168Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/evidence/bughunt/bug_mode_1/test-results/04-g4-TC-G4-2-ด่วนติดกัน-3-ba675--·-ติดกัน-4-→-ถัดไปต้องปกติ/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "84b5c99dcc3b90135fb1-d69fbd178106b5be6873",
+          "file": "04-g4.spec.ts",
+          "line": 35,
+          "column": 1
+        },
+        {
+          "title": "TC-G4-3 ไม่มีปกติรอ → ด่วนติดกันได้ไม่จำกัด · FIFO · seq เริ่ม 1",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3150,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:48:37.086Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/evidence/bughunt/bug_mode_1/test-results/04-g4-TC-G4-3-ไม่มีปกติรอ--33afb-่จำกัด-·-FIFO-·-seq-เริ่ม-1/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "84b5c99dcc3b90135fb1-a5eb9c221c2611a6a6ac",
+          "file": "04-g4.spec.ts",
+          "line": 49,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "05-g5.spec.ts",
+      "file": "05-g5.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-G5-1 ล้มเหลว 3 ครั้ง → ERROR ไม่มีครั้งที่ 4",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [
+                {
+                  "type": "nginx",
+                  "description": "76d5a11d616015a76134b32bd14d88b7|1797407321.609|172.19.0.4:8000|0.206|0.206|500|POST|/v1/chat/completions|hw-21b-2ogiw8\n1efa968fd231474e12ed4638c31c7031|1797407321.864|172.19.0.3:8000|0.205|0.205|500|POST|/v1/chat/completions|hw-21b-2ogiw8\n21651fed40051bd8845859155cf20763|1797407322.096|172.19.0.4:8000|0.203|0.203|500|POST|/v1/chat/completions|hw-21b-2ogiw8"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8456,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:48:40.251Z",
+                  "annotations": [
+                    {
+                      "type": "nginx",
+                      "description": "76d5a11d616015a76134b32bd14d88b7|1797407321.609|172.19.0.4:8000|0.206|0.206|500|POST|/v1/chat/completions|hw-21b-2ogiw8\n1efa968fd231474e12ed4638c31c7031|1797407321.864|172.19.0.3:8000|0.205|0.205|500|POST|/v1/chat/completions|hw-21b-2ogiw8\n21651fed40051bd8845859155cf20763|1797407322.096|172.19.0.4:8000|0.203|0.203|500|POST|/v1/chat/completions|hw-21b-2ogiw8"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/evidence/bughunt/bug_mode_1/test-results/05-g5-TC-G5-1-ล้มเหลว-3-ครั้ง-→-ERROR-ไม่มีครั้งที่-4/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4668a9b01bd8fe868d18-e3b281df55246506488a",
+          "file": "05-g5.spec.ts",
+          "line": 8,
+          "column": 1
+        },
+        {
+          "title": "TC-G5-2 ชุดผสม: ล้มเหลว 2 แล้วสำเร็จ · poison · รายการอื่นครบ (แบบ V10)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2913,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:48:48.712Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/evidence/bughunt/bug_mode_1/test-results/05-g5-TC-G5-2-ชุดผสม-ล้มเห-6ecd0-on-·-รายการอื่นครบ-แบบ-V10-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4668a9b01bd8fe868d18-8d9fa164ccee9add5843",
+          "file": "05-g5.spec.ts",
+          "line": 28,
+          "column": 1
+        },
+        {
+          "title": "TC-G5-3 ระดับ unit: timeout 59/60/61 วินาที และ JSON เสีย",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [
+                {
+                  "type": "measured",
+                  "description": "59s=OK/1 60s=OK/1 61s=OK/2 json=ERROR/3 nologprobs=ERROR/3"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 786,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:48:51.631Z",
+                  "annotations": [
+                    {
+                      "type": "measured",
+                      "description": "59s=OK/1 60s=OK/1 61s=OK/2 json=ERROR/3 nologprobs=ERROR/3"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4668a9b01bd8fe868d18-d00a20af45e05a1033f6",
+          "file": "05-g5.spec.ts",
+          "line": 50,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "06-g6.spec.ts",
+      "file": "06-g6.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-G6-1 P + n = 199 และ 200 รับ · P นับทั้ง U1 และ U2",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 6797,
+                  "error": {
+                    "message": "Error: staff2 batch 4 (P+n=200)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m",
+                    "stack": "Error: staff2 batch 4 (P+n=200)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m\n    at FILL200 (/workspace/plans/invoiceflow/test-e2e/helpers.ts:128:84)\n    at /workspace/plans/invoiceflow/test-e2e/specs/06-g6.spec.ts:14:3",
+                    "location": {
+                      "file": "/workspace/plans/invoiceflow/test-e2e/helpers.ts",
+                      "column": 84,
+                      "line": 128
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39m../helpers.ts:128\n\n \u001b[90m 126 |\u001b[39m   expect((\u001b[36mawait\u001b[39m \u001b[33mSUBMIT\u001b[39m(page\u001b[33m,\u001b[39m q\u001b[33m.\u001b[39mslice(\u001b[35m30\u001b[39m\u001b[33m,\u001b[39m \u001b[35m60\u001b[39m)))\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m \u001b[32m'staff2 batch 2'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 127 |\u001b[39m   expect((\u001b[36mawait\u001b[39m \u001b[33mSUBMIT\u001b[39m(page\u001b[33m,\u001b[39m q\u001b[33m.\u001b[39mslice(\u001b[35m60\u001b[39m\u001b[33m,\u001b[39m \u001b[35m79\u001b[39m)))\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m \u001b[32m'staff2 batch 3 (P+n=199)'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 128 |\u001b[39m   expect((\u001b[36mawait\u001b[39m \u001b[33mSUBMIT\u001b[39m(page\u001b[33m,\u001b[39m q\u001b[33m.\u001b[39mslice(\u001b[35m79\u001b[39m\u001b[33m,\u001b[39m \u001b[35m80\u001b[39m)))\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m \u001b[32m'staff2 batch 4 (P+n=200)'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 129 |\u001b[39m }\n \u001b[90m 130 |\u001b[39m\n \u001b[90m 131 |\u001b[39m \u001b[90m/** NGINX `log_format hw`: request_id|msec|upstream_addr|upstream_response_time|request_time|status|method|uri|tag */\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/plans/invoiceflow/test-e2e/helpers.ts",
+                        "column": 84,
+                        "line": 128
+                      },
+                      "message": "Error: staff2 batch 4 (P+n=200)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m\n\n\u001b[90m   at \u001b[39m../helpers.ts:128\n\n \u001b[90m 126 |\u001b[39m   expect((\u001b[36mawait\u001b[39m \u001b[33mSUBMIT\u001b[39m(page\u001b[33m,\u001b[39m q\u001b[33m.\u001b[39mslice(\u001b[35m30\u001b[39m\u001b[33m,\u001b[39m \u001b[35m60\u001b[39m)))\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m \u001b[32m'staff2 batch 2'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 127 |\u001b[39m   expect((\u001b[36mawait\u001b[39m \u001b[33mSUBMIT\u001b[39m(page\u001b[33m,\u001b[39m q\u001b[33m.\u001b[39mslice(\u001b[35m60\u001b[39m\u001b[33m,\u001b[39m \u001b[35m79\u001b[39m)))\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m \u001b[32m'staff2 batch 3 (P+n=199)'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 128 |\u001b[39m   expect((\u001b[36mawait\u001b[39m \u001b[33mSUBMIT\u001b[39m(page\u001b[33m,\u001b[39m q\u001b[33m.\u001b[39mslice(\u001b[35m79\u001b[39m\u001b[33m,\u001b[39m \u001b[35m80\u001b[39m)))\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m \u001b[32m'staff2 batch 4 (P+n=200)'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 129 |\u001b[39m }\n \u001b[90m 130 |\u001b[39m\n \u001b[90m 131 |\u001b[39m \u001b[90m/** NGINX `log_format hw`: request_id|msec|upstream_addr|upstream_response_time|request_time|status|method|uri|tag */\u001b[39m\n\u001b[2m    at FILL200 (/workspace/plans/invoiceflow/test-e2e/helpers.ts:128:84)\u001b[22m\n\u001b[2m    at /workspace/plans/invoiceflow/test-e2e/specs/06-g6.spec.ts:14:3\u001b[22m"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:48:52.430Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/evidence/bughunt/bug_mode_1/test-results/06-g6-TC-G6-1-P-n-199-และ-200-รับ-·-P-นับทั้ง-U1-และ-U2/video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/plans/invoiceflow/evidence/bughunt/bug_mode_1/test-results/06-g6-TC-G6-1-P-n-199-และ-200-รับ-·-P-นับทั้ง-U1-และ-U2/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/plans/invoiceflow/test-e2e/helpers.ts",
+                    "column": 84,
+                    "line": 128
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "92d4846e5d2a526e055e-0b2399ce78afdbb62bb4",
+          "file": "06-g6.spec.ts",
+          "line": 12,
+          "column": 1
+        },
+        {
+          "title": "TC-G6-2 P + n = 201 · 208 · 209 → 429 + Retry-After",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 8456,
+                  "error": {
+                    "message": "Error: staff2 batch 4 (P+n=200)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m",
+                    "stack": "Error: staff2 batch 4 (P+n=200)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m\n    at FILL200 (/workspace/plans/invoiceflow/test-e2e/helpers.ts:128:84)\n    at /workspace/plans/invoiceflow/test-e2e/specs/06-g6.spec.ts:21:3",
+                    "location": {
+                      "file": "/workspace/plans/invoiceflow/test-e2e/helpers.ts",
+                      "column": 84,
+                      "line": 128
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39m../helpers.ts:128\n\n \u001b[90m 126 |\u001b[39m   expect((\u001b[36mawait\u001b[39m \u001b[33mSUBMIT\u001b[39m(page\u001b[33m,\u001b[39m q\u001b[33m.\u001b[39mslice(\u001b[35m30\u001b[39m\u001b[33m,\u001b[39m \u001b[35m60\u001b[39m)))\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m \u001b[32m'staff2 batch 2'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 127 |\u001b[39m   expect((\u001b[36mawait\u001b[39m \u001b[33mSUBMIT\u001b[39m(page\u001b[33m,\u001b[39m q\u001b[33m.\u001b[39mslice(\u001b[35m60\u001b[39m\u001b[33m,\u001b[39m \u001b[35m79\u001b[39m)))\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m \u001b[32m'staff2 batch 3 (P+n=199)'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 128 |\u001b[39m   expect((\u001b[36mawait\u001b[39m \u001b[33mSUBMIT\u001b[39m(page\u001b[33m,\u001b[39m q\u001b[33m.\u001b[39mslice(\u001b[35m79\u001b[39m\u001b[33m,\u001b[39m \u001b[35m80\u001b[39m)))\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m \u001b[32m'staff2 batch 4 (P+n=200)'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 129 |\u001b[39m }\n \u001b[90m 130 |\u001b[39m\n \u001b[90m 131 |\u001b[39m \u001b[90m/** NGINX `log_format hw`: request_id|msec|upstream_addr|upstream_response_time|request_time|status|method|uri|tag */\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/plans/invoiceflow/test-e2e/helpers.ts",
+                        "column": 84,
+                        "line": 128
+                      },
+                      "message": "Error: staff2 batch 4 (P+n=200)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m\n\n\u001b[90m   at \u001b[39m../helpers.ts:128\n\n \u001b[90m 126 |\u001b[39m   expect((\u001b[36mawait\u001b[39m \u001b[33mSUBMIT\u001b[39m(page\u001b[33m,\u001b[39m q\u001b[33m.\u001b[39mslice(\u001b[35m30\u001b[39m\u001b[33m,\u001b[39m \u001b[35m60\u001b[39m)))\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m \u001b[32m'staff2 batch 2'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 127 |\u001b[39m   expect((\u001b[36mawait\u001b[39m \u001b[33mSUBMIT\u001b[39m(page\u001b[33m,\u001b[39m q\u001b[33m.\u001b[39mslice(\u001b[35m60\u001b[39m\u001b[33m,\u001b[39m \u001b[35m79\u001b[39m)))\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m \u001b[32m'staff2 batch 3 (P+n=199)'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 128 |\u001b[39m   expect((\u001b[36mawait\u001b[39m \u001b[33mSUBMIT\u001b[39m(page\u001b[33m,\u001b[39m q\u001b[33m.\u001b[39mslice(\u001b[35m79\u001b[39m\u001b[33m,\u001b[39m \u001b[35m80\u001b[39m)))\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m \u001b[32m'staff2 batch 4 (P+n=200)'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 129 |\u001b[39m }\n \u001b[90m 130 |\u001b[39m\n \u001b[90m 131 |\u001b[39m \u001b[90m/** NGINX `log_format hw`: request_id|msec|upstream_addr|upstream_response_time|request_time|status|method|uri|tag */\u001b[39m\n\u001b[2m    at FILL200 (/workspace/plans/invoiceflow/test-e2e/helpers.ts:128:84)\u001b[22m\n\u001b[2m    at /workspace/plans/invoiceflow/test-e2e/specs/06-g6.spec.ts:21:3\u001b[22m"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:49:01.311Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/evidence/bughunt/bug_mode_1/test-results/06-g6-TC-G6-2-P-n-201-·-208-·-209-→-429-Retry-After/video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/plans/invoiceflow/evidence/bughunt/bug_mode_1/test-results/06-g6-TC-G6-2-P-n-201-·-208-·-209-→-429-Retry-After/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/plans/invoiceflow/test-e2e/helpers.ts",
+                    "column": 84,
+                    "line": 128
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "92d4846e5d2a526e055e-7b955f818831289ab921",
+          "file": "06-g6.spec.ts",
+          "line": 19,
+          "column": 1
+        },
+        {
+          "title": "TC-G6-3 ชุดด่วนไม่ถูกนับและไม่ถูกปฏิเสธที่ P = 200",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 6366,
+                  "error": {
+                    "message": "Error: staff2 batch 4 (P+n=200)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m",
+                    "stack": "Error: staff2 batch 4 (P+n=200)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m\n    at FILL200 (/workspace/plans/invoiceflow/test-e2e/helpers.ts:128:84)\n    at /workspace/plans/invoiceflow/test-e2e/specs/06-g6.spec.ts:35:3",
+                    "location": {
+                      "file": "/workspace/plans/invoiceflow/test-e2e/helpers.ts",
+                      "column": 84,
+                      "line": 128
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39m../helpers.ts:128\n\n \u001b[90m 126 |\u001b[39m   expect((\u001b[36mawait\u001b[39m \u001b[33mSUBMIT\u001b[39m(page\u001b[33m,\u001b[39m q\u001b[33m.\u001b[39mslice(\u001b[35m30\u001b[39m\u001b[33m,\u001b[39m \u001b[35m60\u001b[39m)))\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m \u001b[32m'staff2 batch 2'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 127 |\u001b[39m   expect((\u001b[36mawait\u001b[39m \u001b[33mSUBMIT\u001b[39m(page\u001b[33m,\u001b[39m q\u001b[33m.\u001b[39mslice(\u001b[35m60\u001b[39m\u001b[33m,\u001b[39m \u001b[35m79\u001b[39m)))\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m \u001b[32m'staff2 batch 3 (P+n=199)'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 128 |\u001b[39m   expect((\u001b[36mawait\u001b[39m \u001b[33mSUBMIT\u001b[39m(page\u001b[33m,\u001b[39m q\u001b[33m.\u001b[39mslice(\u001b[35m79\u001b[39m\u001b[33m,\u001b[39m \u001b[35m80\u001b[39m)))\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m \u001b[32m'staff2 batch 4 (P+n=200)'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 129 |\u001b[39m }\n \u001b[90m 130 |\u001b[39m\n \u001b[90m 131 |\u001b[39m \u001b[90m/** NGINX `log_format hw`: request_id|msec|upstream_addr|upstream_response_time|request_time|status|method|uri|tag */\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/plans/invoiceflow/test-e2e/helpers.ts",
+                        "column": 84,
+                        "line": 128
+                      },
+                      "message": "Error: staff2 batch 4 (P+n=200)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m429\u001b[39m\n\n\u001b[90m   at \u001b[39m../helpers.ts:128\n\n \u001b[90m 126 |\u001b[39m   expect((\u001b[36mawait\u001b[39m \u001b[33mSUBMIT\u001b[39m(page\u001b[33m,\u001b[39m q\u001b[33m.\u001b[39mslice(\u001b[35m30\u001b[39m\u001b[33m,\u001b[39m \u001b[35m60\u001b[39m)))\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m \u001b[32m'staff2 batch 2'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 127 |\u001b[39m   expect((\u001b[36mawait\u001b[39m \u001b[33mSUBMIT\u001b[39m(page\u001b[33m,\u001b[39m q\u001b[33m.\u001b[39mslice(\u001b[35m60\u001b[39m\u001b[33m,\u001b[39m \u001b[35m79\u001b[39m)))\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m \u001b[32m'staff2 batch 3 (P+n=199)'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 128 |\u001b[39m   expect((\u001b[36mawait\u001b[39m \u001b[33mSUBMIT\u001b[39m(page\u001b[33m,\u001b[39m q\u001b[33m.\u001b[39mslice(\u001b[35m79\u001b[39m\u001b[33m,\u001b[39m \u001b[35m80\u001b[39m)))\u001b[33m.\u001b[39mstatus\u001b[33m,\u001b[39m \u001b[32m'staff2 batch 4 (P+n=200)'\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[35m201\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 129 |\u001b[39m }\n \u001b[90m 130 |\u001b[39m\n \u001b[90m 131 |\u001b[39m \u001b[90m/** NGINX `log_format hw`: request_id|msec|upstream_addr|upstream_response_time|request_time|status|method|uri|tag */\u001b[39m\n\u001b[2m    at FILL200 (/workspace/plans/invoiceflow/test-e2e/helpers.ts:128:84)\u001b[22m\n\u001b[2m    at /workspace/plans/invoiceflow/test-e2e/specs/06-g6.spec.ts:35:3\u001b[22m"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:49:11.779Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/evidence/bughunt/bug_mode_1/test-results/06-g6-TC-G6-3-ชุดด่วนไม่ถูกนับและไม่ถูกปฏิเสธที่-P-200/video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/plans/invoiceflow/evidence/bughunt/bug_mode_1/test-results/06-g6-TC-G6-3-ชุดด่วนไม่ถูกนับและไม่ถูกปฏิเสธที่-P-200/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/plans/invoiceflow/test-e2e/helpers.ts",
+                    "column": 84,
+                    "line": 128
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "92d4846e5d2a526e055e-dfa55264ce4e37419f93",
+          "file": "06-g6.spec.ts",
+          "line": 33,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-16T07:47:28.289Z",
+    "duration": 110239.813,
+    "expected": 21,
+    "skipped": 0,
+    "unexpected": 5,
+    "flaky": 0
+  }
+}
