@@ -1,0 +1,2312 @@
+### 2026-12-16T08:15:52Z [api as -] POST /api/test/reset -H X-Test-Key:hw-test-key
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:15:52 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"ok":true,"dispatcher_paused":false,"urgent_streak":0,"last_dispatch_seq":0}
+
+### 2026-12-16T08:15:52Z [api as staff1] POST /api/batches -F files=@n10000_v700_g0_m0_i1.jpg -F files=@n10000_v700_g0_m0_i2.jpg -F files=@n10000_v700_g10700_m0_k001.jpg -F files=@n10000_v700_g10700_m0_k002.jpg -F files=@n10000_v700_g10700_m0_k003.jpg -F files=@n10000_v700_g10700_m0_k004.jpg -F files=@n10000_v700_g10700_m0_k005.jpg -F files=@n10000_v700_g10700_m0_k006.jpg -F files=@n10000_v700_g10700_m0_k007.jpg -F files=@n10000_v700_g10700_m0_k008.jpg -F files=@n10000_v700_g10700_m0_k009.jpg -F files=@n10000_v700_g10700_m0_k010.jpg -F files=@n10000_v700_g10700_m0_k011.jpg -F files=@n10000_v700_g10700_m0_k012.jpg -F files=@n10000_v700_g10700_m0_k013.jpg -F files=@n10000_v700_g10700_m0_k014.jpg -F files=@n10000_v700_g10700_m0_k015.jpg -F files=@n10000_v700_g10700_m0_k016.jpg -F files=@n10000_v700_g10700_m0_k017.jpg -F files=@n10000_v700_g10700_m0_k018.jpg -F files=@n10000_v700_g10700_m0_k019.jpg -F files=@n10000_v700_g10700_m0_k020.jpg -F files=@n10000_v700_g10700_m0_k021.jpg -F files=@n10000_v700_g10700_m0_k022.jpg -F files=@n10000_v700_g10700_m0_k023.jpg -F files=@n10000_v700_g10700_m0_k024.jpg -F files=@n10000_v700_g10700_m0_k025.jpg -F files=@n10000_v700_g10700_m0_k026.jpg -F files=@n10000_v700_g10700_m0_k027.jpg -F files=@n10000_v700_g10700_m0_k028.jpg
+
+
+### 2026-12-16T08:15:52Z [api as staff1] POST /api/batches -F files=@n10000_v700_g10700_m0_k029.jpg -F files=@n10000_v700_g10700_m0_k030.jpg -F files=@n10000_v700_g10700_m0_k031.jpg -F files=@n10000_v700_g10700_m0_k032.jpg -F files=@n10000_v700_g10700_m0_k033.jpg -F files=@n10000_v700_g10700_m0_k034.jpg -F files=@n10000_v700_g10700_m0_k035.jpg -F files=@n10000_v700_g10700_m0_k036.jpg -F files=@n10000_v700_g10700_m0_k037.jpg -F files=@n10000_v700_g10700_m0_k038.jpg -F files=@n10000_v700_g10700_m0_k039.jpg -F files=@n10000_v700_g10700_m0_k040.jpg -F files=@n10000_v700_g10700_m0_k041.jpg -F files=@n10000_v700_g10700_m0_k042.jpg -F files=@n10000_v700_g10700_m0_k043.jpg -F files=@n10000_v700_g10700_m0_k044.jpg -F files=@n10000_v700_g10700_m0_k045.jpg -F files=@n10000_v700_g10700_m0_k046.jpg -F files=@n10000_v700_g10700_m0_k047.jpg -F files=@n10000_v700_g10700_m0_k048.jpg -F files=@n10000_v700_g10700_m0_k049.jpg -F files=@n10000_v700_g10700_m0_k050.jpg -F files=@n10000_v700_g10700_m0_k051.jpg -F files=@n10000_v700_g10700_m0_k052.jpg -F files=@n10000_v700_g10700_m0_k053.jpg -F files=@n10000_v700_g10700_m0_k054.jpg -F files=@n10000_v700_g10700_m0_k055.jpg -F files=@n10000_v700_g10700_m0_k056.jpg -F files=@n10000_v700_g10700_m0_k057.jpg -F files=@n10000_v700_g10700_m0_k058.jpg
+
+
+### 2026-12-16T08:15:52Z [api as staff1] POST /api/batches -F files=@n10000_v700_g10700_m0_k059.jpg -F files=@n10000_v700_g10700_m0_k060.jpg -F files=@n10000_v700_g10700_m0_k061.jpg -F files=@n10000_v700_g10700_m0_k062.jpg -F files=@n10000_v700_g10700_m0_k063.jpg -F files=@n10000_v700_g10700_m0_k064.jpg -F files=@n10000_v700_g10700_m0_k065.jpg -F files=@n10000_v700_g10700_m0_k066.jpg -F files=@n10000_v700_g10700_m0_k067.jpg -F files=@n10000_v700_g10700_m0_k068.jpg -F files=@n10000_v700_g10700_m0_k069.jpg -F files=@n10000_v700_g10700_m0_k070.jpg -F files=@n10000_v700_g10700_m0_k071.jpg -F files=@n10000_v700_g10700_m0_k072.jpg -F files=@n10000_v700_g10700_m0_k073.jpg -F files=@n10000_v700_g10700_m0_k074.jpg -F files=@n10000_v700_g10700_m0_k075.jpg -F files=@n10000_v700_g10700_m0_k076.jpg -F files=@n10000_v700_g10700_m0_k077.jpg -F files=@n10000_v700_g10700_m0_k078.jpg -F files=@n10000_v700_g10700_m0_k079.jpg -F files=@n10000_v700_g10700_m0_k080.jpg -F files=@n10000_v700_g10700_m0_k081.jpg -F files=@n10000_v700_g10700_m0_k082.jpg -F files=@n10000_v700_g10700_m0_k083.jpg -F files=@n10000_v700_g10700_m0_k084.jpg -F files=@n10000_v700_g10700_m0_k085.jpg -F files=@n10000_v700_g10700_m0_k086.jpg -F files=@n10000_v700_g10700_m0_k087.jpg -F files=@n10000_v700_g10700_m0_k088.jpg
+
+
+### 2026-12-16T08:15:52Z [api as staff1] POST /api/batches -F files=@n10000_v700_g10700_m0_k089.jpg -F files=@n10000_v700_g10700_m0_k090.jpg -F files=@n10000_v700_g10700_m0_k091.jpg -F files=@n10000_v700_g10700_m0_k092.jpg -F files=@n10000_v700_g10700_m0_k093.jpg -F files=@n10000_v700_g10700_m0_k094.jpg -F files=@n10000_v700_g10700_m0_k095.jpg -F files=@n10000_v700_g10700_m0_k096.jpg -F files=@n10000_v700_g10700_m0_k097.jpg -F files=@n10000_v700_g10700_m0_k098.jpg -F files=@n10000_v700_g10700_m0_k099.jpg -F files=@n10000_v700_g10700_m0_k100.jpg -F files=@n10000_v700_g10700_m0_k101.jpg -F files=@n10000_v700_g10700_m0_k102.jpg -F files=@n10000_v700_g10700_m0_k103.jpg -F files=@n10000_v700_g10700_m0_k104.jpg -F files=@n10000_v700_g10700_m0_k105.jpg -F files=@n10000_v700_g10700_m0_k106.jpg -F files=@n10000_v700_g10700_m0_k107.jpg -F files=@n10000_v700_g10700_m0_poison.jpg -F files=@n10000_v700_g10700_m1_w01.jpg -F files=@n10000_v700_g10700_m1_w02.jpg -F files=@n10000_v700_g10700_m1_w03.jpg -F files=@n10000_v700_g10700_m1_w04.jpg -F files=@n10000_v700_g10700_m1_w05.jpg -F files=@n10000_v700_g10700_m1_w06.jpg -F files=@n10000_v700_g10700_m1_w07.jpg -F files=@n10000_v700_g10700_m1_w08.jpg -F files=@n10000_v700_g10700_m1_w09.jpg -F files=@n10000_v700_g10700_m1_w10.jpg
+
+
+### 2026-12-16T08:15:52Z [api as staff1] POST /api/batches -F files=@n10000_v700_g10700_m1_w11.jpg -F files=@n10000_v700_g10700_m1_w12.jpg -F files=@n10000_v700_g10700_m1_w13.jpg -F files=@n10000_v700_g10700_m1_w14.jpg -F files=@n10000_v700_g10700_m1_w15.jpg -F files=@n10000_v700_g10700_m1_w16.jpg -F files=@n10000_v700_g10700_m1_w17.jpg -F files=@n10000_v700_g10700_m1_w18.jpg -F files=@n10000_v700_g10700_m1_w19.jpg -F files=@n10000_v700_g10700_m1_w20.jpg -F files=@n10000_v700_g10700_m1_w21.jpg -F files=@n10000_v700_g10700_m1_w22.jpg -F files=@n10000_v700_g10700_m1_w23.jpg -F files=@n10000_v700_g10700_m1_w24.jpg -F files=@n10000_v700_g10700_m1_w25.jpg -F files=@n10000_v700_g10700_m1_w26.jpg -F files=@n10000_v700_g10700_m1_w27.jpg
+
+
+### 2026-12-16T08:15:52Z [api as staff2] POST /api/batches -F files=@n10000_v700_g10700_m0_u1.jpg -F files=@n10000_v700_g10700_m0_u2.jpg -F files=@n10000_v700_g10700_m0_u3.jpg -F files=@n10000_v700_g10700_m0_u4.jpg -F files=@n10000_v700_g10700_m1_u5.jpg
+
+
+### 2026-12-16T08:16:02Z [api as staff1] POST /api/batches -F files=@/workspace/clone-b/explore/f5/n10000_v700_g0_m0_i1.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g0_m0_i2.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k001.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k002.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k003.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k004.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k005.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k006.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k007.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k008.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k009.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k010.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k011.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k012.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k013.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k014.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k015.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k016.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k017.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k018.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k019.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k020.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k021.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k022.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k023.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k024.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k025.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k026.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k027.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k028.jpg
+HTTP/1.1 201 Created
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:16:02 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"batch_id":"8cc6c667-fcdc-4306-921c-0c16b06e6b60","unit":"U1","urgent":false,"item_count":30,"items":[{"id":"a0281e00-df62-402f-b5fd-3c5b851a47e6","file_name":"n10000_v700_g0_m0_i1.jpg","status":"QUEUED"},{"id":"ac68d95e-1e6f-4636-8263-f79b4cceb1bf","file_name":"n10000_v700_g0_m0_i2.jpg","status":"QUEUED"},{"id":"e1515ba7-bce2-4241-a5c2-7b10b8425d96","file_name":"n10000_v700_g10700_m0_k001.jpg","status":"QUEUED"},{"id":"4c02e60e-10f4-4724-8d8c-ceff20b2e438","file_name":"n10000_v700_g10700_m0_k002.jpg","status":"QUEUED"},{"id":"c416f991-17f9-48ef-afe1-703e2a61f3c6","file_name":"n10000_v700_g10700_m0_k003.jpg","status":"QUEUED"},{"id":"19a07fba-9ace-4e92-9d83-54469aac0524","file_name":"n10000_v700_g10700_m0_k004.jpg","status":"QUEUED"},{"id":"dbe5f96a-ff02-44f8-b8e1-a0abca59e1b0","file_name":"n10000_v700_g10700_m0_k005.jpg","status":"QUEUED"},{"id":"4abd3736-6635-4523-ba7a-7bb4668204b9","file_name":"n10000_v700_g10700_m0_k006.jpg","status":"QUEUED"},{"id":"69b1f1ca-5716-4726-98ed-c6cf7d6ca4bc","file_name":"n10000_v700_g10700_m0_k007.jpg","status":"QUEUED"},{"id":"c04e04ed-bff4-4139-8453-20072acdcb52","file_name":"n10000_v700_g10700_m0_k008.jpg","status":"QUEUED"},{"id":"43b62be9-11e8-405a-a71b-194644873246","file_name":"n10000_v700_g10700_m0_k009.jpg","status":"QUEUED"},{"id":"c59cbc97-c0c7-4a69-8a43-e5cf2a9ca3fe","file_name":"n10000_v700_g10700_m0_k010.jpg","status":"QUEUED"},{"id":"73fd28ff-58de-4b6d-8f6e-2c49a4a50b62","file_name":"n10000_v700_g10700_m0_k011.jpg","status":"QUEUED"},{"id":"1ff4b36a-6ab9-4c03-a78e-12aa83e7d0e0","file_name":"n10000_v700_g10700_m0_k012.jpg","status":"QUEUED"},{"id":"4e195cad-8a95-4f22-b7b0-a0b8a50a28c8","file_name":"n10000_v700_g10700_m0_k013.jpg","status":"QUEUED"},{"id":"d71f6e85-4dbf-4273-b811-4a792e51904f","file_name":"n10000_v700_g10700_m0_k014.jpg","status":"QUEUED"},{"id":"5ca5b129-d5c8-46df-9f6e-55749c92536d","file_name":"n10000_v700_g10700_m0_k015.jpg","status":"QUEUED"},{"id":"fe066395-d082-4730-b487-4ac9ac2c90e0","file_name":"n10000_v700_g10700_m0_k016.jpg","status":"QUEUED"},{"id":"7f882743-9a42-48b3-acfc-be23c075948c","file_name":"n10000_v700_g10700_m0_k017.jpg","status":"QUEUED"},{"id":"467e864b-a09a-4b79-b61c-c5984cb64af0","file_name":"n10000_v700_g10700_m0_k018.jpg","status":"QUEUED"},{"id":"464b6d51-b8d2-4032-8a19-6d151bee7b1e","file_name":"n10000_v700_g10700_m0_k019.jpg","status":"QUEUED"},{"id":"28a08b53-a705-4ea3-9845-97bc79fe0c18","file_name":"n10000_v700_g10700_m0_k020.jpg","status":"QUEUED"},{"id":"eb9cc5ef-bae5-4940-94d6-5d7069cc60bf","file_name":"n10000_v700_g10700_m0_k021.jpg","status":"QUEUED"},{"id":"ac295321-eb94-48d7-8acc-d765fc6819c4","file_name":"n10000_v700_g10700_m0_k022.jpg","status":"QUEUED"},{"id":"b2a1f3
+### 2026-12-16T08:16:03Z [api as staff1] POST /api/batches -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k029.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k030.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k031.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k032.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k033.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k034.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k035.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k036.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k037.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k038.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k039.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k040.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k041.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k042.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k043.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k044.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k045.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k046.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k047.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k048.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k049.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k050.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k051.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k052.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k053.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k054.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k055.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k056.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k057.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k058.jpg
+HTTP/1.1 201 Created
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:16:03 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"batch_id":"ff246c3f-5952-430b-8adf-6463fb1bfaf8","unit":"U1","urgent":false,"item_count":30,"items":[{"id":"306a21df-4da0-4195-bf3c-31445f609a69","file_name":"n10000_v700_g10700_m0_k029.jpg","status":"QUEUED"},{"id":"3537c472-5f94-48a6-a6fb-5133bd14efe6","file_name":"n10000_v700_g10700_m0_k030.jpg","status":"QUEUED"},{"id":"14a35e54-6b75-49ce-87c0-04f6d9e91bc5","file_name":"n10000_v700_g10700_m0_k031.jpg","status":"QUEUED"},{"id":"d52217d0-d92b-447d-bb93-01e8b3bb20b2","file_name":"n10000_v700_g10700_m0_k032.jpg","status":"QUEUED"},{"id":"c39d5cd3-3c9c-4f3c-95ac-5c2d0731ea0e","file_name":"n10000_v700_g10700_m0_k033.jpg","status":"QUEUED"},{"id":"785a6c76-1969-49a6-ab56-81ba9a8c50f3","file_name":"n10000_v700_g10700_m0_k034.jpg","status":"QUEUED"},{"id":"7a27ae2f-7d13-46be-9344-0d51f4e799b9","file_name":"n10000_v700_g10700_m0_k035.jpg","status":"QUEUED"},{"id":"cd531244-3e29-4f06-9cf1-f29a24585da3","file_name":"n10000_v700_g10700_m0_k036.jpg","status":"QUEUED"},{"id":"13373354-600b-49ab-abd9-10ea3b747ad8","file_name":"n10000_v700_g10700_m0_k037.jpg","status":"QUEUED"},{"id":"1b5e971f-b9d8-4b97-a39b-42589f4c360a","file_name":"n10000_v700_g10700_m0_k038.jpg","status":"QUEUED"},{"id":"ebd7691b-a189-4d63-b741-e06ce7af422e","file_name":"n10000_v700_g10700_m0_k039.jpg","status":"QUEUED"},{"id":"cb123dda-ed13-4526-860c-62519f801ce0","file_name":"n10000_v700_g10700_m0_k040.jpg","status":"QUEUED"},{"id":"27759f01-08c0-4ac5-9394-93f31f2d97f0","file_name":"n10000_v700_g10700_m0_k041.jpg","status":"QUEUED"},{"id":"13b1ee70-6ea5-4b42-832e-a376b061f5b9","file_name":"n10000_v700_g10700_m0_k042.jpg","status":"QUEUED"},{"id":"2b5c87e0-3acf-4c23-8247-e47633d1aaf7","file_name":"n10000_v700_g10700_m0_k043.jpg","status":"QUEUED"},{"id":"80edabec-7f3e-4b57-b3b1-6b176aa836db","file_name":"n10000_v700_g10700_m0_k044.jpg","status":"QUEUED"},{"id":"eb11945b-7e68-4c78-a4f7-b6092762dbe2","file_name":"n10000_v700_g10700_m0_k045.jpg","status":"QUEUED"},{"id":"47ce1357-b9d5-45d0-85ff-e5235b9e0d5e","file_name":"n10000_v700_g10700_m0_k046.jpg","status":"QUEUED"},{"id":"7028477d-6faf-43e9-bc9a-c85471f60049","file_name":"n10000_v700_g10700_m0_k047.jpg","status":"QUEUED"},{"id":"e6be06dd-0538-4f49-bf1e-bed12cc5cc18","file_name":"n10000_v700_g10700_m0_k048.jpg","status":"QUEUED"},{"id":"848843eb-c75a-45a7-b005-51cca4331e94","file_name":"n10000_v700_g10700_m0_k049.jpg","status":"QUEUED"},{"id":"29d7cddc-b872-4a7b-882e-f50c08e62a99","file_name":"n10000_v700_g10700_m0_k050.jpg","status":"QUEUED"},{"id":"daae9661-bd1a-4e4e-91d0-d750dade2ee7","file_name":"n10000_v700_g10700_m0_k051.jpg","status":"QUEUED"},{"id":"7a34cf4f-97b5-429a-9189-5b8e4c66c5b6","file_name":"n10000_v700_g10700_m0_k052.jpg","status":"QUEUED"},{
+### 2026-12-16T08:16:03Z [api as staff1] POST /api/batches -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k059.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k060.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k061.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k062.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k063.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k064.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k065.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k066.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k067.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k068.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k069.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k070.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k071.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k072.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k073.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k074.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k075.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k076.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k077.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k078.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k079.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k080.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k081.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k082.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k083.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k084.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k085.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k086.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k087.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k088.jpg
+HTTP/1.1 201 Created
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:16:03 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"batch_id":"9287888e-50e4-4007-8b93-269e26855106","unit":"U1","urgent":false,"item_count":30,"items":[{"id":"488d11ce-a163-418d-a3fe-afef48fb35d2","file_name":"n10000_v700_g10700_m0_k059.jpg","status":"QUEUED"},{"id":"ef71f294-995f-4676-bb3f-450d0d0aeb4a","file_name":"n10000_v700_g10700_m0_k060.jpg","status":"QUEUED"},{"id":"af222ef5-2ab7-4658-9e71-df45b37bcc0c","file_name":"n10000_v700_g10700_m0_k061.jpg","status":"QUEUED"},{"id":"eb3a10ac-f9c7-468e-944f-0d8547f7a17b","file_name":"n10000_v700_g10700_m0_k062.jpg","status":"QUEUED"},{"id":"be046e8a-b5e8-40d5-a314-3fefa5719f51","file_name":"n10000_v700_g10700_m0_k063.jpg","status":"QUEUED"},{"id":"24163aef-de31-4ca7-9e7b-30b22ebe03f3","file_name":"n10000_v700_g10700_m0_k064.jpg","status":"QUEUED"},{"id":"200e4c85-82bc-42e1-9dba-68755b6e4733","file_name":"n10000_v700_g10700_m0_k065.jpg","status":"QUEUED"},{"id":"2043aa0b-68be-4d03-b3e0-d2f63c3400a4","file_name":"n10000_v700_g10700_m0_k066.jpg","status":"QUEUED"},{"id":"6a1a78ff-15f9-49a8-b625-16272012f544","file_name":"n10000_v700_g10700_m0_k067.jpg","status":"QUEUED"},{"id":"13b6f2c5-dd2a-42c9-904b-2e247df5fbad","file_name":"n10000_v700_g10700_m0_k068.jpg","status":"QUEUED"},{"id":"507544e5-6191-43a6-b390-daaac233e2fa","file_name":"n10000_v700_g10700_m0_k069.jpg","status":"QUEUED"},{"id":"fb6e9788-e992-4406-92cf-9220d011ee35","file_name":"n10000_v700_g10700_m0_k070.jpg","status":"QUEUED"},{"id":"1ff177b0-7d15-4d15-8834-aeaf696631bd","file_name":"n10000_v700_g10700_m0_k071.jpg","status":"QUEUED"},{"id":"b3529dd1-b77e-4b9f-90dd-6981a0eaac2a","file_name":"n10000_v700_g10700_m0_k072.jpg","status":"QUEUED"},{"id":"ce9d53c8-d625-4aa0-a3b1-96caf5f2476d","file_name":"n10000_v700_g10700_m0_k073.jpg","status":"QUEUED"},{"id":"6ad9750d-35a0-4c24-aafe-777bd221fe4d","file_name":"n10000_v700_g10700_m0_k074.jpg","status":"QUEUED"},{"id":"6481c9e0-26c8-44b2-a3a6-6f7663478253","file_name":"n10000_v700_g10700_m0_k075.jpg","status":"QUEUED"},{"id":"4b7debe7-42c4-42f8-8ac9-191529bfeff3","file_name":"n10000_v700_g10700_m0_k076.jpg","status":"QUEUED"},{"id":"8241f952-d0ef-46b5-a651-0bbf3d5c8513","file_name":"n10000_v700_g10700_m0_k077.jpg","status":"QUEUED"},{"id":"0b03fbb6-eea6-4a38-8163-d6ff30e6056d","file_name":"n10000_v700_g10700_m0_k078.jpg","status":"QUEUED"},{"id":"8bd8ad93-86fc-4e61-978d-22aa0e43ffe9","file_name":"n10000_v700_g10700_m0_k079.jpg","status":"QUEUED"},{"id":"e0551850-45b2-48a2-8213-760831043af3","file_name":"n10000_v700_g10700_m0_k080.jpg","status":"QUEUED"},{"id":"3286f92f-91dc-481b-8c24-6cbd3b9ab845","file_name":"n10000_v700_g10700_m0_k081.jpg","status":"QUEUED"},{"id":"2e0ba8cd-63e3-4d70-827c-3e40bd81d505","file_name":"n10000_v700_g10700_m0_k082.jpg","status":"QUEUED"},{
+### 2026-12-16T08:16:03Z [api as staff1] POST /api/batches -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k089.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k090.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k091.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k092.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k093.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k094.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k095.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k096.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k097.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k098.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k099.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k100.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k101.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k102.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k103.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k104.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k105.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k106.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_k107.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_poison.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m1_w01.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m1_w02.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m1_w03.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m1_w04.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m1_w05.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m1_w06.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m1_w07.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m1_w08.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m1_w09.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m1_w10.jpg
+HTTP/1.1 201 Created
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:16:03 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"batch_id":"28d48e01-aa6a-4bfb-9586-f3bd73f561cf","unit":"U1","urgent":false,"item_count":30,"items":[{"id":"27da4a81-838b-4850-bfea-92166b6414de","file_name":"n10000_v700_g10700_m0_k089.jpg","status":"QUEUED"},{"id":"90a7e488-7dc5-4675-9bbd-cfe6a510a283","file_name":"n10000_v700_g10700_m0_k090.jpg","status":"QUEUED"},{"id":"5ec8e3b8-33e0-4e68-a98f-3878177bd123","file_name":"n10000_v700_g10700_m0_k091.jpg","status":"QUEUED"},{"id":"c6002e01-e352-43f9-9338-6df2573e3a1d","file_name":"n10000_v700_g10700_m0_k092.jpg","status":"QUEUED"},{"id":"faecff4f-ae46-4f54-877b-5f31dece1a75","file_name":"n10000_v700_g10700_m0_k093.jpg","status":"QUEUED"},{"id":"934c3326-0c2e-4c4a-b353-3c3d9011245c","file_name":"n10000_v700_g10700_m0_k094.jpg","status":"QUEUED"},{"id":"ddace81b-f212-4956-9937-05390c32a71f","file_name":"n10000_v700_g10700_m0_k095.jpg","status":"QUEUED"},{"id":"c9f05783-e7e7-4506-beea-aba777047ec9","file_name":"n10000_v700_g10700_m0_k096.jpg","status":"QUEUED"},{"id":"6220f93e-a595-4a9c-acff-613ca0ee0c36","file_name":"n10000_v700_g10700_m0_k097.jpg","status":"QUEUED"},{"id":"0eb38c7d-42d1-427c-8d36-42a6aadf8983","file_name":"n10000_v700_g10700_m0_k098.jpg","status":"QUEUED"},{"id":"1136e488-bf4c-488e-b686-71f907db1eb9","file_name":"n10000_v700_g10700_m0_k099.jpg","status":"QUEUED"},{"id":"4a9512f3-a4dc-4163-b9c3-7ac63098b4c3","file_name":"n10000_v700_g10700_m0_k100.jpg","status":"QUEUED"},{"id":"3afbdc43-5b05-4f91-b8f6-d2d36b832887","file_name":"n10000_v700_g10700_m0_k101.jpg","status":"QUEUED"},{"id":"b5f93f0c-a523-438a-90d9-dc6fdd172ef4","file_name":"n10000_v700_g10700_m0_k102.jpg","status":"QUEUED"},{"id":"5806de20-5eb4-4948-99d7-719b5b59f487","file_name":"n10000_v700_g10700_m0_k103.jpg","status":"QUEUED"},{"id":"378a2617-682b-46ba-ab91-a85c75e16dda","file_name":"n10000_v700_g10700_m0_k104.jpg","status":"QUEUED"},{"id":"2f946af7-03c5-4938-b224-10f938b92717","file_name":"n10000_v700_g10700_m0_k105.jpg","status":"QUEUED"},{"id":"c42a3e97-916b-465c-9ff8-99d246b34f74","file_name":"n10000_v700_g10700_m0_k106.jpg","status":"QUEUED"},{"id":"2fc58fd0-c82b-4a69-ae3f-2797daa21d7f","file_name":"n10000_v700_g10700_m0_k107.jpg","status":"QUEUED"},{"id":"fa583771-92b2-46ae-8814-51d446c09d01","file_name":"n10000_v700_g10700_m0_poison.jpg","status":"QUEUED"},{"id":"fa2f8414-c6eb-4acc-9529-ea04140d9d97","file_name":"n10000_v700_g10700_m1_w01.jpg","status":"QUEUED"},{"id":"6849f719-69e2-47dc-9a4b-2823ce6d69ca","file_name":"n10000_v700_g10700_m1_w02.jpg","status":"QUEUED"},{"id":"2286e713-e295-4820-9bb1-b81e720b782e","file_name":"n10000_v700_g10700_m1_w03.jpg","status":"QUEUED"},{"id":"b126eed9-9abe-4305-8068-64a8edb0297b","file_name":"n10000_v700_g10700_m1_w04.jpg","status":"QUEUED"},{"i
+### 2026-12-16T08:16:03Z [api as staff1] POST /api/batches -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m1_w11.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m1_w12.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m1_w13.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m1_w14.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m1_w15.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m1_w16.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m1_w17.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m1_w18.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m1_w19.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m1_w20.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m1_w21.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m1_w22.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m1_w23.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m1_w24.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m1_w25.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m1_w26.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m1_w27.jpg
+HTTP/1.1 201 Created
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:16:03 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"batch_id":"67e5beb9-726d-4930-8808-0daa0f2fb135","unit":"U1","urgent":false,"item_count":17,"items":[{"id":"9aa0c9e6-08af-428d-b5ad-0f55f0a21a50","file_name":"n10000_v700_g10700_m1_w11.jpg","status":"QUEUED"},{"id":"abec4e47-ac56-4a0e-99c7-264e22be8cb8","file_name":"n10000_v700_g10700_m1_w12.jpg","status":"QUEUED"},{"id":"c6436c64-224b-4f8e-9e47-6c3273cbdf42","file_name":"n10000_v700_g10700_m1_w13.jpg","status":"QUEUED"},{"id":"4a02f4c4-4afa-4b11-99c3-c70ff97fdfe8","file_name":"n10000_v700_g10700_m1_w14.jpg","status":"QUEUED"},{"id":"10d988fd-f31f-4dfe-b311-a9f38ab806f7","file_name":"n10000_v700_g10700_m1_w15.jpg","status":"QUEUED"},{"id":"9f2c8cd3-cbb2-4655-b9f4-54b2187cbfe8","file_name":"n10000_v700_g10700_m1_w16.jpg","status":"QUEUED"},{"id":"ffb9f257-cb33-4dbe-86a5-c002092f92a3","file_name":"n10000_v700_g10700_m1_w17.jpg","status":"QUEUED"},{"id":"45c5a3dd-56c6-4d12-8f20-9f2c02aa9e60","file_name":"n10000_v700_g10700_m1_w18.jpg","status":"QUEUED"},{"id":"bf785cc6-893c-4431-9c40-af1b57cfbeaf","file_name":"n10000_v700_g10700_m1_w19.jpg","status":"QUEUED"},{"id":"87e15aa9-4312-4f2f-9cb9-9a128fb24181","file_name":"n10000_v700_g10700_m1_w20.jpg","status":"QUEUED"},{"id":"827fab4d-ab5f-432e-b588-b17efcf38fa5","file_name":"n10000_v700_g10700_m1_w21.jpg","status":"QUEUED"},{"id":"5fc139ca-2beb-4283-9bcf-9452850b7a88","file_name":"n10000_v700_g10700_m1_w22.jpg","status":"QUEUED"},{"id":"1b30f2ff-5e9b-4f6d-8733-e3b5dd69c0a0","file_name":"n10000_v700_g10700_m1_w23.jpg","status":"QUEUED"},{"id":"6d4a990f-24d9-4095-88d1-5eb65fc0f1b9","file_name":"n10000_v700_g10700_m1_w24.jpg","status":"QUEUED"},{"id":"76c3b817-a184-4a7b-8c7b-a822b5856300","file_name":"n10000_v700_g10700_m1_w25.jpg","status":"QUEUED"},{"id":"25f3485a-908c-4afe-b558-c26f910c3fcf","file_name":"n10000_v700_g10700_m1_w26.jpg","status":"QUEUED"},{"id":"8071b426-cc5a-484d-be33-0bef04aabff5","file_name":"n10000_v700_g10700_m1_w27.jpg","status":"QUEUED"}]}
+
+### 2026-12-16T08:16:03Z [api as staff2] POST /api/batches -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_u1.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_u2.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_u3.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m0_u4.jpg -F files=@/workspace/clone-b/explore/f5/n10000_v700_g10700_m1_u5.jpg
+HTTP/1.1 201 Created
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:16:03 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"batch_id":"8c838b9d-6053-469a-878f-e253cf784613","unit":"U2","urgent":false,"item_count":5,"items":[{"id":"7865bf9c-51a7-4abd-b886-fbea548df1a5","file_name":"n10000_v700_g10700_m0_u1.jpg","status":"QUEUED"},{"id":"545d88f8-f346-41a6-b0b5-8cb01352297f","file_name":"n10000_v700_g10700_m0_u2.jpg","status":"QUEUED"},{"id":"ed31e9de-80ba-4eed-897f-71e7abf35e64","file_name":"n10000_v700_g10700_m0_u3.jpg","status":"QUEUED"},{"id":"fc8f8eee-ff2d-43f9-907a-73eca416b65a","file_name":"n10000_v700_g10700_m0_u4.jpg","status":"QUEUED"},{"id":"d858a907-0f20-41ae-8c89-2a64e9aeb60a","file_name":"n10000_v700_g10700_m1_u5.jpg","status":"QUEUED"}]}
+
+### 2026-12-16T08:16:43Z [api as reviewer1] GET /api/results 
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:16:43 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"count":142,"items":[{"id":"d858a907-0f20-41ae-8c89-2a64e9aeb60a","batch_id":"8c838b9d-6053-469a-878f-e253cf784613","file_name":"n10000_v700_g10700_m1_u5.jpg","unit":"U2","urgent":false,"status":"WARN","original_status":"WARN","seq":142,"attempts":1,"upstream":"172.19.0.4:8000","request_id":"c9f29fb428d554949b416ff1f876b7da","invoice_no":null,"invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":10000,"vat_c":700,"gross_c":10700,"conf_pct":90,"m":1,"d":0,"error_message":null,"created_at":"2026-12-16T08:16:03.477Z","completed_at":"2026-12-16T08:16:11.694Z","override":null},{"id":"fc8f8eee-ff2d-43f9-907a-73eca416b65a","batch_id":"8c838b9d-6053-469a-878f-e253cf784613","file_name":"n10000_v700_g10700_m0_u4.jpg","unit":"U2","urgent":false,"status":"OK","original_status":"OK","seq":141,"attempts":1,"upstream":"172.19.0.3:8000","request_id":"b347efabdc38be182ac36846e5dc1ddb","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":10000,"vat_c":700,"gross_c":10700,"conf_pct":90,"m":0,"d":0,"error_message":null,"created_at":"2026-12-16T08:16:03.477Z","completed_at":"2026-12-16T08:16:11.683Z","override":null},{"id":"ed31e9de-80ba-4eed-897f-71e7abf35e64","batch_id":"8c838b9d-6053-469a-878f-e253cf784613","file_name":"n10000_v700_g10700_m0_u3.jpg","unit":"U2","urgent":false,"status":"OK","original_status":"OK","seq":140,"attempts":1,"upstream":"172.19.0.3:8000","request_id":"04de6385ecf02f2ee08be3e91bef85d0","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":10000,"vat_c":700,"gross_c":10700,"conf_pct":90,"m":0,"d":0,"error_message":null,"created_at":"2026-12-16T08:16:03.477Z","completed_at":"2026-12-16T08:16:11.640Z","override":null},{"id":"545d88f8-f346-41a6-b0b5-8cb01352297f","batch_id":"8c838b9d-6053-469a-878f-e253cf784613","file_name":"n10000_v700_g10700_m0_u2.jpg","unit":"U2","urgent":false,"status":"OK","original_status":"OK","seq":139,"attempts":1,"upstream":"172.19.0.4:8000","request_id":"7ef4ec19272a99b4e8f03d4a6dda49eb","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":10000,"vat_c":700,"gross_c":10700,"conf_pct":90,"m":0,"d":0,"error_message":null,"created_at":"2026-12-16T08:16:03.477Z","completed_at":"2026-12-16T08:16:11.620Z","override":null},{"id":"7865bf9c-51a7-4abd-b886-fbea548df1a5","batch_id":"8c838b9d-6053-469a-878f-e253cf784613","file_name":"n10000_v700_g10700_m0_u1.jpg","unit":"U2","urgent":false,"status":"OK","original_status":"OK","seq":138,"attempts":1,"upstream":"172.19.0.4:8000","request_id":"4279cc47be0a3e1eef60da2dc32fc1ec","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":10000,"vat_c":700,"gross_c":10700,"conf_pct":90,"m":0,"d":0,"
+### 2026-12-16T08:16:51Z $ playwright-cli cookie-clear
+### Ran Playwright code
+```js
+await page.context().clearCookies();
+```
+
+### 2026-12-16T08:16:52Z $ playwright-cli goto http://127.0.0.1:3430/login
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/login');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/login
+- Page Title: InvoiceFlow
+### Snapshot r160
+- [Snapshot](.playwright-cli/page-2026-12-16T08-16-53-872Z.yml)
+
+### 2026-12-16T08:16:53Z $ playwright-cli fill [data-testid=login-username] reviewer1
+### Ran Playwright code
+```js
+await page.locator('[data-testid=login-username]').fill('reviewer1');
+```
+
+### 2026-12-16T08:16:55Z $ playwright-cli fill [data-testid=login-password] Hw-test-pass
+### Ran Playwright code
+```js
+await page.locator('[data-testid=login-password]').fill('Hw-test-pass');
+```
+
+### 2026-12-16T08:16:57Z $ playwright-cli click [data-testid=login-submit]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=login-submit]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: InvoiceFlow
+### Snapshot r161
+- [Snapshot](.playwright-cli/page-2026-12-16T08-17-00-685Z.yml)
+
+### 2026-12-16T08:17:01Z $ playwright-cli eval () => location.pathname
+### Result
+"/results"
+### Ran Playwright code
+```js
+await page.evaluate('() => location.pathname');
+```
+
+### 2026-12-16T08:17:03Z $ playwright-cli goto http://127.0.0.1:3430/report
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/report');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/report
+- Page Title: InvoiceFlow
+### Snapshot r162
+- [Snapshot](.playwright-cli/page-2026-12-16T08-17-05-414Z.yml)
+
+### 2026-12-16T08:17:05Z $ playwright-cli eval () => [...document.querySelectorAll("[data-testid=report-row]")].map(r=>r.outerHTML.replace(/<td[^>]*>/g,"|").replace(/<[^>]+>/g,"")+" class="+r.className+" style="+getComputedStyle(r.querySelector("td:last-child")).color+" attrs="+[...r.attributes].map(a=>a.name+"="+a.value).join(",")).join("\n")+"\nDATE="+(document.querySelector("[data-testid=report-date]")?.value)
+### Result
+"|U1|137|107|27|0|2|1|79.9 class=rate-red style=rgb(198, 40, 40) attrs=class=rate-red,data-testid=report-row,data-date=2026-12-16,data-unit=U1,data-ok-rate=79.9,data-alert=red,data-total=137,data-n-ok=107,data-n-warn=27,data-n-alert=0,data-n-invalid=2,data-n-error=1\n|U2|5|4|1|0|0|0|80.0 class= style=rgb(29, 36, 51) attrs=data-testid=report-row,data-date=2026-12-16,data-unit=U2,data-ok-rate=80.0,data-alert=none,data-total=5,data-n-ok=4,data-n-warn=1,data-n-alert=0,data-n-invalid=0,data-n-error=0\nDATE=2026-12-16"
+### Ran Playwright code
+```js
+await page.evaluate('() => [...document.querySelectorAll("[data-testid=report-row]")].map(r=>r.outerHTML.replace(/<td[^>]*>/g,"|").replace(/<[^>]+>/g,"")+" class="+r.className+" style="+getComputedStyle(r.querySelector("td:last-child")).color+" attrs="+[...r.attributes].map(a=>a.name+"="+a.value).join(",")).join("\\n")+"\\nDATE="+(document.querySelector("[data-testid=report-date]")?.value)');
+```
+
+### 2026-12-16T08:17:07Z $ playwright-cli screenshot --filename=/workspace/clone-b/explore/CH-5/01-report-79.9.png
+### Result
+- [Screenshot of viewport](CH-5/01-report-79.9.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as CH-5/01-report-79.9.png
+await page.screenshot({
+  path: 'CH-5/01-report-79.9.png',
+  scale: 'css',
+  type: 'png'
+});
+```
+
+### 2026-12-16T08:17:08Z [api as reviewer1] GET /api/report/csv 
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-disposition: attachment; filename="report-2026-12-16.csv"
+content-type: text/csv; charset=utf-8
+Date: Wed, 16 Dec 2026 08:17:08 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+date,unit,total,ok,warn,alert,invalid,error,ok_rate
+2026-12-16,U1,137,107,27,0,2,1,79.9
+2026-12-16,U2,5,4,1,0,0,0,80.0
+
+### 2026-12-16T08:17:18Z $ playwright-cli goto http://127.0.0.1:3430/results
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/results');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: InvoiceFlow
+### Snapshot r163
+- [Snapshot](.playwright-cli/page-2026-12-16T08-17-20-158Z.yml)
+
+### 2026-12-16T08:17:20Z $ playwright-cli click [data-testid=result-row][data-item=n10000_v700_g10700_m1_w01.jpg] [data-testid=override-open]
+### Error
+SyntaxError: Failed to execute 'matches' on 'Element': '[data-testid=result-row][data-item=n10000_v700_g10700_m1_w01.jpg]' is not a valid selector.
+    at SelectorEvaluatorImpl._matchesCSS (<anonymous>:5949:20)
+    at <anonymous>:5821:31
+    at SelectorEvaluatorImpl._cached (<anonymous>:5742:20)
+    at SelectorEvaluatorImpl._matchesSimple (<anonymous>:5818:17)
+    at <anonymous>:5885:20
+    at SelectorEvaluatorImpl._cached (<anonymous>:5742:20)
+    at SelectorEvaluatorImpl._matchesParents (<anonymous>:5868:17)
+    at <anonymous>:5781:54
+    at Array.filter (<anonymous>)
+    at <anonymous>:5781:29
+
+### 2026-12-16T08:17:21Z $ playwright-cli eval () => [...document.querySelectorAll("[data-testid]")].map(e=>e.dataset.testid).filter(t=>!t.startsWith("result")).filter((v,i,a)=>a.indexOf(v)===i).join(",")
+### Result
+"nav,nav-results,nav-report,current-user,logout,override-open,build-stamp"
+### Ran Playwright code
+```js
+await page.evaluate('() => [...document.querySelectorAll("[data-testid]")].map(e=>e.dataset.testid).filter(t=>!t.startsWith("result")).filter((v,i,a)=>a.indexOf(v)===i).join(",")');
+```
+
+### 2026-12-16T08:17:22Z $ playwright-cli snapshot
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: InvoiceFlow
+### Snapshot r164
+```yaml
+- generic [active] [ref=f89e1]:
+  - banner [ref=f89e2]:
+    - link [ref=f89e3] [cursor=pointer]:
+      - /url: /
+      - img "InvoiceFlow" [ref=f89e4]
+      - text: InvoiceFlow
+    - navigation [ref=f89e5]:
+      - link "ผล" [ref=f89e6] [cursor=pointer]:
+        - /url: ""
+      - link "รายงานรายวัน" [ref=f89e7] [cursor=pointer]:
+        - /url: /report
+    - generic [ref=f89e8]:
+      - generic [ref=f89e9]: reviewer1 · ผู้ตรวจทาน
+      - button "ออกจากระบบ" [ref=f89e11] [cursor=pointer]
+  - main [ref=f89e12]:
+    - generic [ref=f89e13]:
+      - heading "ผลการอ่านใบแจ้งหนี้" [level=1] [ref=f89e14]
+      - paragraph [ref=f89e15]: แผนก U1 · U2 · ทั้งหมด 142 รายการ
+      - table [ref=f89e17]:
+        - rowgroup [ref=f89e18]:
+          - row [ref=f89e19]:
+            - columnheader "ไฟล์" [ref=f89e20]
+            - columnheader "แผนก" [ref=f89e21]
+            - columnheader "ด่วน" [ref=f89e22]
+            - columnheader "สถานะ" [ref=f89e23]
+            - columnheader "สถานะเดิม" [ref=f89e24]
+            - columnheader "เลขที่" [ref=f89e25]
+            - columnheader "วันที่" [ref=f89e26]
+            - columnheader "ผู้ขาย" [ref=f89e27]
+            - columnheader "ผู้ซื้อ" [ref=f89e28]
+            - columnheader "ยอดก่อนภาษี" [ref=f89e29]
+            - columnheader "ภาษี" [ref=f89e30]
+            - columnheader "ยอดรวม" [ref=f89e31]
+            - columnheader "M" [ref=f89e32]
+            - columnheader "D" [ref=f89e33]
+            - columnheader "conf_pct" [ref=f89e34]
+            - columnheader "seq" [ref=f89e35]
+            - columnheader "ครั้ง" [ref=f89e36]
+            - columnheader "upstream" [ref=f89e37]
+            - columnheader "request id" [ref=f89e38]
+            - columnheader "ส่งเมื่อ" [ref=f89e39]
+            - columnheader "แก้ผล" [ref=f89e40]
+        - rowgroup [ref=f89e41]:
+          - row [ref=f89e42]:
+            - cell "n10000_v700_g10700_m1_u5.jpg" [ref=f89e43]
+            - cell "U2" [ref=f89e44]
+            - cell "—" [ref=f89e45]
+            - cell "WARN" [ref=f89e46]
+            - cell "WARN" [ref=f89e48]
+            - cell "—" [ref=f89e49]
+            - cell "MOCK" [ref=f89e50]
+            - cell "MOCK" [ref=f89e51]
+            - cell "MOCK" [ref=f89e52]
+            - cell "$100.00" [ref=f89e53]
+            - cell "$7.00" [ref=f89e54]
+            - cell "$107.00" [ref=f89e55]
+            - cell "1" [ref=f89e56]
+            - cell "0" [ref=f89e57]
+            - cell "90%" [ref=f89e58]
+            - cell "142" [ref=f89e59]
+            - cell "1" [ref=f89e60]
+            - cell "172.19.0.4:8000" [ref=f89e61]
+            - cell "c9f29fb428d554949b416ff1f876b7da" [ref=f89e62]
+            - cell "2026-12-16 15:16:03" [ref=f89e63]
+            - cell [ref=f89e64]:
+              - button "แก้ผล" [ref=f89e65] [cursor=pointer]
+          - row [ref=f89e66]:
+            - cell "n10000_v700_g10700_m0_u4.jpg" [ref=f89e67]
+            - cell "U2" [ref=f89e68]
+            - cell "—" [ref=f89e69]
+            - cell "OK" [ref=f89e70]
+            - cell "OK" [ref=f89e72]
+            - cell "MOCK" [ref=f89e73]
+            - cell "MOCK" [ref=f89e74]
+            - cell "MOCK" [ref=f89e75]
+            - cell "MOCK" [ref=f89e76]
+            - cell "$100.00" [ref=f89e77]
+            - cell "$7.00" [ref=f89e78]
+            - cell "$107.00" [ref=f89e79]
+            - cell "0" [ref=f89e80]
+            - cell "0" [ref=f89e81]
+            - cell "90%" [ref=f89e82]
+            - cell "141" [ref=f89e83]
+            - cell "1" [ref=f89e84]
+            - cell "172.19.0.3:8000" [ref=f89e85]
+            - cell "b347efabdc38be182ac36846e5dc1ddb" [ref=f89e86]
+            - cell "2026-12-16 15:16:03" [ref=f89e87]
+            - cell [ref=f89e88]:
+              - button "แก้ผล" [ref=f89e89] [cursor=pointer]
+          - row [ref=f89e90]:
+            - cell "n10000_v700_g10700_m0_u3.jpg" [ref=f89e91]
+            - cell "U2" [ref=f89e92]
+            - cell "—" [ref=f89e93]
+            - cell "OK" [ref=f89e94]
+            - cell "OK" [ref=f89e96]
+            - cell "MOCK" [ref=f89e97]
+            - cell "MOCK" [ref=f89e98]
+            - cell "MOCK" [ref=f89e99]
+            - cell "MOCK" [ref=f89e100]
+            - cell "$100.00" [ref=f89e101]
+            - cell "$7.00" [ref=f89e102]
+            - cell "$107.00" [ref=f89e103]
+            - cell "0" [ref=f89e104]
+            - cell "0" [ref=f89e105]
+            - cell "90%" [ref=f89e106]
+            - cell "140" [ref=f89e107]
+            - cell "1" [ref=f89e108]
+            - cell "172.19.0.3:8000" [ref=f89e109]
+            - cell "04de6385ecf02f2ee08be3e91bef85d0" [ref=f89e110]
+            - cell "2026-12-16 15:16:03" [ref=f89e111]
+            - cell [ref=f89e112]:
+              - button "แก้ผล" [ref=f89e113] [cursor=pointer]
+          - row [ref=f89e114]:
+            - cell "n10000_v700_g10700_m0_u2.jpg" [ref=f89e115]
+            - cell "U2" [ref=f89e116]
+            - cell "—" [ref=f89e117]
+            - cell "OK" [ref=f89e118]
+            - cell "OK" [ref=f89e120]
+            - cell "MOCK" [ref=f89e121]
+            - cell "MOCK" [ref=f89e122]
+            - cell "MOCK" [ref=f89e123]
+            - cell "MOCK" [ref=f89e124]
+            - cell "$100.00" [ref=f89e125]
+            - cell "$7.00" [ref=f89e126]
+            - cell "$107.00" [ref=f89e127]
+            - cell "0" [ref=f89e128]
+            - cell "0" [ref=f89e129]
+            - cell "90%" [ref=f89e130]
+            - cell "139" [ref=f89e131]
+            - cell "1" [ref=f89e132]
+            - cell "172.19.0.4:8000" [ref=f89e133]
+            - cell "
+### 2026-12-16T08:17:30Z $ playwright-cli eval () => document.querySelector("[data-testid=result-row][data-item=\"n10000_v700_g10700_m1_w01.jpg\"]")?.outerHTML.slice(-600)
+### Result
+"_v700_g10700_m1_w01.jpg</td><td>U1</td><td>—</td><td><span class=\"badge badge-WARN\">WARN</span></td><td>WARN</td><td>—</td><td>MOCK</td><td>MOCK</td><td>MOCK</td><td class=\"num\">$100.00</td><td class=\"num\">$7.00</td><td class=\"num\">$107.00</td><td class=\"num\">1</td><td class=\"num\">0</td><td class=\"num\">90%</td><td class=\"num\">111</td><td class=\"num\">1</td><td>172.19.0.3:8000</td><td>3fb49669ff7d1fff3ae299404f206203</td><td>2026-12-16 15:16:03</td><td><button type=\"button\" class=\"secondary small\" data-testid=\"override-open\" data-id=\"fa2f8414-c6eb-4acc-9529-ea04140d9d97\">แก้ผล</button></td></tr>"
+### Ran Playwright code
+```js
+await page.evaluate('() => document.querySelector("[data-testid=result-row][data-item=\\"n10000_v700_g10700_m1_w01.jpg\\"]")?.outerHTML.slice(-600)');
+```
+
+### 2026-12-16T08:17:37Z $ playwright-cli click [data-id=fa2f8414-c6eb-4acc-9529-ea04140d9d97][data-testid=override-open]
+### Ran Playwright code
+```js
+await page.locator('[data-id=fa2f8414-c6eb-4acc-9529-ea04140d9d97][data-testid=override-open]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: InvoiceFlow
+### Snapshot r165
+- [Snapshot](.playwright-cli/page-2026-12-16T08-17-39-410Z.yml)
+### Snapshot changes since r164
+```diff
+- - generic [active] [ref=f89e1]:
++ - generic [ref=f89e1]:
+    - main [ref=f89e12]:
+      - generic [ref=f89e13]:
+        - table [ref=f89e17]:
+          - rowgroup [ref=f89e41]:
+            - row [ref=f89e786]:
+              - cell [ref=f89e808]:
+-               - button "แก้ผล" [ref=f89e809] [cursor=pointer]
++               - button "แก้ผล" [active] [ref=f89e809] [cursor=pointer]
++       - dialog "แก้ผล · n10000_v700_g10700_m1_w01.jpg" [ref=f89e3453]:
++         - heading "แก้ผล · n10000_v700_g10700_m1_w01.jpg" [level=2] [ref=f89e3454]
++         - paragraph [ref=f89e3455]: "สถานะปัจจุบัน: WARN"
++         - generic [ref=f89e3456]:
++           - generic [ref=f89e3457]:
++             - text: สถานะใหม่
++             - combobox "สถานะใหม่" [ref=f89e3458]:
++               - option "OK"
++               - option "WARN" [selected]
++               - option "ALERT"
++               - option "INVALID"
++           - generic [ref=f89e3459]:
++             - text: เหตุผล (อย่างน้อย 10 ตัวอักษร)
++             - textbox "เหตุผล (อย่างน้อย 10 ตัวอักษร)" [ref=f89e3460]
++           - generic [ref=f89e3461]:
++             - button "บันทึก" [ref=f89e3462] [cursor=pointer]
++             - button "ยกเลิก" [ref=f89e3463] [cursor=pointer]
+```
+
+### 2026-12-16T08:17:39Z $ playwright-cli eval () => [...document.querySelectorAll("[data-testid^=override]")].map(e=>e.dataset.testid+":"+e.tagName+":"+(e.getAttribute("type")||"")).join(",")
+### Result
+"override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-open:BUTTON:button,override-dialog:DIV:,override-status:SELECT:,override-reason:TEXTAREA:,override-submit:BUTTON:submit,override-cancel:BUTTON:button"
+### Ran Playwright code
+```js
+await page.evaluate('() => [...document.querySelectorAll("[data-testid^=override]")].map(e=>e.dataset.testid+":"+e.tagName+":"+(e.getAttribute("type")||"")).join(",")');
+```
+
+### 2026-12-16T08:17:41Z $ playwright-cli screenshot --filename=/workspace/clone-b/explore/CH-5/02-override-dialog.png
+### Result
+- [Screenshot of viewport](CH-5/02-override-dialog.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as CH-5/02-override-dialog.png
+await page.screenshot({
+  path: 'CH-5/02-override-dialog.png',
+  scale: 'css',
+  type: 'png'
+});
+```
+
+### 2026-12-16T08:17:56Z $ playwright-cli goto http://127.0.0.1:3430/results
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/results');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: InvoiceFlow
+### Snapshot r166
+- [Snapshot](.playwright-cli/page-2026-12-16T08-17-58-610Z.yml)
+
+### 2026-12-16T08:17:58Z $ playwright-cli click [data-id=fa2f8414-c6eb-4acc-9529-ea04140d9d97][data-testid=override-open]
+### Ran Playwright code
+```js
+await page.locator('[data-id=fa2f8414-c6eb-4acc-9529-ea04140d9d97][data-testid=override-open]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: InvoiceFlow
+### Snapshot r167
+- [Snapshot](.playwright-cli/page-2026-12-16T08-18-00-642Z.yml)
+### Snapshot changes since r166
+```diff
+- - generic [active] [ref=f90e1]:
++ - generic [ref=f90e1]:
+    - main [ref=f90e12]:
+      - generic [ref=f90e13]:
+        - table [ref=f90e17]:
+          - rowgroup [ref=f90e41]:
+            - row [ref=f90e786]:
+              - cell [ref=f90e808]:
+-               - button "แก้ผล" [ref=f90e809] [cursor=pointer]
++               - button "แก้ผล" [active] [ref=f90e809] [cursor=pointer]
++       - dialog "แก้ผล · n10000_v700_g10700_m1_w01.jpg" [ref=f90e3452]:
++         - heading "แก้ผล · n10000_v700_g10700_m1_w01.jpg" [level=2] [ref=f90e3453]
++         - paragraph [ref=f90e3454]: "สถานะปัจจุบัน: WARN"
++         - generic [ref=f90e3455]:
++           - generic [ref=f90e3456]:
++             - text: สถานะใหม่
++             - combobox "สถานะใหม่" [ref=f90e3457]:
++               - option "OK"
++               - option "WARN" [selected]
++               - option "ALERT"
++               - option "INVALID"
++           - generic [ref=f90e3458]:
++             - text: เหตุผล (อย่างน้อย 10 ตัวอักษร)
++             - textbox "เหตุผล (อย่างน้อย 10 ตัวอักษร)" [ref=f90e3459]
++           - generic [ref=f90e3460]:
++             - button "บันทึก" [ref=f90e3461] [cursor=pointer]
++             - button "ยกเลิก" [ref=f90e3462] [cursor=pointer]
+    ...
++   - alert [ref=f90e3463]
+```
+
+### 2026-12-16T08:18:01Z $ playwright-cli select [data-testid=override-status] OK
+### Ran Playwright code
+```js
+await page.locator('[data-testid=override-status]').selectOption('OK');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: InvoiceFlow
+### Snapshot r168
+- [Snapshot](.playwright-cli/page-2026-12-16T08-18-02-091Z.yml)
+### Snapshot changes since r167
+```diff
+  - generic [ref=f90e1]:
+    - main [ref=f90e12]:
+      - generic [ref=f90e13]:
+        - dialog "แก้ผล · n10000_v700_g10700_m1_w01.jpg" [ref=f90e3452]:
+          - generic [ref=f90e3455]:
+            - generic [ref=f90e3456]:
+              - combobox "สถานะใหม่" [ref=f90e3457]:
+-               - option "OK"
+-               - option "WARN" [selected]
++               - option "OK" [selected]
++               - option "WARN"
+```
+
+### 2026-12-16T08:18:02Z $ playwright-cli fill [data-testid=override-reason] ทดสอบเหตุ
+### Ran Playwright code
+```js
+await page.locator('[data-testid=override-reason]').fill('ทดสอบเหตุ');
+```
+
+### 2026-12-16T08:18:03Z $ playwright-cli click [data-testid=override-submit]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=override-submit]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: InvoiceFlow
+- Console: 1 errors, 0 warnings
+### Snapshot r169
+- [Snapshot](.playwright-cli/page-2026-12-16T08-18-05-266Z.yml)
+### Snapshot changes since r168
+```diff
+- - generic [ref=f90e1]:
++ - generic [active] [ref=f90e1]:
+    - main [ref=f90e12]:
+      - generic [ref=f90e13]:
+        - table [ref=f90e17]:
+          - rowgroup [ref=f90e41]:
+            - row [ref=f90e786]:
+              - cell [ref=f90e808]:
+-               - button "แก้ผล" [active] [ref=f90e809] [cursor=pointer]
++               - button "แก้ผล" [ref=f90e809] [cursor=pointer]
+        - dialog "แก้ผล · n10000_v700_g10700_m1_w01.jpg" [ref=f90e3452]:
+          - generic [ref=f90e3455]:
+            - generic [ref=f90e3458]:
+-             - textbox "เหตุผล (อย่างน้อย 10 ตัวอักษร)" [ref=f90e3459]
++             - textbox "เหตุผล (อย่างน้อย 10 ตัวอักษร)" [ref=f90e3459]: ทดสอบเหตุ
++           - alert [ref=f90e3464]: เหตุผลต้องมีอย่างน้อย 10 ตัวอักษร (มี 9)
+```
+### Events
+- New console entries: .playwright-cli/console-2026-12-16T08-17-57-275Z.log#L1
+
+### 2026-12-16T08:18:06Z $ playwright-cli eval () => { const d=document.querySelector('[data-testid=override-dialog]'); const r=document.querySelector('[data-testid=result-row][data-id="fa2f8414-c6eb-4acc-9529-ea04140d9d97"]'); return 'dialog='+(d?d.innerText.replace(/\n/g,' / ').slice(-160):'closed')+' || row status='+r?.dataset.status+' orig='+r?.dataset.originalStatus }
+### Result
+"dialog=/ สถานะปัจจุบัน: WARN /  / สถานะใหม่ / OK / WARN / ALERT / INVALID / เหตุผล (อย่างน้อย 10 ตัวอักษร) / เหตุผลต้องมีอย่างน้อย 10 ตัวอักษร (มี 9) / บันทึก / ยกเลิก || row status=WARN orig=WARN"
+### Ran Playwright code
+```js
+await page.evaluate('() => { const d=document.querySelector(\'[data-testid=override-dialog]\'); const r=document.querySelector(\'[data-testid=result-row][data-id="fa2f8414-c6eb-4acc-9529-ea04140d9d97"]\'); return \'dialog=\'+(d?d.innerText.replace(/\\n/g,\' / \').slice(-160):\'closed\')+\' || row status=\'+r?.dataset.status+\' orig=\'+r?.dataset.originalStatus }');
+```
+
+### 2026-12-16T08:18:07Z $ playwright-cli requests
+### Result
+809. [POST] http://127.0.0.1:3430/api/items/fa2f8414-c6eb-4acc-9529-ea04140d9d97/override => [422] Unprocessable Entity
+Note: 8 static requests not shown, run with --static option to see them.
+
+### 2026-12-16T08:18:08Z $ playwright-cli screenshot --filename=/workspace/clone-b/explore/CH-5/03-reason-9cp.png
+### Result
+- [Screenshot of viewport](CH-5/03-reason-9cp.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as CH-5/03-reason-9cp.png
+await page.screenshot({
+  path: 'CH-5/03-reason-9cp.png',
+  scale: 'css',
+  type: 'png'
+});
+```
+
+### 2026-12-16T08:18:09Z $ playwright-cli goto http://127.0.0.1:3430/results
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/results');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: InvoiceFlow
+### Snapshot r170
+- [Snapshot](.playwright-cli/page-2026-12-16T08-18-11-162Z.yml)
+
+### 2026-12-16T08:18:11Z $ playwright-cli click [data-id=fa2f8414-c6eb-4acc-9529-ea04140d9d97][data-testid=override-open]
+### Ran Playwright code
+```js
+await page.locator('[data-id=fa2f8414-c6eb-4acc-9529-ea04140d9d97][data-testid=override-open]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: InvoiceFlow
+### Snapshot r171
+- [Snapshot](.playwright-cli/page-2026-12-16T08-18-12-932Z.yml)
+### Snapshot changes since r170
+```diff
+- - generic [active] [ref=f91e1]:
++ - generic [ref=f91e1]:
+    - main [ref=f91e12]:
+      - generic [ref=f91e13]:
+        - table [ref=f91e17]:
+          - rowgroup [ref=f91e41]:
+            - row [ref=f91e786]:
+              - cell [ref=f91e808]:
+-               - button "แก้ผล" [ref=f91e809] [cursor=pointer]
++               - button "แก้ผล" [active] [ref=f91e809] [cursor=pointer]
++       - dialog "แก้ผล · n10000_v700_g10700_m1_w01.jpg" [ref=f91e3453]:
++         - heading "แก้ผล · n10000_v700_g10700_m1_w01.jpg" [level=2] [ref=f91e3454]
++         - paragraph [ref=f91e3455]: "สถานะปัจจุบัน: WARN"
++         - generic [ref=f91e3456]:
++           - generic [ref=f91e3457]:
++             - text: สถานะใหม่
++             - combobox "สถานะใหม่" [ref=f91e3458]:
++               - option "OK"
++               - option "WARN" [selected]
++               - option "ALERT"
++               - option "INVALID"
++           - generic [ref=f91e3459]:
++             - text: เหตุผล (อย่างน้อย 10 ตัวอักษร)
++             - textbox "เหตุผล (อย่างน้อย 10 ตัวอักษร)" [ref=f91e3460]
++           - generic [ref=f91e3461]:
++             - button "บันทึก" [ref=f91e3462] [cursor=pointer]
++             - button "ยกเลิก" [ref=f91e3463] [cursor=pointer]
+```
+
+### 2026-12-16T08:18:13Z $ playwright-cli select [data-testid=override-status] OK
+### Ran Playwright code
+```js
+await page.locator('[data-testid=override-status]').selectOption('OK');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: InvoiceFlow
+### Snapshot r172
+- [Snapshot](.playwright-cli/page-2026-12-16T08-18-14-458Z.yml)
+### Snapshot changes since r171
+```diff
+  - generic [ref=f91e1]:
+    - main [ref=f91e12]:
+      - generic [ref=f91e13]:
+        - dialog "แก้ผล · n10000_v700_g10700_m1_w01.jpg" [ref=f91e3453]:
+          - generic [ref=f91e3456]:
+            - generic [ref=f91e3457]:
+              - combobox "สถานะใหม่" [ref=f91e3458]:
+-               - option "OK"
+-               - option "WARN" [selected]
++               - option "OK" [selected]
++               - option "WARN"
+```
+
+### 2026-12-16T08:18:14Z $ playwright-cli fill [data-testid=override-reason]    ทดสอบเหตุ   
+### Ran Playwright code
+```js
+await page.locator('[data-testid=override-reason]').fill('   ทดสอบเหตุ   ');
+```
+
+### 2026-12-16T08:18:15Z $ playwright-cli click [data-testid=override-submit]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=override-submit]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: InvoiceFlow
+- Console: 1 errors, 0 warnings
+### Snapshot r173
+- [Snapshot](.playwright-cli/page-2026-12-16T08-18-17-804Z.yml)
+### Snapshot changes since r172
+```diff
+- - generic [ref=f91e1]:
++ - generic [active] [ref=f91e1]:
+    - main [ref=f91e12]:
+      - generic [ref=f91e13]:
+        - table [ref=f91e17]:
+          - rowgroup [ref=f91e41]:
+            - row [ref=f91e786]:
+              - cell [ref=f91e808]:
+-               - button "แก้ผล" [active] [ref=f91e809] [cursor=pointer]
++               - button "แก้ผล" [ref=f91e809] [cursor=pointer]
+        - dialog "แก้ผล · n10000_v700_g10700_m1_w01.jpg" [ref=f91e3453]:
+          - generic [ref=f91e3456]:
+            - generic [ref=f91e3459]:
+-             - textbox "เหตุผล (อย่างน้อย 10 ตัวอักษร)" [ref=f91e3460]
++             - textbox "เหตุผล (อย่างน้อย 10 ตัวอักษร)" [ref=f91e3460]: ทดสอบเหตุ
++           - alert [ref=f91e3464]: เหตุผลต้องมีอย่างน้อย 10 ตัวอักษร (มี 9)
+```
+### Events
+- New console entries: .playwright-cli/console-2026-12-16T08-18-10-614Z.log#L1
+
+### 2026-12-16T08:18:19Z $ playwright-cli eval () => { const d=document.querySelector('[data-testid=override-dialog]'); const r=document.querySelector('[data-testid=result-row][data-id="fa2f8414-c6eb-4acc-9529-ea04140d9d97"]'); return 'dialog='+(d?d.innerText.replace(/\n/g,' / ').slice(-160):'closed')+' || row status='+r?.dataset.status+' orig='+r?.dataset.originalStatus }
+### Result
+"dialog=/ สถานะปัจจุบัน: WARN /  / สถานะใหม่ / OK / WARN / ALERT / INVALID / เหตุผล (อย่างน้อย 10 ตัวอักษร) / เหตุผลต้องมีอย่างน้อย 10 ตัวอักษร (มี 9) / บันทึก / ยกเลิก || row status=WARN orig=WARN"
+### Ran Playwright code
+```js
+await page.evaluate('() => { const d=document.querySelector(\'[data-testid=override-dialog]\'); const r=document.querySelector(\'[data-testid=result-row][data-id="fa2f8414-c6eb-4acc-9529-ea04140d9d97"]\'); return \'dialog=\'+(d?d.innerText.replace(/\\n/g,\' / \').slice(-160):\'closed\')+\' || row status=\'+r?.dataset.status+\' orig=\'+r?.dataset.originalStatus }');
+```
+
+### 2026-12-16T08:18:20Z $ playwright-cli requests
+### Result
+818. [POST] http://127.0.0.1:3430/api/items/fa2f8414-c6eb-4acc-9529-ea04140d9d97/override => [422] Unprocessable Entity
+Note: 8 static requests not shown, run with --static option to see them.
+
+### 2026-12-16T08:18:21Z $ playwright-cli goto http://127.0.0.1:3430/results
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/results');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: InvoiceFlow
+### Snapshot r174
+- [Snapshot](.playwright-cli/page-2026-12-16T08-18-23-300Z.yml)
+
+### 2026-12-16T08:18:23Z $ playwright-cli click [data-id=fa2f8414-c6eb-4acc-9529-ea04140d9d97][data-testid=override-open]
+### Ran Playwright code
+```js
+await page.locator('[data-id=fa2f8414-c6eb-4acc-9529-ea04140d9d97][data-testid=override-open]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: InvoiceFlow
+### Snapshot r175
+- [Snapshot](.playwright-cli/page-2026-12-16T08-18-25-259Z.yml)
+### Snapshot changes since r174
+```diff
+- - generic [active] [ref=f92e1]:
++ - generic [ref=f92e1]:
+    - main [ref=f92e12]:
+      - generic [ref=f92e13]:
+        - table [ref=f92e17]:
+          - rowgroup [ref=f92e41]:
+            - row [ref=f92e786]:
+              - cell [ref=f92e808]:
+-               - button "แก้ผล" [ref=f92e809] [cursor=pointer]
++               - button "แก้ผล" [active] [ref=f92e809] [cursor=pointer]
++       - dialog "แก้ผล · n10000_v700_g10700_m1_w01.jpg" [ref=f92e3452]:
++         - heading "แก้ผล · n10000_v700_g10700_m1_w01.jpg" [level=2] [ref=f92e3453]
++         - paragraph [ref=f92e3454]: "สถานะปัจจุบัน: WARN"
++         - generic [ref=f92e3455]:
++           - generic [ref=f92e3456]:
++             - text: สถานะใหม่
++             - combobox "สถานะใหม่" [ref=f92e3457]:
++               - option "OK"
++               - option "WARN" [selected]
++               - option "ALERT"
++               - option "INVALID"
++           - generic [ref=f92e3458]:
++             - text: เหตุผล (อย่างน้อย 10 ตัวอักษร)
++             - textbox "เหตุผล (อย่างน้อย 10 ตัวอักษร)" [ref=f92e3459]
++           - generic [ref=f92e3460]:
++             - button "บันทึก" [ref=f92e3461] [cursor=pointer]
++             - button "ยกเลิก" [ref=f92e3462] [cursor=pointer]
+    ...
++   - alert [ref=f92e3463]
+```
+
+### 2026-12-16T08:18:25Z $ playwright-cli select [data-testid=override-status] OK
+### Ran Playwright code
+```js
+await page.locator('[data-testid=override-status]').selectOption('OK');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: InvoiceFlow
+### Snapshot r176
+- [Snapshot](.playwright-cli/page-2026-12-16T08-18-26-916Z.yml)
+### Snapshot changes since r175
+```diff
+  - generic [ref=f92e1]:
+    - main [ref=f92e12]:
+      - generic [ref=f92e13]:
+        - dialog "แก้ผล · n10000_v700_g10700_m1_w01.jpg" [ref=f92e3452]:
+          - generic [ref=f92e3455]:
+            - generic [ref=f92e3456]:
+              - combobox "สถานะใหม่" [ref=f92e3457]:
+-               - option "OK"
+-               - option "WARN" [selected]
++               - option "OK" [selected]
++               - option "WARN"
+```
+
+### 2026-12-16T08:18:26Z $ playwright-cli fill [data-testid=override-reason] ทดสอบเหตุผ
+### Ran Playwright code
+```js
+await page.locator('[data-testid=override-reason]').fill('ทดสอบเหตุผ');
+```
+
+### 2026-12-16T08:18:28Z $ playwright-cli click [data-testid=override-submit]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=override-submit]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: InvoiceFlow
+### Snapshot r177
+- [Snapshot](.playwright-cli/page-2026-12-16T08-18-30-343Z.yml)
+### Snapshot changes since r176
+```diff
+- - generic [ref=f92e1]:
++ - generic [active] [ref=f92e1]:
+    - main [ref=f92e12]:
+      - generic [ref=f92e13]:
+        - table [ref=f92e17]:
+          - rowgroup [ref=f92e41]:
+-           - row [ref=f92e786]:
+-             - cell "n10000_v700_g10700_m1_w01.jpg" [ref=f92e787]
+-             - cell "U1" [ref=f92e788]
+-             - cell "—" [ref=f92e789]
+-             - cell "WARN" [ref=f92e790]
+-             - cell "WARN" [ref=f92e792]
+-             - cell "—" [ref=f92e793]
+-             - cell "MOCK" [ref=f92e794]
+-             - cell "MOCK" [ref=f92e795]
+-             - cell "MOCK" [ref=f92e796]
+-             - cell "$100.00" [ref=f92e797]
+-             - cell "$7.00" [ref=f92e798]
+-             - cell "$107.00" [ref=f92e799]
+-             - cell "1" [ref=f92e800]
+-             - cell "0" [ref=f92e801]
+-             - cell "90%" [ref=f92e802]
+-             - cell "111" [ref=f92e803]
+-             - cell "1" [ref=f92e804]
+-             - cell "172.19.0.3:8000" [ref=f92e805]
+-             - cell "3fb49669ff7d1fff3ae299404f206203" [ref=f92e806]
+-             - cell "2026-12-16 15:16:03" [ref=f92e807]
+-             - cell [ref=f92e808]:
+-               - button "แก้ผล" [active] [ref=f92e809] [cursor=pointer]
++           - row [ref=f92e3464]:
++             - cell "n10000_v700_g10700_m1_w01.jpg" [ref=f92e787]
++             - cell "U1" [ref=f92e788]
++             - cell "—" [ref=f92e789]
++             - 'cell "OK แก้จาก WARN: ทดสอบเหตุผ" [ref=f92e3465]':
++               - generic [ref=f92e791]: OK
++               - generic "reviewer1 · 2026-12-16 15:18:28" [ref=f92e3466]: "แก้จาก WARN: ทดสอบเหตุผ"
++             - cell "WARN" [ref=f92e792]
++             - cell "—" [ref=f92e793]
++             - cell "MOCK" [ref=f92e794]
++             - cell "MOCK" [ref=f92e795]
++             - cell "MOCK" [ref=f92e796]
++             - cell "$100.00" [ref=f92e797]
++             - cell "$7.00" [ref=f92e798]
++             - cell "$107.00" [ref=f92e799]
++             - cell "1" [ref=f92e800]
++             - cell "0" [ref=f92e801]
++             - cell "90%" [ref=f92e802]
++             - cell "111" [ref=f92e803]
++             - cell "1" [ref=f92e804]
++             - cell "172.19.0.3:8000" [ref=f92e805]
++             - cell "3fb49669ff7d1fff3ae299404f206203" [ref=f92e806]
++             - cell "2026-12-16 15:16:03" [ref=f92e807]
++             - cell [ref=f92e808]:
++               - button "แก้ผล" [ref=f92e809] [cursor=pointer]
+-       - dialog "แก้ผล · n10000_v700_g10700_m1_w01.jpg" [ref=f92e3452]:
+-         - heading "แก้ผล · n10000_v700_g10700_m1_w01.jpg" [level=2] [ref=f92e3453]
+-         - paragraph [ref=f92e3454]: "สถานะปัจจุบัน: WARN"
+-         - generic [ref=f92e3455]:
+-           - generic [ref=f92e3456]:
+-             - text: สถานะใหม่
+-             - combobox "สถานะใหม่" [ref=f92e3457]:
+-               - option "OK" [selected]
+-               - option "WARN"
+-               - option "ALERT"
+-               - option "INVALID"
+-           - generic [ref=f92e3458]:
+-             - text: เหตุผล (อย่างน้อย 10 ตัวอักษร)
+-             - textbox "เหตุผล (อย่างน้อย 10 ตัวอักษร)" [ref=f92e3459]
+-           - generic [ref=f92e3460]:
+-             - button "บันทึก" [ref=f92e3461] [cursor=pointer]
+-             - button "ยกเลิก" [ref=f92e3462] [cursor=pointer]
+-   - contentinfo [ref=f92e3450]: hw-21b-2ogiw8 · mock · 2e677cc · 2026-12-16T08:18:22.527Z
++   - contentinfo [ref=f92e3450]: hw-21b-2ogiw8 · mock · 2e677cc · 2026-12-16T08:18:29.036Z
+```
+
+### 2026-12-16T08:18:31Z $ playwright-cli eval () => { const d=document.querySelector('[data-testid=override-dialog]'); const r=document.querySelector('[data-testid=result-row][data-id="fa2f8414-c6eb-4acc-9529-ea04140d9d97"]'); return 'dialog='+(d?d.innerText.replace(/\n/g,' / ').slice(-160):'closed')+' || row status='+r?.dataset.status+' orig='+r?.dataset.originalStatus }
+### Result
+"dialog=closed || row status=OK orig=WARN"
+### Ran Playwright code
+```js
+await page.evaluate('() => { const d=document.querySelector(\'[data-testid=override-dialog]\'); const r=document.querySelector(\'[data-testid=result-row][data-id="fa2f8414-c6eb-4acc-9529-ea04140d9d97"]\'); return \'dialog=\'+(d?d.innerText.replace(/\\n/g,\' / \').slice(-160):\'closed\')+\' || row status=\'+r?.dataset.status+\' orig=\'+r?.dataset.originalStatus }');
+```
+
+### 2026-12-16T08:18:32Z $ playwright-cli requests
+### Result
+827. [POST] http://127.0.0.1:3430/api/items/fa2f8414-c6eb-4acc-9529-ea04140d9d97/override => [200] OK
+828. [GET] http://127.0.0.1:3430/results?_rsc=1ohr2 => [200] OK
+Note: 8 static requests not shown, run with --static option to see them.
+
+### 2026-12-16T08:18:33Z $ playwright-cli screenshot --filename=/workspace/clone-b/explore/CH-5/04-reason-10cp-ok.png
+### Result
+- [Screenshot of viewport](CH-5/04-reason-10cp-ok.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as CH-5/04-reason-10cp-ok.png
+await page.screenshot({
+  path: 'CH-5/04-reason-10cp-ok.png',
+  scale: 'css',
+  type: 'png'
+});
+```
+
+### 2026-12-16T08:18:43Z [api as reviewer1] GET /api/report/csv 
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-disposition: attachment; filename="report-2026-12-16.csv"
+content-type: text/csv; charset=utf-8
+Date: Wed, 16 Dec 2026 08:18:43 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+date,unit,total,ok,warn,alert,invalid,error,ok_rate
+2026-12-16,U1,137,108,26,0,2,1,80.6
+2026-12-16,U2,5,4,1,0,0,0,80.0
+
+### 2026-12-16T08:18:43Z $ playwright-cli goto http://127.0.0.1:3430/results
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/results');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: InvoiceFlow
+### Snapshot r178
+- [Snapshot](.playwright-cli/page-2026-12-16T08-18-45-046Z.yml)
+
+### 2026-12-16T08:18:45Z $ playwright-cli click [data-id=fa2f8414-c6eb-4acc-9529-ea04140d9d97][data-testid=override-open]
+### Ran Playwright code
+```js
+await page.locator('[data-id=fa2f8414-c6eb-4acc-9529-ea04140d9d97][data-testid=override-open]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: InvoiceFlow
+### Snapshot r179
+- [Snapshot](.playwright-cli/page-2026-12-16T08-18-46-972Z.yml)
+### Snapshot changes since r178
+```diff
+- - generic [active] [ref=f93e1]:
++ - generic [ref=f93e1]:
+    - main [ref=f93e12]:
+      - generic [ref=f93e13]:
+        - table [ref=f93e17]:
+          - rowgroup [ref=f93e41]:
+            - row [ref=f93e786]:
+              - cell [ref=f93e809]:
+-               - button "แก้ผล" [ref=f93e810] [cursor=pointer]
++               - button "แก้ผล" [active] [ref=f93e810] [cursor=pointer]
++       - dialog "แก้ผล · n10000_v700_g10700_m1_w01.jpg" [ref=f93e3453]:
++         - heading "แก้ผล · n10000_v700_g10700_m1_w01.jpg" [level=2] [ref=f93e3454]
++         - paragraph [ref=f93e3455]: "สถานะปัจจุบัน: OK"
++         - generic [ref=f93e3456]:
++           - generic [ref=f93e3457]:
++             - text: สถานะใหม่
++             - combobox "สถานะใหม่" [ref=f93e3458]:
++               - option "OK" [selected]
++               - option "WARN"
++               - option "ALERT"
++               - option "INVALID"
++           - generic [ref=f93e3459]:
++             - text: เหตุผล (อย่างน้อย 10 ตัวอักษร)
++             - textbox "เหตุผล (อย่างน้อย 10 ตัวอักษร)" [ref=f93e3460]
++           - generic [ref=f93e3461]:
++             - button "บันทึก" [ref=f93e3462] [cursor=pointer]
++             - button "ยกเลิก" [ref=f93e3463] [cursor=pointer]
+    ...
++   - alert [ref=f93e3464]
+```
+
+### 2026-12-16T08:18:47Z $ playwright-cli select [data-testid=override-status] ALERT
+### Ran Playwright code
+```js
+await page.locator('[data-testid=override-status]').selectOption('ALERT');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: InvoiceFlow
+### Snapshot r180
+- [Snapshot](.playwright-cli/page-2026-12-16T08-18-48-655Z.yml)
+### Snapshot changes since r179
+```diff
+  - generic [ref=f93e1]:
+    - main [ref=f93e12]:
+      - generic [ref=f93e13]:
+        - dialog "แก้ผล · n10000_v700_g10700_m1_w01.jpg" [ref=f93e3453]:
+          - generic [ref=f93e3456]:
+            - generic [ref=f93e3457]:
+              - combobox "สถานะใหม่" [ref=f93e3458]:
+-               - option "OK" [selected]
++               - option "OK"
+-               - option "ALERT"
++               - option "ALERT" [selected]
+```
+
+### 2026-12-16T08:18:48Z $ playwright-cli fill [data-testid=override-reason] แก้ครั้งที่สอง เปลี่ยนเป็น ALERT
+### Ran Playwright code
+```js
+await page.locator('[data-testid=override-reason]').fill('แก้ครั้งที่สอง เปลี่ยนเป็น ALERT');
+```
+
+### 2026-12-16T08:18:49Z $ playwright-cli click [data-testid=override-submit]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=override-submit]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: InvoiceFlow
+### Snapshot r181
+- [Snapshot](.playwright-cli/page-2026-12-16T08-18-51-999Z.yml)
+### Snapshot changes since r180
+```diff
+- - generic [ref=f93e1]:
++ - generic [active] [ref=f93e1]:
+    - main [ref=f93e12]:
+      - generic [ref=f93e13]:
+        - table [ref=f93e17]:
+          - rowgroup [ref=f93e41]:
+-           - row [ref=f93e786]:
+-             - cell "n10000_v700_g10700_m1_w01.jpg" [ref=f93e787]
+-             - cell "U1" [ref=f93e788]
+-             - cell "—" [ref=f93e789]
+-             - 'cell "OK แก้จาก WARN: ทดสอบเหตุผ" [ref=f93e790]':
+-               - generic [ref=f93e791]: OK
+-               - generic "reviewer1 · 2026-12-16 15:18:28" [ref=f93e792]: "แก้จาก WARN: ทดสอบเหตุผ"
+-             - cell "WARN" [ref=f93e793]
+-             - cell "—" [ref=f93e794]
+-             - cell "MOCK" [ref=f93e795]
+-             - cell "MOCK" [ref=f93e796]
+-             - cell "MOCK" [ref=f93e797]
+-             - cell "$100.00" [ref=f93e798]
+-             - cell "$7.00" [ref=f93e799]
+-             - cell "$107.00" [ref=f93e800]
+-             - cell "1" [ref=f93e801]
+-             - cell "0" [ref=f93e802]
+-             - cell "90%" [ref=f93e803]
+-             - cell "111" [ref=f93e804]
+-             - cell "1" [ref=f93e805]
+-             - cell "172.19.0.3:8000" [ref=f93e806]
+-             - cell "3fb49669ff7d1fff3ae299404f206203" [ref=f93e807]
+-             - cell "2026-12-16 15:16:03" [ref=f93e808]
+-             - cell [ref=f93e809]:
+-               - button "แก้ผล" [active] [ref=f93e810] [cursor=pointer]
++           - row [ref=f93e3465]:
++             - cell "n10000_v700_g10700_m1_w01.jpg" [ref=f93e787]
++             - cell "U1" [ref=f93e788]
++             - cell "—" [ref=f93e789]
++             - 'cell "ALERT แก้จาก OK: แก้ครั้งที่สอง เปลี่ยนเป็น ALERT" [ref=f93e3466]':
++               - generic [ref=f93e791]: ALERT
++               - generic "reviewer1 · 2026-12-16 15:18:50" [ref=f93e3467]: "แก้จาก OK: แก้ครั้งที่สอง เปลี่ยนเป็น ALERT"
++             - cell "WARN" [ref=f93e793]
++             - cell "—" [ref=f93e794]
++             - cell "MOCK" [ref=f93e795]
++             - cell "MOCK" [ref=f93e796]
++             - cell "MOCK" [ref=f93e797]
++             - cell "$100.00" [ref=f93e798]
++             - cell "$7.00" [ref=f93e799]
++             - cell "$107.00" [ref=f93e800]
++             - cell "1" [ref=f93e801]
++             - cell "0" [ref=f93e802]
++             - cell "90%" [ref=f93e803]
++             - cell "111" [ref=f93e804]
++             - cell "1" [ref=f93e805]
++             - cell "172.19.0.3:8000" [ref=f93e806]
++             - cell "3fb49669ff7d1fff3ae299404f206203" [ref=f93e807]
++             - cell "2026-12-16 15:16:03" [ref=f93e808]
++             - cell [ref=f93e809]:
++               - button "แก้ผล" [ref=f93e810] [cursor=pointer]
+-       - dialog "แก้ผล · n10000_v700_g10700_m1_w01.jpg" [ref=f93e3453]:
+-         - heading "แก้ผล · n10000_v700_g10700_m1_w01.jpg" [level=2] [ref=f93e3454]
+-         - paragraph [ref=f93e3455]: "สถานะปัจจุบัน: OK"
+-         - generic [ref=f93e3456]:
+-           - generic [ref=f93e3457]:
+-             - text: สถานะใหม่
+-             - combobox "สถานะใหม่" [ref=f93e3458]:
+-               - option "OK"
+-               - option "WARN"
+-               - option "ALERT" [selected]
+-               - option "INVALID"
+-           - generic [ref=f93e3459]:
+-             - text: เหตุผล (อย่างน้อย 10 ตัวอักษร)
+-             - textbox "เหตุผล (อย่างน้อย 10 ตัวอักษร)" [ref=f93e3460]
+-           - generic [ref=f93e3461]:
+-             - button "บันทึก" [ref=f93e3462] [cursor=pointer]
+-             - button "ยกเลิก" [ref=f93e3463] [cursor=pointer]
+-   - contentinfo [ref=f93e3451]: hw-21b-2ogiw8 · mock · 2e677cc · 2026-12-16T08:18:44.124Z
++   - contentinfo [ref=f93e3451]: hw-21b-2ogiw8 · mock · 2e677cc · 2026-12-16T08:18:50.684Z
+```
+
+### 2026-12-16T08:18:53Z $ playwright-cli eval () => { const d=document.querySelector('[data-testid=override-dialog]'); const r=document.querySelector('[data-testid=result-row][data-id="fa2f8414-c6eb-4acc-9529-ea04140d9d97"]'); return 'dialog='+(d?d.innerText.replace(/\n/g,' / ').slice(-160):'closed')+' || row status='+r?.dataset.status+' orig='+r?.dataset.originalStatus }
+### Result
+"dialog=closed || row status=ALERT orig=WARN"
+### Ran Playwright code
+```js
+await page.evaluate('() => { const d=document.querySelector(\'[data-testid=override-dialog]\'); const r=document.querySelector(\'[data-testid=result-row][data-id="fa2f8414-c6eb-4acc-9529-ea04140d9d97"]\'); return \'dialog=\'+(d?d.innerText.replace(/\\n/g,\' / \').slice(-160):\'closed\')+\' || row status=\'+r?.dataset.status+\' orig=\'+r?.dataset.originalStatus }');
+```
+
+### 2026-12-16T08:18:54Z $ playwright-cli requests
+### Result
+837. [POST] http://127.0.0.1:3430/api/items/fa2f8414-c6eb-4acc-9529-ea04140d9d97/override => [200] OK
+838. [GET] http://127.0.0.1:3430/results?_rsc=1ohr2 => [200] OK
+Note: 8 static requests not shown, run with --static option to see them.
+
+### 2026-12-16T08:18:56Z [api as reviewer1] GET /api/report/csv 
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-disposition: attachment; filename="report-2026-12-16.csv"
+content-type: text/csv; charset=utf-8
+Date: Wed, 16 Dec 2026 08:18:56 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+date,unit,total,ok,warn,alert,invalid,error,ok_rate
+2026-12-16,U1,137,107,26,1,2,1,79.9
+2026-12-16,U2,5,4,1,0,0,0,80.0
+
+### 2026-12-16T08:18:56Z [api as reviewer1] GET /api/items/fa2f8414-c6eb-4acc-9529-ea04140d9d97/override 
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:18:56 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"history":[{"id":"8d2955ed-bd9f-4486-8caa-1f0927e21b08","prev_status":"OK","new_status":"ALERT","reason":"แก้ครั้งที่สอง เปลี่ยนเป็น ALERT","by":"reviewer1","at":"2026-12-16T08:18:50.574Z"},{"id":"7914f5e1-310a-441a-b412-15dbe2915ef0","prev_status":"WARN","new_status":"OK","reason":"ทดสอบเหตุผ","by":"reviewer1","at":"2026-12-16T08:18:28.957Z"}]}
+
+### 2026-12-16T08:18:56Z [api as reviewer1] GET /api/items/fa2f8414-c6eb-4acc-9529-ea04140d9d97 
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:18:56 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"item":{"id":"fa2f8414-c6eb-4acc-9529-ea04140d9d97","batch_id":"28d48e01-aa6a-4bfb-9586-f3bd73f561cf","file_name":"n10000_v700_g10700_m1_w01.jpg","unit":"U1","urgent":false,"status":"ALERT","original_status":"WARN","seq":111,"attempts":1,"upstream":"172.19.0.3:8000","request_id":"3fb49669ff7d1fff3ae299404f206203","invoice_no":null,"invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":10000,"vat_c":700,"gross_c":10700,"conf_pct":90,"m":1,"d":0,"error_message":null,"created_at":"2026-12-16T08:16:03.274Z","completed_at":"2026-12-16T08:16:09.816Z","override":{"prev_status":"OK","new_status":"ALERT","reason":"แก้ครั้งที่สอง เปลี่ยนเป็น ALERT","by":"reviewer1","at":"2026-12-16T08:18:50.574Z"}}}
+
+### 2026-12-16T08:19:06Z [api as reviewer1] GET /api/results 
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:19:06 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"count":142,"items":[{"id":"d858a907-0f20-41ae-8c89-2a64e9aeb60a","batch_id":"8c838b9d-6053-469a-878f-e253cf784613","file_name":"n10000_v700_g10700_m1_u5.jpg","unit":"U2","urgent":false,"status":"WARN","original_status":"WARN","seq":142,"attempts":1,"upstream":"172.19.0.4:8000","request_id":"c9f29fb428d554949b416ff1f876b7da","invoice_no":null,"invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":10000,"vat_c":700,"gross_c":10700,"conf_pct":90,"m":1,"d":0,"error_message":null,"created_at":"2026-12-16T08:16:03.477Z","completed_at":"2026-12-16T08:16:11.694Z","override":null},{"id":"fc8f8eee-ff2d-43f9-907a-73eca416b65a","batch_id":"8c838b9d-6053-469a-878f-e253cf784613","file_name":"n10000_v700_g10700_m0_u4.jpg","unit":"U2","urgent":false,"status":"OK","original_status":"OK","seq":141,"attempts":1,"upstream":"172.19.0.3:8000","request_id":"b347efabdc38be182ac36846e5dc1ddb","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":10000,"vat_c":700,"gross_c":10700,"conf_pct":90,"m":0,"d":0,"error_message":null,"created_at":"2026-12-16T08:16:03.477Z","completed_at":"2026-12-16T08:16:11.683Z","override":null},{"id":"ed31e9de-80ba-4eed-897f-71e7abf35e64","batch_id":"8c838b9d-6053-469a-878f-e253cf784613","file_name":"n10000_v700_g10700_m0_u3.jpg","unit":"U2","urgent":false,"status":"OK","original_status":"OK","seq":140,"attempts":1,"upstream":"172.19.0.3:8000","request_id":"04de6385ecf02f2ee08be3e91bef85d0","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":10000,"vat_c":700,"gross_c":10700,"conf_pct":90,"m":0,"d":0,"error_message":null,"created_at":"2026-12-16T08:16:03.477Z","completed_at":"2026-12-16T08:16:11.640Z","override":null},{"id":"545d88f8-f346-41a6-b0b5-8cb01352297f","batch_id":"8c838b9d-6053-469a-878f-e253cf784613","file_name":"n10000_v700_g10700_m0_u2.jpg","unit":"U2","urgent":false,"status":"OK","original_status":"OK","seq":139,"attempts":1,"upstream":"172.19.0.4:8000","request_id":"7ef4ec19272a99b4e8f03d4a6dda49eb","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":10000,"vat_c":700,"gross_c":10700,"conf_pct":90,"m":0,"d":0,"error_message":null,"created_at":"2026-12-16T08:16:03.477Z","completed_at":"2026-12-16T08:16:11.620Z","override":null},{"id":"7865bf9c-51a7-4abd-b886-fbea548df1a5","batch_id":"8c838b9d-6053-469a-878f-e253cf784613","file_name":"n10000_v700_g10700_m0_u1.jpg","unit":"U2","urgent":false,"status":"OK","original_status":"OK","seq":138,"attempts":1,"upstream":"172.19.0.4:8000","request_id":"4279cc47be0a3e1eef60da2dc32fc1ec","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":10000,"vat_c":700,"gross_c":10700,"conf_pct":90,"m":0,"d":0,"
+### 2026-12-16T08:19:16Z $ playwright-cli goto http://127.0.0.1:3430/results
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/results');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: InvoiceFlow
+### Snapshot r182
+- [Snapshot](.playwright-cli/page-2026-12-16T08-19-18-217Z.yml)
+
+### 2026-12-16T08:19:18Z $ playwright-cli click [data-id=a0281e00-df62-402f-b5fd-3c5b851a47e6][data-testid=override-open]
+### Ran Playwright code
+```js
+await page.locator('[data-id=a0281e00-df62-402f-b5fd-3c5b851a47e6][data-testid=override-open]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: InvoiceFlow
+### Snapshot r183
+- [Snapshot](.playwright-cli/page-2026-12-16T08-19-20-207Z.yml)
+### Snapshot changes since r182
+```diff
+- - generic [active] [ref=f94e1]:
++ - generic [ref=f94e1]:
+    - main [ref=f94e12]:
+      - generic [ref=f94e13]:
+        - table [ref=f94e17]:
+          - rowgroup [ref=f94e41]:
+            - row [ref=f94e3427]:
+              - cell [ref=f94e3449]:
+-               - button "แก้ผล" [ref=f94e3450] [cursor=pointer]
++               - button "แก้ผล" [active] [ref=f94e3450] [cursor=pointer]
++       - dialog "แก้ผล · n10000_v700_g0_m0_i1.jpg" [ref=f94e3453]:
++         - heading "แก้ผล · n10000_v700_g0_m0_i1.jpg" [level=2] [ref=f94e3454]
++         - paragraph [ref=f94e3455]: "สถานะปัจจุบัน: INVALID"
++         - generic [ref=f94e3456]:
++           - generic [ref=f94e3457]:
++             - text: สถานะใหม่
++             - combobox "สถานะใหม่" [ref=f94e3458]:
++               - option "OK"
++               - option "WARN"
++               - option "ALERT"
++               - option "INVALID" [selected]
++           - generic [ref=f94e3459]:
++             - text: เหตุผล (อย่างน้อย 10 ตัวอักษร)
++             - textbox "เหตุผล (อย่างน้อย 10 ตัวอักษร)" [ref=f94e3460]
++           - generic [ref=f94e3461]:
++             - button "บันทึก" [ref=f94e3462] [cursor=pointer]
++             - button "ยกเลิก" [ref=f94e3463] [cursor=pointer]
+    ...
++   - alert [ref=f94e3464]
+```
+
+### 2026-12-16T08:19:20Z $ playwright-cli select [data-testid=override-status] OK
+### Ran Playwright code
+```js
+await page.locator('[data-testid=override-status]').selectOption('OK');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: InvoiceFlow
+### Snapshot r184
+- [Snapshot](.playwright-cli/page-2026-12-16T08-19-21-836Z.yml)
+### Snapshot changes since r183
+```diff
+  - generic [ref=f94e1]:
+    - main [ref=f94e12]:
+      - generic [ref=f94e13]:
+        - dialog "แก้ผล · n10000_v700_g0_m0_i1.jpg" [ref=f94e3453]:
+          - generic [ref=f94e3456]:
+            - generic [ref=f94e3457]:
+              - combobox "สถานะใหม่" [ref=f94e3458]:
+-               - option "OK"
++               - option "OK" [selected]
+-               - option "INVALID" [selected]
++               - option "INVALID"
+```
+
+### 2026-12-16T08:19:21Z $ playwright-cli fill [data-testid=override-reason] ตรวจภาพแล้วยอดรวมอ่านได้ ให้เป็น OK
+### Ran Playwright code
+```js
+await page.locator('[data-testid=override-reason]').fill('ตรวจภาพแล้วยอดรวมอ่านได้ ให้เป็น OK');
+```
+
+### 2026-12-16T08:19:22Z $ playwright-cli click [data-testid=override-submit]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=override-submit]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: InvoiceFlow
+### Snapshot r185
+- [Snapshot](.playwright-cli/page-2026-12-16T08-19-25-220Z.yml)
+### Snapshot changes since r184
+```diff
+- - generic [ref=f94e1]:
++ - generic [active] [ref=f94e1]:
+    - main [ref=f94e12]:
+      - generic [ref=f94e13]:
+        - table [ref=f94e17]:
+          - rowgroup [ref=f94e41]:
+-           - row [ref=f94e3427]:
+-             - cell "n10000_v700_g0_m0_i1.jpg" [ref=f94e3428]
+-             - cell "U1" [ref=f94e3429]
+-             - cell "—" [ref=f94e3430]
+-             - cell "INVALID" [ref=f94e3431]
+-             - cell "INVALID" [ref=f94e3433]
+-             - cell "MOCK" [ref=f94e3434]
+-             - cell "MOCK" [ref=f94e3435]
+-             - cell "MOCK" [ref=f94e3436]
+-             - cell "MOCK" [ref=f94e3437]
+-             - cell "$100.00" [ref=f94e3438]
+-             - cell "$7.00" [ref=f94e3439]
+-             - cell "—" [ref=f94e3440]
+-             - cell "0" [ref=f94e3441]
+-             - cell "—" [ref=f94e3442]
+-             - cell "90%" [ref=f94e3443]
+-             - cell "1" [ref=f94e3444]
+-             - cell "1" [ref=f94e3445]
+-             - cell "172.19.0.4:8000" [ref=f94e3446]
+-             - cell "479908302815cf33543425688bb15cea" [ref=f94e3447]
+-             - cell "2026-12-16 15:16:02" [ref=f94e3448]
+-             - cell [ref=f94e3449]:
+-               - button "แก้ผล" [active] [ref=f94e3450] [cursor=pointer]
++           - row [ref=f94e3465]:
++             - cell "n10000_v700_g0_m0_i1.jpg" [ref=f94e3428]
++             - cell "U1" [ref=f94e3429]
++             - cell "—" [ref=f94e3430]
++             - 'cell "OK แก้จาก INVALID: ตรวจภาพแล้วยอดรวมอ่านได้ ให้เป็น OK" [ref=f94e3466]':
++               - generic [ref=f94e3432]: OK
++               - generic "reviewer1 · 2026-12-16 15:19:23" [ref=f94e3467]: "แก้จาก INVALID: ตรวจภาพแล้วยอดรวมอ่านได้ ให้เป็น OK"
++             - cell "INVALID" [ref=f94e3433]
++             - cell "MOCK" [ref=f94e3434]
++             - cell "MOCK" [ref=f94e3435]
++             - cell "MOCK" [ref=f94e3436]
++             - cell "MOCK" [ref=f94e3437]
++             - cell "$100.00" [ref=f94e3438]
++             - cell "$7.00" [ref=f94e3439]
++             - cell "—" [ref=f94e3440]
++             - cell "0" [ref=f94e3441]
++             - cell "—" [ref=f94e3442]
++             - cell "90%" [ref=f94e3443]
++             - cell "1" [ref=f94e3444]
++             - cell "1" [ref=f94e3445]
++             - cell "172.19.0.4:8000" [ref=f94e3446]
++             - cell "479908302815cf33543425688bb15cea" [ref=f94e3447]
++             - cell "2026-12-16 15:16:02" [ref=f94e3448]
++             - cell [ref=f94e3449]:
++               - button "แก้ผล" [ref=f94e3450] [cursor=pointer]
+-       - dialog "แก้ผล · n10000_v700_g0_m0_i1.jpg" [ref=f94e3453]:
+-         - heading "แก้ผล · n10000_v700_g0_m0_i1.jpg" [level=2] [ref=f94e3454]
+-         - paragraph [ref=f94e3455]: "สถานะปัจจุบัน: INVALID"
+-         - generic [ref=f94e3456]:
+-           - generic [ref=f94e3457]:
+-             - text: สถานะใหม่
+-             - combobox "สถานะใหม่" [ref=f94e3458]:
+-               - option "OK" [selected]
+-               - option "WARN"
+-               - option "ALERT"
+-               - option "INVALID"
+-           - generic [ref=f94e3459]:
+-             - text: เหตุผล (อย่างน้อย 10 ตัวอักษร)
+-             - textbox "เหตุผล (อย่างน้อย 10 ตัวอักษร)" [ref=f94e3460]
+-           - generic [ref=f94e3461]:
+-             - button "บันทึก" [ref=f94e3462] [cursor=pointer]
+-             - button "ยกเลิก" [ref=f94e3463] [cursor=pointer]
+-   - contentinfo [ref=f94e3451]: hw-21b-2ogiw8 · mock · 2e677cc · 2026-12-16T08:19:17.098Z
++   - contentinfo [ref=f94e3451]: hw-21b-2ogiw8 · mock · 2e677cc · 2026-12-16T08:19:23.853Z
+```
+
+### 2026-12-16T08:19:26Z $ playwright-cli eval () => { const d=document.querySelector('[data-testid=override-dialog]'); const r=document.querySelector('[data-testid=result-row][data-id="a0281e00-df62-402f-b5fd-3c5b851a47e6"]'); return 'dialog='+(d?d.innerText.replace(/\n/g,' / ').slice(-160):'closed')+' || row status='+r?.dataset.status+' orig='+r?.dataset.originalStatus }
+### Result
+"dialog=closed || row status=OK orig=INVALID"
+### Ran Playwright code
+```js
+await page.evaluate('() => { const d=document.querySelector(\'[data-testid=override-dialog]\'); const r=document.querySelector(\'[data-testid=result-row][data-id="a0281e00-df62-402f-b5fd-3c5b851a47e6"]\'); return \'dialog=\'+(d?d.innerText.replace(/\\n/g,\' / \').slice(-160):\'closed\')+\' || row status=\'+r?.dataset.status+\' orig=\'+r?.dataset.originalStatus }');
+```
+
+### 2026-12-16T08:19:27Z $ playwright-cli requests
+### Result
+847. [POST] http://127.0.0.1:3430/api/items/a0281e00-df62-402f-b5fd-3c5b851a47e6/override => [200] OK
+848. [GET] http://127.0.0.1:3430/results?_rsc=1ohr2 => [200] OK
+Note: 8 static requests not shown, run with --static option to see them.
+
+### 2026-12-16T08:19:28Z [api as reviewer1] GET /api/report/csv 
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-disposition: attachment; filename="report-2026-12-16.csv"
+content-type: text/csv; charset=utf-8
+Date: Wed, 16 Dec 2026 08:19:28 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+date,unit,total,ok,warn,alert,invalid,error,ok_rate
+2026-12-16,U1,137,108,26,1,1,1,80.0
+2026-12-16,U2,5,4,1,0,0,0,80.0
+
+### 2026-12-16T08:19:28Z $ playwright-cli goto http://127.0.0.1:3430/report
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/report');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/report
+- Page Title: InvoiceFlow
+### Snapshot r186
+- [Snapshot](.playwright-cli/page-2026-12-16T08-19-29-716Z.yml)
+
+### 2026-12-16T08:19:29Z $ playwright-cli eval () => [...document.querySelectorAll("[data-testid=report-row]")].map(r=>r.dataset.unit+" rate="+r.dataset.okRate+" alert="+r.dataset.alert+" class="+r.className).join(" ; ")
+### Result
+"U1 rate=80.0 alert=none class= ; U2 rate=80.0 alert=none class="
+### Ran Playwright code
+```js
+await page.evaluate('() => [...document.querySelectorAll("[data-testid=report-row]")].map(r=>r.dataset.unit+" rate="+r.dataset.okRate+" alert="+r.dataset.alert+" class="+r.className).join(" ; ")');
+```
+
+### 2026-12-16T08:19:31Z $ playwright-cli screenshot --filename=/workspace/clone-b/explore/CH-5/05-report-80.0-after-invalid-override.png
+### Result
+- [Screenshot of viewport](CH-5/05-report-80.0-after-invalid-override.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as CH-5/05-report-80.0-after-invalid-override.png
+await page.screenshot({
+  path: 'CH-5/05-report-80.0-after-invalid-override.png',
+  scale: 'css',
+  type: 'png'
+});
+```
+
+### 2026-12-16T08:19:31Z $ playwright-cli goto http://127.0.0.1:3430/results
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/results');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: InvoiceFlow
+### Snapshot r187
+- [Snapshot](.playwright-cli/page-2026-12-16T08-19-33-343Z.yml)
+
+### 2026-12-16T08:19:33Z $ playwright-cli click [data-id=fa583771-92b2-46ae-8814-51d446c09d01][data-testid=override-open]
+### Ran Playwright code
+```js
+await page.locator('[data-id=fa583771-92b2-46ae-8814-51d446c09d01][data-testid=override-open]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: InvoiceFlow
+### Snapshot r188
+- [Snapshot](.playwright-cli/page-2026-12-16T08-19-35-261Z.yml)
+### Snapshot changes since r187
+```diff
+- - generic [active] [ref=f96e1]:
++ - generic [ref=f96e1]:
+    - main [ref=f96e12]:
+      - generic [ref=f96e13]:
+        - table [ref=f96e17]:
+          - rowgroup [ref=f96e41]:
+            - row [ref=f96e811]:
+              - cell [ref=f96e833]:
+-               - button "แก้ผล" [ref=f96e834] [cursor=pointer]
++               - button "แก้ผล" [active] [ref=f96e834] [cursor=pointer]
++       - dialog "แก้ผล · n10000_v700_g10700_m0_poison.jpg" [ref=f96e3454]:
++         - heading "แก้ผล · n10000_v700_g10700_m0_poison.jpg" [level=2] [ref=f96e3455]
++         - paragraph [ref=f96e3456]: "สถานะปัจจุบัน: ERROR"
++         - generic [ref=f96e3457]:
++           - generic [ref=f96e3458]:
++             - text: สถานะใหม่
++             - combobox "สถานะใหม่" [ref=f96e3459]:
++               - option "OK" [selected]
++               - option "WARN"
++               - option "ALERT"
++               - option "INVALID"
++           - generic [ref=f96e3460]:
++             - text: เหตุผล (อย่างน้อย 10 ตัวอักษร)
++             - textbox "เหตุผล (อย่างน้อย 10 ตัวอักษร)" [ref=f96e3461]
++           - generic [ref=f96e3462]:
++             - button "บันทึก" [ref=f96e3463] [cursor=pointer]
++             - button "ยกเลิก" [ref=f96e3464] [cursor=pointer]
+    ...
++   - alert [ref=f96e3465]
+```
+
+### 2026-12-16T08:19:35Z $ playwright-cli select [data-testid=override-status] OK
+### Ran Playwright code
+```js
+await page.locator('[data-testid=override-status]').selectOption('OK');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: InvoiceFlow
+### Snapshot r188
+- [Snapshot](.playwright-cli/page-2026-12-16T08-19-36-965Z.yml)
+### Snapshot changes since r188
+- None
+
+### 2026-12-16T08:19:37Z $ playwright-cli fill [data-testid=override-reason] ลองแก้รายการ ERROR ให้เป็น OK
+### Ran Playwright code
+```js
+await page.locator('[data-testid=override-reason]').fill('ลองแก้รายการ ERROR ให้เป็น OK');
+```
+
+### 2026-12-16T08:19:38Z $ playwright-cli click [data-testid=override-submit]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=override-submit]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: InvoiceFlow
+### Snapshot r189
+- [Snapshot](.playwright-cli/page-2026-12-16T08-19-40-694Z.yml)
+### Snapshot changes since r188
+```diff
+- - generic [ref=f96e1]:
++ - generic [active] [ref=f96e1]:
+    - main [ref=f96e12]:
+      - generic [ref=f96e13]:
+        - table [ref=f96e17]:
+          - rowgroup [ref=f96e41]:
+-           - row [ref=f96e811]:
+-             - cell "n10000_v700_g10700_m0_poison.jpg" [ref=f96e812]
+-             - cell "U1" [ref=f96e813]
+-             - cell "—" [ref=f96e814]
+-             - cell "ERROR" [ref=f96e815]
+-             - cell "ERROR" [ref=f96e817]
+-             - cell "—" [ref=f96e818]
+-             - cell "—" [ref=f96e819]
+-             - cell "—" [ref=f96e820]
+-             - cell "—" [ref=f96e821]
+-             - cell "—" [ref=f96e822]
+-             - cell "—" [ref=f96e823]
+-             - cell "—" [ref=f96e824]
+-             - cell "—" [ref=f96e825]
+-             - cell "—" [ref=f96e826]
+-             - cell "—" [ref=f96e827]
+-             - cell "110" [ref=f96e828]
+-             - cell "3" [ref=f96e829]
+-             - cell "172.19.0.4:8000" [ref=f96e830]
+-             - cell "ce7d1a5b3d62f105209f0df83077cf1b" [ref=f96e831]
+-             - cell "2026-12-16 15:16:03" [ref=f96e832]
+-             - cell [ref=f96e833]:
+-               - button "แก้ผล" [active] [ref=f96e834] [cursor=pointer]
++           - row [ref=f96e3466]:
++             - cell "n10000_v700_g10700_m0_poison.jpg" [ref=f96e812]
++             - cell "U1" [ref=f96e813]
++             - cell "—" [ref=f96e814]
++             - 'cell "OK แก้จาก ERROR: ลองแก้รายการ ERROR ให้เป็น OK" [ref=f96e3467]':
++               - generic [ref=f96e816]: OK
++               - generic "reviewer1 · 2026-12-16 15:19:39" [ref=f96e3468]: "แก้จาก ERROR: ลองแก้รายการ ERROR ให้เป็น OK"
++             - cell "ERROR" [ref=f96e817]
++             - cell "—" [ref=f96e818]
++             - cell "—" [ref=f96e819]
++             - cell "—" [ref=f96e820]
++             - cell "—" [ref=f96e821]
++             - cell "—" [ref=f96e822]
++             - cell "—" [ref=f96e823]
++             - cell "—" [ref=f96e824]
++             - cell "—" [ref=f96e825]
++             - cell "—" [ref=f96e826]
++             - cell "—" [ref=f96e827]
++             - cell "110" [ref=f96e828]
++             - cell "3" [ref=f96e829]
++             - cell "172.19.0.4:8000" [ref=f96e830]
++             - cell "ce7d1a5b3d62f105209f0df83077cf1b" [ref=f96e831]
++             - cell "2026-12-16 15:16:03" [ref=f96e832]
++             - cell [ref=f96e833]:
++               - button "แก้ผล" [ref=f96e834] [cursor=pointer]
+-       - dialog "แก้ผล · n10000_v700_g10700_m0_poison.jpg" [ref=f96e3454]:
+-         - heading "แก้ผล · n10000_v700_g10700_m0_poison.jpg" [level=2] [ref=f96e3455]
+-         - paragraph [ref=f96e3456]: "สถานะปัจจุบัน: ERROR"
+-         - generic [ref=f96e3457]:
+-           - generic [ref=f96e3458]:
+-             - text: สถานะใหม่
+-             - combobox "สถานะใหม่" [ref=f96e3459]:
+-               - option "OK" [selected]
+-               - option "WARN"
+-               - option "ALERT"
+-               - option "INVALID"
+-           - generic [ref=f96e3460]:
+-             - text: เหตุผล (อย่างน้อย 10 ตัวอักษร)
+-             - textbox "เหตุผล (อย่างน้อย 10 ตัวอักษร)" [ref=f96e3461]
+-           - generic [ref=f96e3462]:
+-             - button "บันทึก" [ref=f96e3463] [cursor=pointer]
+-             - button "ยกเลิก" [ref=f96e3464] [cursor=pointer]
+-   - contentinfo [ref=f96e3452]: hw-21b-2ogiw8 · mock · 2e677cc · 2026-12-16T08:19:32.728Z
++   - contentinfo [ref=f96e3452]: hw-21b-2ogiw8 · mock · 2e677cc · 2026-12-16T08:19:39.397Z
+```
+
+### 2026-12-16T08:19:41Z $ playwright-cli eval () => { const d=document.querySelector('[data-testid=override-dialog]'); const r=document.querySelector('[data-testid=result-row][data-id="fa583771-92b2-46ae-8814-51d446c09d01"]'); return 'dialog='+(d?d.innerText.replace(/\n/g,' / ').slice(-160):'closed')+' || row status='+r?.dataset.status+' orig='+r?.dataset.originalStatus }
+### Result
+"dialog=closed || row status=OK orig=ERROR"
+### Ran Playwright code
+```js
+await page.evaluate('() => { const d=document.querySelector(\'[data-testid=override-dialog]\'); const r=document.querySelector(\'[data-testid=result-row][data-id="fa583771-92b2-46ae-8814-51d446c09d01"]\'); return \'dialog=\'+(d?d.innerText.replace(/\\n/g,\' / \').slice(-160):\'closed\')+\' || row status=\'+r?.dataset.status+\' orig=\'+r?.dataset.originalStatus }');
+```
+
+### 2026-12-16T08:19:43Z $ playwright-cli requests
+### Result
+865. [POST] http://127.0.0.1:3430/api/items/fa583771-92b2-46ae-8814-51d446c09d01/override => [200] OK
+866. [GET] http://127.0.0.1:3430/results?_rsc=1ohr2 => [200] OK
+Note: 8 static requests not shown, run with --static option to see them.
+
+### 2026-12-16T08:19:44Z [api as reviewer1] GET /api/report/csv 
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-disposition: attachment; filename="report-2026-12-16.csv"
+content-type: text/csv; charset=utf-8
+Date: Wed, 16 Dec 2026 08:19:44 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+date,unit,total,ok,warn,alert,invalid,error,ok_rate
+2026-12-16,U1,137,109,26,1,1,0,80.1
+2026-12-16,U2,5,4,1,0,0,0,80.0
+
+### 2026-12-16T08:19:44Z $ playwright-cli goto http://127.0.0.1:3430/results
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/results');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: InvoiceFlow
+### Snapshot r190
+- [Snapshot](.playwright-cli/page-2026-12-16T08-19-45-955Z.yml)
+
+### 2026-12-16T08:19:46Z $ playwright-cli click [data-id=6849f719-69e2-47dc-9a4b-2823ce6d69ca][data-testid=override-open]
+### Error
+SyntaxError: Failed to execute 'querySelectorAll' on 'Document': '[data-id=6849f719-69e2-47dc-9a4b-2823ce6d69ca][data-testid=override-open]' is not a valid selector.
+    at query (<anonymous>:5955:41)
+    at <anonymous>:5965:7
+    at SelectorEvaluatorImpl._cached (<anonymous>:5742:20)
+    at SelectorEvaluatorImpl._queryCSS (<anonymous>:5952:17)
+    at SelectorEvaluatorImpl._querySimple (<anonymous>:5832:19)
+    at <anonymous>:5780:29
+    at SelectorEvaluatorImpl._cached (<anonymous>:5742:20)
+    at SelectorEvaluatorImpl.query (<anonymous>:5773:19)
+    at Object.query (<anonymous>:5987:44)
+    at <anonymous>:5945:21
+
+### 2026-12-16T08:19:47Z $ playwright-cli select [data-testid=override-status] OK
+### Error
+"[data-testid=override-status]" does not match any elements.
+
+### 2026-12-16T08:19:48Z $ playwright-cli fill [data-testid=override-reason] ดับเบิลคลิกปุ่มบันทึกเพื่อทดสอบ
+### Error
+"[data-testid=override-reason]" does not match any elements.
+
+### 2026-12-16T08:19:49Z $ playwright-cli dblclick [data-testid=override-submit]
+### Error
+"[data-testid=override-submit]" does not match any elements.
+
+### 2026-12-16T08:19:51Z $ playwright-cli eval () => { const d=document.querySelector('[data-testid=override-dialog]'); const r=document.querySelector('[data-testid=result-row][data-id="6849f719-69e2-47dc-9a4b-2823ce6d69ca"]'); return 'dialog='+(d?d.innerText.replace(/\n/g,' / ').slice(-160):'closed')+' || row status='+r?.dataset.status+' orig='+r?.dataset.originalStatus }
+### Result
+"dialog=closed || row status=WARN orig=WARN"
+### Ran Playwright code
+```js
+await page.evaluate('() => { const d=document.querySelector(\'[data-testid=override-dialog]\'); const r=document.querySelector(\'[data-testid=result-row][data-id="6849f719-69e2-47dc-9a4b-2823ce6d69ca"]\'); return \'dialog=\'+(d?d.innerText.replace(/\\n/g,\' / \').slice(-160):\'closed\')+\' || row status=\'+r?.dataset.status+\' orig=\'+r?.dataset.originalStatus }');
+```
+
+### 2026-12-16T08:19:52Z $ playwright-cli requests
+### Result
+Note: 8 static requests not shown, run with --static option to see them.
+
+### 2026-12-16T08:19:53Z [api as reviewer1] GET /api/items/6849f719-69e2-47dc-9a4b-2823ce6d69ca/override 
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:19:53 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"history":[]}
+
+### 2026-12-16T08:19:53Z [api as reviewer1] GET /api/report/csv 
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-disposition: attachment; filename="report-2026-12-16.csv"
+content-type: text/csv; charset=utf-8
+Date: Wed, 16 Dec 2026 08:19:53 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+date,unit,total,ok,warn,alert,invalid,error,ok_rate
+2026-12-16,U1,137,109,26,1,1,0,80.1
+2026-12-16,U2,5,4,1,0,0,0,80.0
+
+### 2026-12-16T08:20:07Z $ playwright-cli goto http://127.0.0.1:3430/results
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/results');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: InvoiceFlow
+### Snapshot r191
+- [Snapshot](.playwright-cli/page-2026-12-16T08-20-09-754Z.yml)
+
+### 2026-12-16T08:20:09Z $ playwright-cli click [data-id=6849f719-69e2-47dc-9a4b-2823ce6d69ca][data-testid=override-open]
+### Error
+SyntaxError: Failed to execute 'querySelectorAll' on 'Document': '[data-id=6849f719-69e2-47dc-9a4b-2823ce6d69ca][data-testid=override-open]' is not a valid selector.
+    at query (<anonymous>:5955:41)
+    at <anonymous>:5965:7
+    at SelectorEvaluatorImpl._cached (<anonymous>:5742:20)
+    at SelectorEvaluatorImpl._queryCSS (<anonymous>:5952:17)
+    at SelectorEvaluatorImpl._querySimple (<anonymous>:5832:19)
+    at <anonymous>:5780:29
+    at SelectorEvaluatorImpl._cached (<anonymous>:5742:20)
+    at SelectorEvaluatorImpl.query (<anonymous>:5773:19)
+    at Object.query (<anonymous>:5987:44)
+    at <anonymous>:5945:21
+
+### 2026-12-16T08:20:11Z $ playwright-cli select [data-testid=override-status] OK
+### Error
+"[data-testid=override-status]" does not match any elements.
+
+### 2026-12-16T08:20:11Z $ playwright-cli fill [data-testid=override-reason] ดับเบิลคลิกปุ่มบันทึกเพื่อทดสอบ
+### Error
+"[data-testid=override-reason]" does not match any elements.
+
+### 2026-12-16T08:20:12Z $ playwright-cli eval () => document.querySelector("[data-testid=override-dialog]").innerText.replace(/\n/g," / ")+" status="+document.querySelector("[data-testid=override-status]").value
+### Error
+TypeError: Cannot read properties of null (reading 'innerText')
+    at eval (eval at <anonymous> (eval at evaluate (:377:30)), <anonymous>:1:63)
+    at eval (eval at evaluate (:377:30), <anonymous>:4:50)
+    at UtilityScript.evaluate (<anonymous>:379:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:47)
+
+### 2026-12-16T08:20:13Z $ playwright-cli dblclick [data-testid=override-submit]
+### Error
+"[data-testid=override-submit]" does not match any elements.
+
+### 2026-12-16T08:20:15Z $ playwright-cli requests
+### Result
+Note: 8 static requests not shown, run with --static option to see them.
+
+### 2026-12-16T08:20:16Z $ playwright-cli eval () => document.querySelector("[data-testid=result-row][data-id=\"6849f719-69e2-47dc-9a4b-2823ce6d69ca\"]").dataset.status
+### Result
+"WARN"
+### Ran Playwright code
+```js
+await page.evaluate('() => document.querySelector("[data-testid=result-row][data-id=\\"6849f719-69e2-47dc-9a4b-2823ce6d69ca\\"]").dataset.status');
+```
+
+### 2026-12-16T08:20:18Z $ playwright-cli console
+### Result
+Total messages: 0 (Errors: 0, Warnings: 0)
+
+NOTE: earlier dblclick attempt invalid - selector error in my script (id starts with digit), re-run
+### 2026-12-16T08:20:38Z $ playwright-cli goto http://127.0.0.1:3430/results
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/results');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: InvoiceFlow
+### Snapshot r193
+- [Snapshot](.playwright-cli/page-2026-12-16T08-20-40-568Z.yml)
+
+### 2026-12-16T08:20:40Z $ playwright-cli click [data-id="6849f719-69e2-47dc-9a4b-2823ce6d69ca"][data-testid=override-open]
+### Ran Playwright code
+```js
+await page.locator('[data-id="6849f719-69e2-47dc-9a4b-2823ce6d69ca"][data-testid=override-open]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: InvoiceFlow
+### Snapshot r194
+- [Snapshot](.playwright-cli/page-2026-12-16T08-20-42-311Z.yml)
+### Snapshot changes since r193
+```diff
+- - generic [active] [ref=f99e1]:
++ - generic [ref=f99e1]:
+    - main [ref=f99e12]:
+      - generic [ref=f99e13]:
+        - table [ref=f99e17]:
+          - rowgroup [ref=f99e41]:
+            - row [ref=f99e762]:
+              - cell [ref=f99e784]:
+-               - button "แก้ผล" [ref=f99e785] [cursor=pointer]
++               - button "แก้ผล" [active] [ref=f99e785] [cursor=pointer]
++       - dialog "แก้ผล · n10000_v700_g10700_m1_w02.jpg" [ref=f99e3455]:
++         - heading "แก้ผล · n10000_v700_g10700_m1_w02.jpg" [level=2] [ref=f99e3456]
++         - paragraph [ref=f99e3457]: "สถานะปัจจุบัน: WARN"
++         - generic [ref=f99e3458]:
++           - generic [ref=f99e3459]:
++             - text: สถานะใหม่
++             - combobox "สถานะใหม่" [ref=f99e3460]:
++               - option "OK"
++               - option "WARN" [selected]
++               - option "ALERT"
++               - option "INVALID"
++           - generic [ref=f99e3461]:
++             - text: เหตุผล (อย่างน้อย 10 ตัวอักษร)
++             - textbox "เหตุผล (อย่างน้อย 10 ตัวอักษร)" [ref=f99e3462]
++           - generic [ref=f99e3463]:
++             - button "บันทึก" [ref=f99e3464] [cursor=pointer]
++             - button "ยกเลิก" [ref=f99e3465] [cursor=pointer]
+    ...
++   - alert [ref=f99e3466]
+```
+
+### 2026-12-16T08:20:42Z $ playwright-cli select [data-testid=override-status] OK
+### Ran Playwright code
+```js
+await page.locator('[data-testid=override-status]').selectOption('OK');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: InvoiceFlow
+### Snapshot r195
+- [Snapshot](.playwright-cli/page-2026-12-16T08-20-43-897Z.yml)
+### Snapshot changes since r194
+```diff
+  - generic [ref=f99e1]:
+    - main [ref=f99e12]:
+      - generic [ref=f99e13]:
+        - dialog "แก้ผล · n10000_v700_g10700_m1_w02.jpg" [ref=f99e3455]:
+          - generic [ref=f99e3458]:
+            - generic [ref=f99e3459]:
+              - combobox "สถานะใหม่" [ref=f99e3460]:
+-               - option "OK"
+-               - option "WARN" [selected]
++               - option "OK" [selected]
++               - option "WARN"
+```
+
+### 2026-12-16T08:20:43Z $ playwright-cli fill [data-testid=override-reason] ดับเบิลคลิกปุ่มบันทึกเพื่อทดสอบ
+### Ran Playwright code
+```js
+await page.locator('[data-testid=override-reason]').fill('ดับเบิลคลิกปุ่มบันทึกเพื่อทดสอบ');
+```
+
+### 2026-12-16T08:20:44Z $ playwright-cli dblclick [data-testid=override-submit]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=override-submit]').dblclick();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: InvoiceFlow
+### Snapshot r196
+- [Snapshot](.playwright-cli/page-2026-12-16T08-20-47-271Z.yml)
+### Snapshot changes since r195
+```diff
+- - generic [ref=f99e1]:
++ - generic [active] [ref=f99e1]:
+    - main [ref=f99e12]:
+      - generic [ref=f99e13]:
+        - table [ref=f99e17]:
+          - rowgroup [ref=f99e41]:
+-           - row [ref=f99e762]:
+-             - cell "n10000_v700_g10700_m1_w02.jpg" [ref=f99e763]
+-             - cell "U1" [ref=f99e764]
+-             - cell "—" [ref=f99e765]
+-             - cell "WARN" [ref=f99e766]
+-             - cell "WARN" [ref=f99e768]
+-             - cell "—" [ref=f99e769]
+-             - cell "MOCK" [ref=f99e770]
+-             - cell "MOCK" [ref=f99e771]
+-             - cell "MOCK" [ref=f99e772]
+-             - cell "$100.00" [ref=f99e773]
+-             - cell "$7.00" [ref=f99e774]
+-             - cell "$107.00" [ref=f99e775]
+-             - cell "1" [ref=f99e776]
+-             - cell "0" [ref=f99e777]
+-             - cell "90%" [ref=f99e778]
+-             - cell "112" [ref=f99e779]
+-             - cell "1" [ref=f99e780]
+-             - cell "172.19.0.4:8000" [ref=f99e781]
+-             - cell "00bb2d2b3e62d27ae53fd97b90cd1951" [ref=f99e782]
+-             - cell "2026-12-16 15:16:03" [ref=f99e783]
+-             - cell [ref=f99e784]:
+-               - button "แก้ผล" [active] [ref=f99e785] [cursor=pointer]
++           - row [ref=f99e3467]:
++             - cell "n10000_v700_g10700_m1_w02.jpg" [ref=f99e763]
++             - cell "U1" [ref=f99e764]
++             - cell "—" [ref=f99e765]
++             - 'cell "OK แก้จาก WARN: ดับเบิลคลิกปุ่มบันทึกเพื่อทดสอบ" [ref=f99e3468]':
++               - generic [ref=f99e767]: OK
++               - generic "reviewer1 · 2026-12-16 15:20:45" [ref=f99e3469]: "แก้จาก WARN: ดับเบิลคลิกปุ่มบันทึกเพื่อทดสอบ"
++             - cell "WARN" [ref=f99e768]
++             - cell "—" [ref=f99e769]
++             - cell "MOCK" [ref=f99e770]
++             - cell "MOCK" [ref=f99e771]
++             - cell "MOCK" [ref=f99e772]
++             - cell "$100.00" [ref=f99e773]
++             - cell "$7.00" [ref=f99e774]
++             - cell "$107.00" [ref=f99e775]
++             - cell "1" [ref=f99e776]
++             - cell "0" [ref=f99e777]
++             - cell "90%" [ref=f99e778]
++             - cell "112" [ref=f99e779]
++             - cell "1" [ref=f99e780]
++             - cell "172.19.0.4:8000" [ref=f99e781]
++             - cell "00bb2d2b3e62d27ae53fd97b90cd1951" [ref=f99e782]
++             - cell "2026-12-16 15:16:03" [ref=f99e783]
++             - cell [ref=f99e784]:
++               - button "แก้ผล" [ref=f99e785] [cursor=pointer]
+-       - dialog "แก้ผล · n10000_v700_g10700_m1_w02.jpg" [ref=f99e3455]:
+-         - heading "แก้ผล · n10000_v700_g10700_m1_w02.jpg" [level=2] [ref=f99e3456]
+-         - paragraph [ref=f99e3457]: "สถานะปัจจุบัน: WARN"
+-         - generic [ref=f99e3458]:
+-           - generic [ref=f99e3459]:
+-             - text: สถานะใหม่
+-             - combobox "สถานะใหม่" [ref=f99e3460]:
+-               - option "OK" [selected]
+-               - option "WARN"
+-               - option "ALERT"
+-               - option "INVALID"
+-           - generic [ref=f99e3461]:
+-             - text: เหตุผล (อย่างน้อย 10 ตัวอักษร)
+-             - textbox "เหตุผล (อย่างน้อย 10 ตัวอักษร)" [ref=f99e3462]
+-           - generic [ref=f99e3463]:
+-             - button "บันทึก" [ref=f99e3464] [cursor=pointer]
+-             - button "ยกเลิก" [ref=f99e3465] [cursor=pointer]
+-   - contentinfo [ref=f99e3453]: hw-21b-2ogiw8 · mock · 2e677cc · 2026-12-16T08:20:39.651Z
++   - contentinfo [ref=f99e3453]: hw-21b-2ogiw8 · mock · 2e677cc · 2026-12-16T08:20:45.942Z
+```
+
+### 2026-12-16T08:20:48Z $ playwright-cli eval () => { const d=document.querySelector('[data-testid=override-dialog]'); const r=document.querySelector('[data-testid=result-row][data-id="6849f719-69e2-47dc-9a4b-2823ce6d69ca"]'); return 'dialog='+(d?d.innerText.replace(/\n/g,' / ').slice(-160):'closed')+' || row status='+r?.dataset.status+' orig='+r?.dataset.originalStatus }
+### Result
+"dialog=closed || row status=OK orig=WARN"
+### Ran Playwright code
+```js
+await page.evaluate('() => { const d=document.querySelector(\'[data-testid=override-dialog]\'); const r=document.querySelector(\'[data-testid=result-row][data-id="6849f719-69e2-47dc-9a4b-2823ce6d69ca"]\'); return \'dialog=\'+(d?d.innerText.replace(/\\n/g,\' / \').slice(-160):\'closed\')+\' || row status=\'+r?.dataset.status+\' orig=\'+r?.dataset.originalStatus }');
+```
+
+### 2026-12-16T08:20:49Z $ playwright-cli requests
+### Result
+891. [POST] http://127.0.0.1:3430/api/items/6849f719-69e2-47dc-9a4b-2823ce6d69ca/override => [200] OK
+892. [GET] http://127.0.0.1:3430/results?_rsc=1ohr2 => [200] OK
+Note: 8 static requests not shown, run with --static option to see them.
+
+### 2026-12-16T08:20:50Z [api as reviewer1] GET /api/items/6849f719-69e2-47dc-9a4b-2823ce6d69ca/override 
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:20:50 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"history":[{"id":"a149fdf4-af81-4f3f-afc2-0372684252c9","prev_status":"WARN","new_status":"OK","reason":"ดับเบิลคลิกปุ่มบันทึกเพื่อทดสอบ","by":"reviewer1","at":"2026-12-16T08:20:45.848Z"}]}
+
+### 2026-12-16T08:20:50Z [api as reviewer1] GET /api/report/csv 
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-disposition: attachment; filename="report-2026-12-16.csv"
+content-type: text/csv; charset=utf-8
+Date: Wed, 16 Dec 2026 08:20:50 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+date,unit,total,ok,warn,alert,invalid,error,ok_rate
+2026-12-16,U1,137,110,25,1,1,0,80.9
+2026-12-16,U2,5,4,1,0,0,0,80.0
+
+### 2026-12-16T08:21:04Z [api as reviewer1] POST /api/items/e1515ba7-bce2-4241-a5c2-7b10b8425d96/override -H Content-Type:application/json -d {"status":"OK","reason":"กกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกก"}
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:21:04 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"id":"e1515ba7-bce2-4241-a5c2-7b10b8425d96","status":"OK","original_status":"OK","override":{"id":"6c4925dd-7bf4-492b-9461-2222db50f4af","prev_status":"OK","new_status":"OK","reason":"กกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกก","by":"reviewer1","at":"2026-12-16T08:21:04.365Z"}}
+
+### 2026-12-16T08:21:04Z [api as reviewer1] POST /api/items/e1515ba7-bce2-4241-a5c2-7b10b8425d96/override -H Content-Type:application/json -d {"status":"OK","reason":"กกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกก"}
+HTTP/1.1 422 Unprocessable Entity
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:21:04 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"เหตุผลยาวได้ไม่เกิน 500 ตัวอักษร","rule":"G8"}
+
+### 2026-12-16T08:21:04Z [api as reviewer1] POST /api/items/e1515ba7-bce2-4241-a5c2-7b10b8425d96/override -H Content-Type:application/json -d {"status":"ok","reason":"ตัวพิมพ์เล็กทดสอบ"}
+HTTP/1.1 422 Unprocessable Entity
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:21:04 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"สถานะใหม่ต้องเป็น OK WARN ALERT หรือ INVALID","rule":"G8"}
+
+### 2026-12-16T08:21:04Z [api as reviewer1] POST /api/items/e1515ba7-bce2-4241-a5c2-7b10b8425d96/override -H Content-Type:application/json -d {"status":"ERROR","reason":"แก้เป็นสถานะ ERROR"}
+HTTP/1.1 422 Unprocessable Entity
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:21:04 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"สถานะใหม่ต้องเป็น OK WARN ALERT หรือ INVALID","rule":"G8"}
+
+### 2026-12-16T08:21:04Z [api as reviewer1] POST /api/items/e1515ba7-bce2-4241-a5c2-7b10b8425d96/override -H Content-Type:application/json -d {"status":"FOO","reason":"สถานะที่ไม่มีจริง"}
+HTTP/1.1 422 Unprocessable Entity
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:21:04 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"สถานะใหม่ต้องเป็น OK WARN ALERT หรือ INVALID","rule":"G8"}
+
+### 2026-12-16T08:21:04Z [api as reviewer1] POST /api/items/e1515ba7-bce2-4241-a5c2-7b10b8425d96/override -H Content-Type:application/json -d {"status":"WARN","reason":"            "}
+HTTP/1.1 422 Unprocessable Entity
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:21:04 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"เหตุผลต้องมีอย่างน้อย 10 ตัวอักษร (มี 0)","rule":"G8"}
+
+### 2026-12-16T08:21:04Z [api as reviewer1] POST /api/items/e1515ba7-bce2-4241-a5c2-7b10b8425d96/override -H Content-Type:application/json -d {"status":"WARN","reason":"😀😀😀😀😀😀😀😀😀😀"}
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:21:04 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"id":"e1515ba7-bce2-4241-a5c2-7b10b8425d96","status":"WARN","original_status":"OK","override":{"id":"3f14cc2b-88bd-4b67-9d77-7f9dccee6732","prev_status":"OK","new_status":"WARN","reason":"😀😀😀😀😀😀😀😀😀😀","by":"reviewer1","at":"2026-12-16T08:21:04.681Z"}}
+
+### 2026-12-16T08:21:04Z [api as reviewer1] POST /api/items/abc/override -H Content-Type:application/json -d {"status":"OK","reason":"เหตุผลยาวพอสมควร"}
+HTTP/1.1 404 Not Found
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:21:04 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"ไม่พบรายการ"}
+
+### 2026-12-16T08:21:04Z [api as reviewer1] POST /api/items/00000000-0000-0000-0000-000000000000/override -H Content-Type:application/json -d {"status":"OK","reason":"เหตุผลยาวพอสมควร"}
+HTTP/1.1 404 Not Found
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:21:04 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"ไม่พบรายการ"}
+
+### 2026-12-16T08:21:04Z [api as reviewer1] POST /api/items/e1515ba7-bce2-4241-a5c2-7b10b8425d96/override -H Content-Type:application/json -d {"new_status":"ALERT","reason":"<script>alert(1)</script>"}
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:21:04 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"id":"e1515ba7-bce2-4241-a5c2-7b10b8425d96","status":"ALERT","original_status":"OK","override":{"id":"afbda020-0d15-461e-bcd4-40a205ef4a02","prev_status":"WARN","new_status":"ALERT","reason":"<script>alert(1)</script>","by":"reviewer1","at":"2026-12-16T08:21:04.814Z"}}
+
+### 2026-12-16T08:21:04Z [api as reviewer1] POST /api/items/e1515ba7-bce2-4241-a5c2-7b10b8425d96/override -H Content-Type:application/json -d {"status":"ALERT","reason":"แก้เป็นสถานะเดิมซ้ำ"}
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:21:04 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"id":"e1515ba7-bce2-4241-a5c2-7b10b8425d96","status":"ALERT","original_status":"OK","override":{"id":"f9eabef6-967b-4915-8170-d46d8585feda","prev_status":"ALERT","new_status":"ALERT","reason":"แก้เป็นสถานะเดิมซ้ำ","by":"reviewer1","at":"2026-12-16T08:21:04.867Z"}}
+
+### 2026-12-16T08:21:04Z [api as reviewer1] GET /api/items/e1515ba7-bce2-4241-a5c2-7b10b8425d96/override 
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:21:04 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"history":[{"id":"f9eabef6-967b-4915-8170-d46d8585feda","prev_status":"ALERT","new_status":"ALERT","reason":"แก้เป็นสถานะเดิมซ้ำ","by":"reviewer1","at":"2026-12-16T08:21:04.867Z"},{"id":"afbda020-0d15-461e-bcd4-40a205ef4a02","prev_status":"WARN","new_status":"ALERT","reason":"<script>alert(1)</script>","by":"reviewer1","at":"2026-12-16T08:21:04.814Z"},{"id":"3f14cc2b-88bd-4b67-9d77-7f9dccee6732","prev_status":"OK","new_status":"WARN","reason":"😀😀😀😀😀😀😀😀😀😀","by":"reviewer1","at":"2026-12-16T08:21:04.681Z"},{"id":"6c4925dd-7bf4-492b-9461-2222db50f4af","prev_status":"OK","new_status":"OK","reason":"กกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกกก","by":"reviewer1","at":"2026-12-16T08:21:04.365Z"}]}
+
+### 2026-12-16T08:21:17Z $ playwright-cli goto http://127.0.0.1:3430/results
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/results');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: InvoiceFlow
+### Snapshot r197
+- [Snapshot](.playwright-cli/page-2026-12-16T08-21-19-230Z.yml)
+
+### 2026-12-16T08:21:19Z $ playwright-cli eval () => { const r=document.querySelector("[data-testid=result-row][data-id=\"e1515ba7-bce2-4241-a5c2-7b10b8425d96\"]"); return r.dataset.status+"/"+r.dataset.originalStatus+" scriptTags="+document.querySelectorAll("main script").length+" text-has-script="+document.body.innerText.includes("<script>") }
+### Result
+"ALERT/OK scriptTags=0 text-has-script=false"
+### Ran Playwright code
+```js
+await page.evaluate('() => { const r=document.querySelector("[data-testid=result-row][data-id=\\"e1515ba7-bce2-4241-a5c2-7b10b8425d96\\"]"); return r.dataset.status+"/"+r.dataset.originalStatus+" scriptTags="+document.querySelectorAll("main script").length+" text-has-script="+document.body.innerText.includes("<script>") }');
+```
+
+### 2026-12-16T08:21:20Z [api as -] POST /api/test/dispatcher -H X-Test-Key:hw-test-key -H Content-Type:application/json -d {"paused":true}
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:21:20 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"ok":true,"paused":true}
+
+### 2026-12-16T08:21:20Z [api as staff2] POST /api/batches -F files=@/workspace/clone-b/explore/f2/n1_v0_g1_m0.jpg
+HTTP/1.1 201 Created
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:21:20 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"batch_id":"66d2601c-c2be-492c-a11b-0aac743d7cef","unit":"U2","urgent":false,"item_count":1,"items":[{"id":"1be8008c-1299-4975-89d1-a35cb42842c7","file_name":"n1_v0_g1_m0.jpg","status":"QUEUED"}]}
+
+### 2026-12-16T08:21:20Z [api as reviewer1] POST /api/items/1be8008c-1299-4975-89d1-a35cb42842c7/override -H Content-Type:application/json -d {"status":"OK","reason":"รายการยังไม่เสร็จ ลองแก้ผล"}
+HTTP/1.1 409 Conflict
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:21:20 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"รายการยังประมวลผลไม่เสร็จ แก้ผลไม่ได้"}
+
+### 2026-12-16T08:21:20Z [api as reviewer1] GET /api/report/csv 
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-disposition: attachment; filename="report-2026-12-16.csv"
+content-type: text/csv; charset=utf-8
+Date: Wed, 16 Dec 2026 08:21:20 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+date,unit,total,ok,warn,alert,invalid,error,ok_rate
+2026-12-16,U1,137,109,25,2,1,0,80.1
+2026-12-16,U2,5,4,1,0,0,0,80.0
+
+### 2026-12-16T08:21:20Z [api as -] POST /api/test/dispatcher -H X-Test-Key:hw-test-key -H Content-Type:application/json -d {"paused":false}
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:21:20 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"ok":true,"paused":false}
+
+### 2026-12-16T08:21:23Z [api as reviewer1] GET /api/report/csv 
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-disposition: attachment; filename="report-2026-12-16.csv"
+content-type: text/csv; charset=utf-8
+Date: Wed, 16 Dec 2026 08:21:23 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+date,unit,total,ok,warn,alert,invalid,error,ok_rate
+2026-12-16,U1,137,109,25,2,1,0,80.1
+2026-12-16,U2,6,5,1,0,0,0,83.3
+
+### 2026-12-16T08:21:31Z $ playwright-cli goto http://127.0.0.1:3430/report
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/report');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/report
+- Page Title: InvoiceFlow
+### Snapshot r198
+- [Snapshot](.playwright-cli/page-2026-12-16T08-21-32-308Z.yml)
+
+### 2026-12-16T08:21:32Z $ playwright-cli eval () => [...document.querySelectorAll("[data-testid=report-row]")].map(r=>[r.dataset.date,r.dataset.unit,r.dataset.total,r.dataset.nOk,r.dataset.nWarn,r.dataset.nAlert,r.dataset.nInvalid,r.dataset.nError,r.dataset.okRate].join(",")+" | cells:"+[...r.querySelectorAll("td")].map(t=>t.innerText).join(",")).join("\n")+" | href="+document.querySelector("[data-testid=report-export-csv]")?.getAttribute("href")
+### Result
+"2026-12-16,U1,137,109,25,2,1,0,80.1 | cells:U1,137,109,25,2,1,0,80.1\n2026-12-16,U2,6,5,1,0,0,0,83.3 | cells:U2,6,5,1,0,0,0,83.3 | href=/api/report/csv?date=2026-12-16"
+### Ran Playwright code
+```js
+await page.evaluate('() => [...document.querySelectorAll("[data-testid=report-row]")].map(r=>[r.dataset.date,r.dataset.unit,r.dataset.total,r.dataset.nOk,r.dataset.nWarn,r.dataset.nAlert,r.dataset.nInvalid,r.dataset.nError,r.dataset.okRate].join(",")+" | cells:"+[...r.querySelectorAll("td")].map(t=>t.innerText).join(",")).join("\\n")+" | href="+document.querySelector("[data-testid=report-export-csv]")?.getAttribute("href")');
+```
+
+### 2026-12-16T08:21:33Z $ playwright-cli click [data-testid=report-export-csv]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=report-export-csv]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/report
+- Page Title: InvoiceFlow
+### Snapshot r199
+- [Snapshot](.playwright-cli/page-2026-12-16T08-21-34-854Z.yml)
+### Snapshot changes since r198
+```diff
+- - generic [active] [ref=f101e1]:
++ - generic [ref=f101e1]:
+    - main [ref=f101e12]:
+      - generic [ref=f101e13]:
+        - generic [ref=f101e15]:
+-         - link "ส่งออก CSV" [ref=f101e19] [cursor=pointer]:
+-           - /url: /api/report/csv?date=2026-12-16
++         - link "ส่งออก CSV" [active] [ref=f101e19] [cursor=pointer]:
++           - /url: /api/report/csv?date=2026-12-16
+```
+### Events
+- Downloading file report-2026-12-16.csv ...
+- Downloaded file report-2026-12-16.csv to ".playwright-cli/report-2026-12-16.csv"
+
+### 2026-12-16T08:21:34Z $ playwright-cli screenshot --filename=/workspace/clone-b/explore/CH-5/06-report-final.png
+### Result
+- [Screenshot of viewport](CH-5/06-report-final.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as CH-5/06-report-final.png
+await page.screenshot({
+  path: 'CH-5/06-report-final.png',
+  scale: 'css',
+  type: 'png'
+});
+```
+
+### 2026-12-16T08:21:44Z [api as reviewer1] GET /api/report/csv?date=2026-12-15 
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-disposition: attachment; filename="report-2026-12-15.csv"
+content-type: text/csv; charset=utf-8
+Date: Wed, 16 Dec 2026 08:21:44 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+date,unit,total,ok,warn,alert,invalid,error,ok_rate
+2026-12-15,U1,0,0,0,0,0,0,NA
+2026-12-15,U2,0,0,0,0,0,0,NA
+
+### 2026-12-16T08:21:44Z [api as reviewer1] GET /api/report/csv?date=2026-13-45 
+HTTP/1.1 400 Bad Request
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:21:44 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"date ต้องเป็นรูปแบบ YYYY-MM-DD"}
+
+### 2026-12-16T08:21:44Z [api as reviewer1] GET /api/report/csv?date=abc 
+HTTP/1.1 400 Bad Request
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:21:44 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"date ต้องเป็นรูปแบบ YYYY-MM-DD"}
+
+### 2026-12-16T08:21:45Z [api as reviewer1] GET /api/report/csv?date=2026-12-16%27 
+HTTP/1.1 400 Bad Request
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:21:45 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"date ต้องเป็นรูปแบบ YYYY-MM-DD"}
+
+### 2026-12-16T08:21:45Z $ playwright-cli goto http://127.0.0.1:3430/report?date=2026-13-45
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/report?date=2026-13-45');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/report?date=2026-13-45
+- Page Title: InvoiceFlow
+### Snapshot r200
+- [Snapshot](.playwright-cli/page-2026-12-16T08-21-45-975Z.yml)
+
+### 2026-12-16T08:21:46Z $ playwright-cli eval () => document.querySelector("main").innerText.slice(0,200)
+### Result
+"รายงานรายวัน\nวันที่\nส่งออก CSV\nแผนก\tทั้งหมด\tOK\tWARN\tALERT\tINVALID\tERROR\tอัตราปกติ (%)\nU1\t137\t109\t25\t2\t1\t0\t80.1\nU2\t6\t5\t1\t0\t0\t0\t83.3\n\nอัตราปกติ = OK ÷ (OK + WARN + ALERT) × 100 ปัดทศนิยม 1 ตำแหน่ง (ไม่น"
+### Ran Playwright code
+```js
+await page.evaluate('() => document.querySelector("main").innerText.slice(0,200)');
+```
+

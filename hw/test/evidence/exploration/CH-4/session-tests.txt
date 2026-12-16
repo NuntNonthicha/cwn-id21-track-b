@@ -1,0 +1,17 @@
+{"user":{"username":"staff1","role":"staff","unit":"U1"},"redirect":"/submit"}
+before logout:
+HTTP/1.1 200 OK
+HTTP/1.1 200 OK
+old cookie after logout:
+HTTP/1.1 401 Unauthorized
+{"error":"ต้องเข้าสู่ระบบก่อน"}
+tampered cookie:
+HTTP/1.1 401 Unauthorized
+{"error":"ต้องเข้าสู่ระบบก่อน"}
+wrong password:
+HTTP/1.1 401 Unauthorized
+{"error":"ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง"}sqli username:
+HTTP/1.1 401 Unauthorized
+{"error":"ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง"}upper username:
+HTTP/1.1 401 Unauthorized
+{"error":"ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง"}

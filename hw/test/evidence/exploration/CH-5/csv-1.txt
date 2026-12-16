@@ -1,0 +1,13 @@
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-disposition: attachment; filename="report-2026-12-16.csv"
+content-type: text/csv; charset=utf-8
+Date: Wed, 16 Dec 2026 08:17:08 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+date,unit,total,ok,warn,alert,invalid,error,ok_rate
+2026-12-16,U1,137,107,27,0,2,1,79.9
+2026-12-16,U2,5,4,1,0,0,0,80.0

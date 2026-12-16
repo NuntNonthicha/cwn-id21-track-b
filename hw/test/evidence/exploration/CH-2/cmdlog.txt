@@ -1,0 +1,435 @@
+### 2026-12-16T08:02:24Z [api as -] POST /api/test/reset -H X-Test-Key: hw-test-key
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:02:24 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"ok":true,"dispatcher_paused":false,"urgent_streak":0,"last_dispatch_seq":0}
+
+### 2026-12-16T08:02:33Z $ playwright-cli goto http://127.0.0.1:3430/submit
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/submit');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: InvoiceFlow
+### Snapshot r53
+- [Snapshot](.playwright-cli/page-2026-12-16T08-02-34-038Z.yml)
+
+### 2026-12-16T08:02:34Z $ playwright-cli click [data-testid=submit-files]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=submit-files]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+### Modal state
+- [File chooser]: can be handled by upload
+### Snapshot
+- [Snapshot](.playwright-cli/page-2026-12-16T08-02-34-956Z.yml)
+
+### 2026-12-16T08:02:34Z $ playwright-cli upload /workspace/clone-b/explore/f2/n10000_v700_g10701_m0.jpg /workspace/clone-b/explore/f2/n10000_v700_g10702_m0.jpg /workspace/clone-b/explore/f2/n10000_v700_g10699_m0.jpg /workspace/clone-b/explore/f2/n10000_v700_g10698_m0.jpg /workspace/clone-b/explore/f2/n934579_v65420_g999999_m0.jpg /workspace/clone-b/explore/f2/n934579_v65421_g1000000_m0.jpg /workspace/clone-b/explore/f2/n10000_v700_g10700_m1.jpg /workspace/clone-b/explore/f2/n10000_v700_g10700_m2.jpg /workspace/clone-b/explore/f2/n10000_v700_g0_m0.jpg /workspace/clone-b/explore/f2/n10000_v700_g10702_m0_a.jpg /workspace/clone-b/explore/f2/n934579_v65421_g1000000_m2.jpg /workspace/clone-b/explore/f2/n10000_v700_g0_m2.jpg /workspace/clone-b/explore/f2/n1_v0_g1_m0.jpg
+### Ran Playwright code
+```js
+await fileChooser.setFiles(["/workspace/clone-b/explore/f2/n10000_v700_g10701_m0.jpg","/workspace/clone-b/explore/f2/n10000_v700_g10702_m0.jpg","/workspace/clone-b/explore/f2/n10000_v700_g10699_m0.jpg","/workspace/clone-b/explore/f2/n10000_v700_g10698_m0.jpg","/workspace/clone-b/explore/f2/n934579_v65420_g999999_m0.jpg","/workspace/clone-b/explore/f2/n934579_v65421_g1000000_m0.jpg","/workspace/clone-b/explore/f2/n10000_v700_g10700_m1.jpg","/workspace/clone-b/explore/f2/n10000_v700_g10700_m2.jpg","/workspace/clone-b/explore/f2/n10000_v700_g0_m0.jpg","/workspace/clone-b/explore/f2/n10000_v700_g10702_m0_a.jpg","/workspace/clone-b/explore/f2/n934579_v65421_g1000000_m2.jpg","/workspace/clone-b/explore/f2/n10000_v700_g0_m2.jpg","/workspace/clone-b/explore/f2/n1_v0_g1_m0.jpg"])
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: InvoiceFlow
+### Snapshot r54
+- [Snapshot](.playwright-cli/page-2026-12-16T08-02-36-418Z.yml)
+### Snapshot changes since r53
+```diff
+- - generic [active] [ref=f20e1]:
++ - generic [ref=f20e1]:
+    - main [ref=f20e12]:
+      - generic [ref=f20e13]:
+        - generic [ref=f20e16]:
+          - generic [ref=f20e17]:
+-           - button "ไฟล์ภาพใบแจ้งหนี้" [ref=f20e18]
++           - button "ไฟล์ภาพใบแจ้งหนี้" [active] [ref=f20e18]
+```
+
+### 2026-12-16T08:02:36Z $ playwright-cli click [data-testid=submit-send]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=submit-send]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: InvoiceFlow
+### Snapshot r55
+- [Snapshot](.playwright-cli/page-2026-12-16T08-02-38-559Z.yml)
+### Snapshot changes since r54
+```diff
+- - generic [ref=f20e1]:
++ - generic [active] [ref=f20e1]:
+    - main [ref=f20e12]:
+      - generic [ref=f20e13]:
+        - generic [ref=f20e16]:
+          - generic [ref=f20e17]:
+-           - button "ไฟล์ภาพใบแจ้งหนี้" [active] [ref=f20e18]
++           - button "ไฟล์ภาพใบแจ้งหนี้" [ref=f20e18]
+          ...
++         - status [ref=f20e25]:
++           - text: รับชุดแล้ว 13 รายการ ·
++           - link "ดูผล" [ref=f20e26] [cursor=pointer]:
++             - /url: /results
+```
+
+### 2026-12-16T08:02:40Z $ playwright-cli eval () => [...document.querySelectorAll('[data-testid=submit-error],[data-testid=submit-success]')].map(e=>e.dataset.testid+': '+e.innerText).join(' | ')
+### Result
+"submit-success: รับชุดแล้ว 13 รายการ · ดูผล"
+### Ran Playwright code
+```js
+await page.evaluate('() => [...document.querySelectorAll(\'[data-testid=submit-error],[data-testid=submit-success]\')].map(e=>e.dataset.testid+\': \'+e.innerText).join(\' | \')');
+```
+
+### 2026-12-16T08:02:41Z $ playwright-cli requests
+### Result
+187. [POST] http://127.0.0.1:3430/api/batches => [201] Created
+Note: 8 static requests not shown, run with --static option to see them.
+
+### 2026-12-16T08:02:42Z $ playwright-cli goto http://127.0.0.1:3430/submit
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/submit');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: InvoiceFlow
+### Snapshot r56
+- [Snapshot](.playwright-cli/page-2026-12-16T08-02-43-346Z.yml)
+
+### 2026-12-16T08:02:43Z $ playwright-cli click [data-testid=submit-files]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=submit-files]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+### Modal state
+- [File chooser]: can be handled by upload
+### Snapshot
+- [Snapshot](.playwright-cli/page-2026-12-16T08-02-44-504Z.yml)
+
+### 2026-12-16T08:02:44Z $ playwright-cli upload /workspace/clone-b/explore/f2/N10000_V700_G10702_M0.jpg /workspace/clone-b/explore/f2/n010000_v0700_g010702_m0.jpg /workspace/clone-b/explore/f2/n10000_v700_g10700_m4.jpg /workspace/clone-b/explore/f2/n10000_v700_g10700_m5.jpg /workspace/clone-b/explore/f2/n10000_v700_g10702.jpg /workspace/clone-b/explore/f2/n10000_v700_g10702_m0 x.jpg /workspace/clone-b/explore/f2/n10000_v700_g10702_m0.JPG /workspace/clone-b/explore/f2/n10000_v700_g10702_m0.png /workspace/clone-b/explore/f2/n10000_v700_g10702_m01.jpg /workspace/clone-b/explore/f2/n10000_v700_g10702_m0a.jpg /workspace/clone-b/explore/f2/n5_v0_g5_m0.jpg /workspace/clone-b/explore/f2/n99999999999_v0_g99999999999_m0.jpg
+### Ran Playwright code
+```js
+await fileChooser.setFiles(["/workspace/clone-b/explore/f2/N10000_V700_G10702_M0.jpg","/workspace/clone-b/explore/f2/n010000_v0700_g010702_m0.jpg","/workspace/clone-b/explore/f2/n10000_v700_g10700_m4.jpg","/workspace/clone-b/explore/f2/n10000_v700_g10700_m5.jpg","/workspace/clone-b/explore/f2/n10000_v700_g10702.jpg","/workspace/clone-b/explore/f2/n10000_v700_g10702_m0 x.jpg","/workspace/clone-b/explore/f2/n10000_v700_g10702_m0.JPG","/workspace/clone-b/explore/f2/n10000_v700_g10702_m0.png","/workspace/clone-b/explore/f2/n10000_v700_g10702_m01.jpg","/workspace/clone-b/explore/f2/n10000_v700_g10702_m0a.jpg","/workspace/clone-b/explore/f2/n5_v0_g5_m0.jpg","/workspace/clone-b/explore/f2/n99999999999_v0_g99999999999_m0.jpg"])
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: InvoiceFlow
+### Snapshot r57
+- [Snapshot](.playwright-cli/page-2026-12-16T08-02-46-056Z.yml)
+### Snapshot changes since r56
+```diff
+- - generic [active] [ref=f21e1]:
++ - generic [ref=f21e1]:
+    - main [ref=f21e12]:
+      - generic [ref=f21e13]:
+        - generic [ref=f21e16]:
+          - generic [ref=f21e17]:
+-           - button "ไฟล์ภาพใบแจ้งหนี้" [ref=f21e18]
++           - button "ไฟล์ภาพใบแจ้งหนี้" [active] [ref=f21e18]
+```
+
+### 2026-12-16T08:02:46Z $ playwright-cli click [data-testid=submit-send]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=submit-send]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: InvoiceFlow
+### Snapshot r58
+- [Snapshot](.playwright-cli/page-2026-12-16T08-02-48-038Z.yml)
+### Snapshot changes since r57
+```diff
+- - generic [ref=f21e1]:
++ - generic [active] [ref=f21e1]:
+    - main [ref=f21e12]:
+      - generic [ref=f21e13]:
+        - generic [ref=f21e16]:
+          - generic [ref=f21e17]:
+-           - button "ไฟล์ภาพใบแจ้งหนี้" [active] [ref=f21e18]
++           - button "ไฟล์ภาพใบแจ้งหนี้" [ref=f21e18]
+          ...
++         - status [ref=f21e25]:
++           - text: รับชุดแล้ว 12 รายการ ·
++           - link "ดูผล" [ref=f21e26] [cursor=pointer]:
++             - /url: /results
+```
+
+### 2026-12-16T08:02:49Z $ playwright-cli eval () => [...document.querySelectorAll('[data-testid=submit-error],[data-testid=submit-success]')].map(e=>e.dataset.testid+': '+e.innerText).join(' | ')
+### Result
+"submit-success: รับชุดแล้ว 12 รายการ · ดูผล"
+### Ran Playwright code
+```js
+await page.evaluate('() => [...document.querySelectorAll(\'[data-testid=submit-error],[data-testid=submit-success]\')].map(e=>e.dataset.testid+\': \'+e.innerText).join(\' | \')');
+```
+
+### 2026-12-16T08:02:51Z $ playwright-cli requests
+### Result
+196. [POST] http://127.0.0.1:3430/api/batches => [201] Created
+Note: 8 static requests not shown, run with --static option to see them.
+
+### 2026-12-16T08:03:06Z $ playwright-cli goto http://127.0.0.1:3430/results
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/results');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: InvoiceFlow
+### Snapshot r59
+- [Snapshot](.playwright-cli/page-2026-12-16T08-03-08-282Z.yml)
+
+### 2026-12-16T08:03:08Z $ playwright-cli eval () => { const h=[...document.querySelectorAll("[data-testid=result-table] thead th")].map(t=>t.innerText.trim()); return h.join("|")+"\n"+[...document.querySelectorAll("[data-testid=result-row]")].map(r=>[r.dataset.item,r.dataset.status,r.dataset.m,r.dataset.d,r.dataset.gross??r.dataset.grossC].join(" ; ")+" || "+[...r.querySelectorAll("td")].map(t=>t.innerText.trim()).join("|")).join("\n") }
+### Result
+"ไฟล์|แผนก|ด่วน|สถานะ|สถานะเดิม|เลขที่|วันที่|ผู้ขาย|ผู้ซื้อ|ยอดก่อนภาษี|ภาษี|ยอดรวม|M|D|conf_pct|seq|ครั้ง|upstream|request id|ส่งเมื่อ\nn99999999999_v0_g99999999999_m0.jpg ; WARN ; 0 ; 0 ;  || n99999999999_v0_g99999999999_m0.jpg|U1|—|WARN|WARN|MOCK|MOCK|MOCK|MOCK|$999,999,999.99|$0.00|$999,999,999.99|0|0|90%|25|1|172.19.0.4:8000|cd3a426c1a9de9cfd6e187a1a8f12731|2026-12-16 15:02:47\nn5_v0_g5_m0.jpg ; OK ; 0 ; 0 ;  || n5_v0_g5_m0.jpg|U1|—|OK|OK|MOCK|MOCK|MOCK|MOCK|$0.05|$0.00|$0.05|0|0|90%|24|1|172.19.0.3:8000|2f49ec104b88ed068cdbd85a5895cec7|2026-12-16 15:02:47\nn10000_v700_g10702_m0a.jpg ; OK ; 0 ; 0 ;  || n10000_v700_g10702_m0a.jpg|U1|—|OK|OK|MOCK|MOCK|MOCK|MOCK|$100.00|$7.00|$107.00|0|0|90%|23|1|172.19.0.3:8000|e88aad97af992a7d2228956c557a9fba|2026-12-16 15:02:47\nn10000_v700_g10702_m01.jpg ; OK ; 0 ; 0 ;  || n10000_v700_g10702_m01.jpg|U1|—|OK|OK|MOCK|MOCK|MOCK|MOCK|$100.00|$7.00|$107.00|0|0|90%|22|1|172.19.0.4:8000|7b59627b92c83f50427684774ee71984|2026-12-16 15:02:47\nn10000_v700_g10702_m0.png ; ALERT ; 0 ; 2 ;  || n10000_v700_g10702_m0.png|U1|—|ALERT|ALERT|MOCK|MOCK|MOCK|MOCK|$100.00|$7.00|$107.02|0|2|90%|21|1|172.19.0.4:8000|8b87f4922f174865d091873f226a1e31|2026-12-16 15:02:47\nn10000_v700_g10702_m0.JPG ; ALERT ; 0 ; 2 ;  || n10000_v700_g10702_m0.JPG|U1|—|ALERT|ALERT|MOCK|MOCK|MOCK|MOCK|$100.00|$7.00|$107.02|0|2|90%|20|1|172.19.0.3:8000|69c9566f95d7811f424dccc02f7b5990|2026-12-16 15:02:47\nn10000_v700_g10702_m0 x.jpg ; OK ; 0 ; 0 ;  || n10000_v700_g10702_m0 x.jpg|U1|—|OK|OK|MOCK|MOCK|MOCK|MOCK|$100.00|$7.00|$107.00|0|0|90%|19|1|172.19.0.3:8000|923ed45a37b5bbaf55dbb6d082a2aa9c|2026-12-16 15:02:47\nn10000_v700_g10702.jpg ; OK ; 0 ; 0 ;  || n10000_v700_g10702.jpg|U1|—|OK|OK|MOCK|MOCK|MOCK|MOCK|$100.00|$7.00|$107.00|0|0|90%|18|1|172.19.0.4:8000|07f7b6299cfea2bb6a3ce8e98d67cf58|2026-12-16 15:02:47\nn10000_v700_g10700_m5.jpg ; OK ; 0 ; 0 ;  || n10000_v700_g10700_m5.jpg|U1|—|OK|OK|MOCK|MOCK|MOCK|MOCK|$100.00|$7.00|$107.00|0|0|90%|17|1|172.19.0.4:8000|0ac83d2d0044833800863ffe80855703|2026-12-16 15:02:47\nn10000_v700_g10700_m4.jpg ; ALERT ; 4 ; 0 ;  || n10000_v700_g10700_m4.jpg|U1|—|ALERT|ALERT|—|—|—|—|$100.00|$7.00|$107.00|4|0|90%|16|1|172.19.0.3:8000|79ba785e2e3748726531a3db03fc5a19|2026-12-16 15:02:47\nn010000_v0700_g010702_m0.jpg ; ALERT ; 0 ; 2 ;  || n010000_v0700_g010702_m0.jpg|U1|—|ALERT|ALERT|MOCK|MOCK|MOCK|MOCK|$100.00|$7.00|$107.02|0|2|90%|15|1|172.19.0.3:8000|08288f1e3f998fe8d5471f570a1e0851|2026-12-16 15:02:47\nN10000_V700_G10702_M0.jpg ; OK ; 0 ; 0 ;  || N10000_V700_G10702_M0.jpg|U1|—|OK|OK|MOCK|MOCK|MOCK|MOCK|$100.00|$7.00|$107.00|0|0|90%|14|1|172.19.0.4:8000|520685e01403e5eb93299882b00378fd|2026-12-16 15:02:47\nn1_v0_g1_m0.jpg ; OK ; 0 ; 0 ;  || n1_v0_g1_m0.jpg|U1|—|OK|OK|MOCK|MOCK|MOCK|MOCK|$0.01|$0.00|$0.01|0|0|90%|13|1|172.19.0.3:8000|a474dc33c58eee5b67eb4f16c3d68f07|2026-12-16 15:02:37\nn10000_v700_g0_m2.jpg ; INVALID ; 2 ;  ;  || n10000_v700_g0_m2.jpg|U1|—|INVALID|INVALID|—|—|MOCK|MOCK|$100.00|$7.00|—|2|—|90%|12|1|172.19.0.4:8000|ef06495ed917b22050fe3c82946e8595|2026-12-16 15:02:37\nn934579_v65421_g1000000_m2.jpg ; ALERT ; 2 ; 0 ;  || n934579_v65421_g1000000_m2.jpg|U1|—|ALERT|ALERT|—|—|MOCK|MOCK|$9,345.79|$654.21|$10,000.00|2|0|90%|11|1|172.19.0.3:8000|0ea1f40601ce16e1d60cf49ebd20f696|2026-12-16 15:02:37\nn10000_v700_g10702_m0_a.jpg ; ALERT ; 0 ; 2 ;  || n10000_v700_g10702_m0_a.jpg|U1|—|ALERT|ALERT|MOCK|MOCK|MOCK|MOCK|$100.00|$7.00|$107.02|0|2|90%|10|1|172.19.0.3:8000|262f94e04c5bd3b544da962ee28502f8|2026-12-16 15:02:37\nn10000_v700_g0_m0.jpg ; INVALID ; 0 ;  ;  || n10000_v700_g0_m0.jpg|U1|—|INVALID|INVALID|MOCK|MOCK|MOCK|MOCK|$100.00|$7.00|—|0|—|90%|9|1|172.19.0.4:8000|0dcc330422d72e62fa7c553295c7eaba|2026-12-16 15:02:37\nn10000_v700_g10700_m2.jpg ; ALERT ; 2 ; 0 ;  || n10000_v700_g10700_m2.jpg|U1|—|ALERT|ALERT|—|—|MOCK|MOCK|$100.00|$7.00|$107.00|2|0|90%|8|1|172.19.0.4:8000|a55ec29142434db21e72cc8501c68ccc|2026-12-16 15:02:37\nn10000_v700_g10700_m1.jpg ; WARN ; 1 ; 0 ;  || n10000_v700_g10700_m1.jpg|U1|—|WARN|WARN|—|MOCK|MOCK|MOCK|$100.00|$7.00|$107.00|1|0|90%|7|1|172.19.0.3:8000|026d962801019e40c9b41f952739fc83|2026-12-16 15:02:37\nn934579_v65421_g1000000_m0.jpg ; WARN ; 0 ; 0 ;  || n934579_v65421_g1000000_m0.jpg|U1|—|WARN|WARN|MOCK|MOCK|MOCK|MOCK|$9,345.79|$654.21|$10,000.00|0|0|90%|6|1|172.19.0.3:8000|1fd9f027f73d87baa61d6cc4338598e2|2026-12-16 15:02:37\nn934579_v65420_g999999_m0.jpg ; OK ; 0 ; 0 ;  || n934579_v65420_g999999_m0.jpg|U1|—|OK|OK|MOCK|MOCK|MOCK|MOCK|$9,345.79|$654.20|$9,999.99|0|0|90%|5|1|172.19.0.4:8000|96ba7d262266be08a38f6d1be21b2d4e|2026-12-16 15:02:37\nn10000_v700_g10698_m0.jpg ; ALERT ; 0 ; 2 ;  || n10000_v700_g10698_m0.jpg|U1|—|ALERT|ALERT|MOCK|MOCK|MOCK|MOCK|$100.00|$7.00|$106.98|0|2|90%|4|1|172.19.0.4:8000|41470f6d8c44c723731433e5fb132e6e|2026-12-16 15:02:37\nn10000_v700_g10699_m0.jpg ; OK ; 0 ; 1 ;  || n10000_v700_g10699_m0.jpg|U1|—|OK|OK|MOCK|MOCK|MOCK|MOCK|$100.00|$7.00|$106.99|0|1|90%|3|1|172.19.0.3:8000|89d7e7961ce92e470a0a1be37ad379b9|2026-12-16 15:02:37\nn10000_v700_g10702_m0.jpg ; ALERT ; 0 ; 2 ;  || n10000_v700_g10702_m0.jpg|U1|—|ALERT|ALERT|MOCK|MOCK|MOCK|MOCK|$100.00|$7.00|$107.02|0|2|90%|2|1|172.19.0.3:8000|6acd419dd2b2470c0b489b0e072f9376|2026-12-16 15:02:37\nn10000_v700_g10701_m0.jpg ; OK ; 0 ; 1 ;  || n10000_v700_g10701_m0.jpg|U1|—|OK|OK|MOCK|MOCK|MOCK|MOCK|$100.00|$7.00|$107.01|0|1|90%|1|1|172.19.0.4:8000|2fa38ba580477e8815b6eca56ad67471|2026-12-16 15:02:37"
+### Ran Playwright code
+```js
+await page.evaluate('() => { const h=[...document.querySelectorAll("[data-testid=result-table] thead th")].map(t=>t.innerText.trim()); return h.join("|")+"\\n"+[...document.querySelectorAll("[data-testid=result-row]")].map(r=>[r.dataset.item,r.dataset.status,r.dataset.m,r.dataset.d,r.datase
+### 2026-12-16T08:03:10Z $ playwright-cli eval () => document.querySelector("[data-testid=result-row]").outerHTML.slice(0,700)
+### Result
+"<tr data-testid=\"result-row\" data-id=\"e9cbd3f2-3641-429f-b55e-cd7e6cb7ceab\" data-batch=\"c367a9b2-2592-4f46-b263-e8b2c1cbf08d\" data-item=\"n99999999999_v0_g99999999999_m0.jpg\" data-unit=\"U1\" data-urgent=\"false\" data-status=\"WARN\" data-original-status=\"WARN\" data-seq=\"25\" data-attempts=\"1\" data-upstream=\"172.19.0.4:8000\" data-request-id=\"cd3a426c1a9de9cfd6e187a1a8f12731\" data-conf-pct=\"90\" data-m=\"0\" data-d=\"0\"><td>n99999999999_v0_g99999999999_m0.jpg</td><td>U1</td><td>—</td><td><span class=\"badge badge-WARN\">WARN</span></td><td>WARN</td><td>MOCK</td><td>MOCK</td><td>MOCK</td><td>MOCK</td><td class=\"num\">$999,999,999.99</td><td class=\"num\">$0.00</td><td class=\"num\">$999,999,999.99</td><td class"
+### Ran Playwright code
+```js
+await page.evaluate('() => document.querySelector("[data-testid=result-row]").outerHTML.slice(0,700)');
+```
+
+### 2026-12-16T08:03:26Z $ playwright-cli goto http://127.0.0.1:3430/submit
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/submit');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: InvoiceFlow
+### Snapshot r60
+- [Snapshot](.playwright-cli/page-2026-12-16T08-03-27-654Z.yml)
+
+### 2026-12-16T08:03:27Z $ playwright-cli click [data-testid=submit-files]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=submit-files]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+### Modal state
+- [File chooser]: can be handled by upload
+### Snapshot
+- [Snapshot](.playwright-cli/page-2026-12-16T08-03-28-847Z.yml)
+
+### 2026-12-16T08:03:28Z $ playwright-cli upload /workspace/clone-b/explore/f2/n0_v0_g99999999999999999999_m0.jpg /workspace/clone-b/explore/f2/n0_v0_g9007199254740993_m0.jpg
+### Ran Playwright code
+```js
+await fileChooser.setFiles(["/workspace/clone-b/explore/f2/n0_v0_g99999999999999999999_m0.jpg","/workspace/clone-b/explore/f2/n0_v0_g9007199254740993_m0.jpg"])
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: InvoiceFlow
+### Snapshot r61
+- [Snapshot](.playwright-cli/page-2026-12-16T08-03-30-318Z.yml)
+### Snapshot changes since r60
+```diff
+- - generic [active] [ref=f23e1]:
++ - generic [ref=f23e1]:
+    - main [ref=f23e12]:
+      - generic [ref=f23e13]:
+        - generic [ref=f23e16]:
+          - generic [ref=f23e17]:
+-           - button "ไฟล์ภาพใบแจ้งหนี้" [ref=f23e18]
++           - button "ไฟล์ภาพใบแจ้งหนี้" [active] [ref=f23e18]
+```
+
+### 2026-12-16T08:03:30Z $ playwright-cli click [data-testid=submit-send]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=submit-send]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: InvoiceFlow
+### Snapshot r62
+- [Snapshot](.playwright-cli/page-2026-12-16T08-03-32-182Z.yml)
+### Snapshot changes since r61
+```diff
+- - generic [ref=f23e1]:
++ - generic [active] [ref=f23e1]:
+    - main [ref=f23e12]:
+      - generic [ref=f23e13]:
+        - generic [ref=f23e16]:
+          - generic [ref=f23e17]:
+-           - button "ไฟล์ภาพใบแจ้งหนี้" [active] [ref=f23e18]
++           - button "ไฟล์ภาพใบแจ้งหนี้" [ref=f23e18]
+          ...
++         - status [ref=f23e25]:
++           - text: รับชุดแล้ว 2 รายการ ·
++           - link "ดูผล" [ref=f23e26] [cursor=pointer]:
++             - /url: /results
+```
+
+### 2026-12-16T08:03:33Z $ playwright-cli eval () => [...document.querySelectorAll('[data-testid=submit-error],[data-testid=submit-success]')].map(e=>e.dataset.testid+': '+e.innerText).join(' | ')
+### Result
+"submit-success: รับชุดแล้ว 2 รายการ · ดูผล"
+### Ran Playwright code
+```js
+await page.evaluate('() => [...document.querySelectorAll(\'[data-testid=submit-error],[data-testid=submit-success]\')].map(e=>e.dataset.testid+\': \'+e.innerText).join(\' | \')');
+```
+
+### 2026-12-16T08:03:35Z $ playwright-cli requests
+### Result
+213. [POST] http://127.0.0.1:3430/api/batches => [201] Created
+Note: 8 static requests not shown, run with --static option to see them.
+
+### 2026-12-16T08:03:42Z [api as reviewer1] GET /api/results 
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:03:42 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"count":27,"items":[{"id":"5e9af72d-2b0a-42fb-b199-cd1bdd2f9f9c","batch_id":"81c78366-b1db-4f50-9606-652a9f78d4b3","file_name":"n0_v0_g9007199254740993_m0.jpg","unit":"U1","urgent":false,"status":"INVALID","original_status":"INVALID","seq":27,"attempts":1,"upstream":"172.19.0.3:8000","request_id":"b562eaf783b287884e9e5820d625c9c2","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":0,"vat_c":0,"gross_c":null,"conf_pct":90,"m":0,"d":null,"error_message":null,"created_at":"2026-12-16T08:03:31.162Z","completed_at":"2026-12-16T08:03:31.496Z","override":null},{"id":"205c3f4c-de6f-4b16-a977-ad7211400c44","batch_id":"81c78366-b1db-4f50-9606-652a9f78d4b3","file_name":"n0_v0_g99999999999999999999_m0.jpg","unit":"U1","urgent":false,"status":"INVALID","original_status":"INVALID","seq":26,"attempts":1,"upstream":"172.19.0.4:8000","request_id":"ca13319354e9853fc1ee716a068051a8","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":0,"vat_c":0,"gross_c":null,"conf_pct":90,"m":0,"d":null,"error_message":null,"created_at":"2026-12-16T08:03:31.162Z","completed_at":"2026-12-16T08:03:31.458Z","override":null},{"id":"e9cbd3f2-3641-429f-b55e-cd7e6cb7ceab","batch_id":"c367a9b2-2592-4f46-b263-e8b2c1cbf08d","file_name":"n99999999999_v0_g99999999999_m0.jpg","unit":"U1","urgent":false,"status":"WARN","original_status":"WARN","seq":25,"attempts":1,"upstream":"172.19.0.4:8000","request_id":"cd3a426c1a9de9cfd6e187a1a8f12731","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":99999999999,"vat_c":0,"gross_c":99999999999,"conf_pct":90,"m":0,"d":0,"error_message":null,"created_at":"2026-12-16T08:02:47.027Z","completed_at":"2026-12-16T08:02:47.837Z","override":null},{"id":"0f4e9410-39f0-4885-922b-259f314dcd05","batch_id":"c367a9b2-2592-4f46-b263-e8b2c1cbf08d","file_name":"n5_v0_g5_m0.jpg","unit":"U1","urgent":false,"status":"OK","original_status":"OK","seq":24,"attempts":1,"upstream":"172.19.0.3:8000","request_id":"2f49ec104b88ed068cdbd85a5895cec7","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":5,"vat_c":0,"gross_c":5,"conf_pct":90,"m":0,"d":0,"error_message":null,"created_at":"2026-12-16T08:02:47.027Z","completed_at":"2026-12-16T08:02:47.824Z","override":null},{"id":"d66d7a2b-b830-43bf-b1ec-e1f2cc870734","batch_id":"c367a9b2-2592-4f46-b263-e8b2c1cbf08d","file_name":"n10000_v700_g10702_m0a.jpg","unit":"U1","urgent":false,"status":"OK","original_status":"OK","seq":23,"attempts":1,"upstream":"172.19.0.3:8000","request_id":"e88aad97af992a7d2228956c557a9fba","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":10000,"vat_c":700,"gross_c":10700,"conf_pct":90,"m":0
+### 2026-12-16T08:03:42Z $ playwright-cli goto http://127.0.0.1:3430/results
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/results');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: InvoiceFlow
+### Snapshot r63
+- [Snapshot](.playwright-cli/page-2026-12-16T08-03-43-392Z.yml)
+
+### 2026-12-16T08:03:43Z $ playwright-cli screenshot --filename=/workspace/clone-b/explore/CH-2/02-overflow.png
+### Result
+- [Screenshot of viewport](CH-2/02-overflow.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as CH-2/02-overflow.png
+await page.screenshot({
+  path: 'CH-2/02-overflow.png',
+  scale: 'css',
+  type: 'png'
+});
+```
+
+### 2026-12-16T08:03:53Z $ playwright-cli goto http://127.0.0.1:3430/submit
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/submit');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: InvoiceFlow
+### Snapshot r64
+- [Snapshot](.playwright-cli/page-2026-12-16T08-03-54-446Z.yml)
+
+### 2026-12-16T08:03:54Z $ playwright-cli click [data-testid=submit-files]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=submit-files]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+### Modal state
+- [File chooser]: can be handled by upload
+### Snapshot
+- [Snapshot](.playwright-cli/page-2026-12-16T08-03-55-586Z.yml)
+
+### 2026-12-16T08:03:55Z $ playwright-cli upload /workspace/clone-b/explore/f2/n0_v0_g2147483648_m0.jpg /workspace/clone-b/explore/f2/n0_v0_g9007199254740991_m0.jpg /workspace/clone-b/explore/f2/n0_v0_g999999999999_m0.jpg /workspace/clone-b/explore/f2/n0_v0_g99999999999999_m0.jpg
+### Ran Playwright code
+```js
+await fileChooser.setFiles(["/workspace/clone-b/explore/f2/n0_v0_g2147483648_m0.jpg","/workspace/clone-b/explore/f2/n0_v0_g9007199254740991_m0.jpg","/workspace/clone-b/explore/f2/n0_v0_g999999999999_m0.jpg","/workspace/clone-b/explore/f2/n0_v0_g99999999999999_m0.jpg"])
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: InvoiceFlow
+### Snapshot r65
+- [Snapshot](.playwright-cli/page-2026-12-16T08-03-57-245Z.yml)
+### Snapshot changes since r64
+```diff
+- - generic [active] [ref=f25e1]:
++ - generic [ref=f25e1]:
+    - main [ref=f25e12]:
+      - generic [ref=f25e13]:
+        - generic [ref=f25e16]:
+          - generic [ref=f25e17]:
+-           - button "ไฟล์ภาพใบแจ้งหนี้" [ref=f25e18]
++           - button "ไฟล์ภาพใบแจ้งหนี้" [active] [ref=f25e18]
+```
+
+### 2026-12-16T08:03:57Z $ playwright-cli click [data-testid=submit-send]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=submit-send]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: InvoiceFlow
+### Snapshot r66
+- [Snapshot](.playwright-cli/page-2026-12-16T08-03-59-234Z.yml)
+### Snapshot changes since r65
+```diff
+- - generic [ref=f25e1]:
++ - generic [active] [ref=f25e1]:
+    - main [ref=f25e12]:
+      - generic [ref=f25e13]:
+        - generic [ref=f25e16]:
+          - generic [ref=f25e17]:
+-           - button "ไฟล์ภาพใบแจ้งหนี้" [active] [ref=f25e18]
++           - button "ไฟล์ภาพใบแจ้งหนี้" [ref=f25e18]
+          ...
++         - status [ref=f25e25]:
++           - text: รับชุดแล้ว 4 รายการ ·
++           - link "ดูผล" [ref=f25e26] [cursor=pointer]:
++             - /url: /results
+```
+
+### 2026-12-16T08:04:00Z $ playwright-cli eval () => [...document.querySelectorAll('[data-testid=submit-error],[data-testid=submit-success]')].map(e=>e.dataset.testid+': '+e.innerText).join(' | ')
+### Result
+"submit-success: รับชุดแล้ว 4 รายการ · ดูผล"
+### Ran Playwright code
+```js
+await page.evaluate('() => [...document.querySelectorAll(\'[data-testid=submit-error],[data-testid=submit-success]\')].map(e=>e.dataset.testid+\': \'+e.innerText).join(\' | \')');
+```
+
+### 2026-12-16T08:04:02Z $ playwright-cli requests
+### Result
+230. [POST] http://127.0.0.1:3430/api/batches => [201] Created
+Note: 8 static requests not shown, run with --static option to see them.
+
+### 2026-12-16T08:04:08Z [api as reviewer1] GET /api/results 
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:04:08 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"count":31,"items":[{"id":"4fbec69e-2783-421c-9935-337e75a73c45","batch_id":"2dee9891-8a9b-475f-af72-e624be41e4da","file_name":"n0_v0_g99999999999999_m0.jpg","unit":"U1","urgent":false,"status":"ALERT","original_status":"ALERT","seq":31,"attempts":1,"upstream":"172.19.0.4:8000","request_id":"e9c03836e61bd57f9cca41548559c53b","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":0,"vat_c":0,"gross_c":99999999999999,"conf_pct":90,"m":0,"d":99999999999999,"error_message":null,"created_at":"2026-12-16T08:03:58.243Z","completed_at":"2026-12-16T08:03:58.662Z","override":null},{"id":"4c4e4ce4-8e3a-4257-b742-9038589564d6","batch_id":"2dee9891-8a9b-475f-af72-e624be41e4da","file_name":"n0_v0_g999999999999_m0.jpg","unit":"U1","urgent":false,"status":"ALERT","original_status":"ALERT","seq":30,"attempts":1,"upstream":"172.19.0.4:8000","request_id":"ac8bd34ce38dbc3a8320a8df0972dd79","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":0,"vat_c":0,"gross_c":999999999999,"conf_pct":90,"m":0,"d":999999999999,"error_message":null,"created_at":"2026-12-16T08:03:58.243Z","completed_at":"2026-12-16T08:03:58.636Z","override":null},{"id":"a1f8b292-1e0c-483e-a35c-1b55b3d0eb31","batch_id":"2dee9891-8a9b-475f-af72-e624be41e4da","file_name":"n0_v0_g9007199254740991_m0.jpg","unit":"U1","urgent":false,"status":"ALERT","original_status":"ALERT","seq":29,"attempts":1,"upstream":"172.19.0.4:8000","request_id":"c614a385e8348186d1af6f675d89889d","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":0,"vat_c":0,"gross_c":9007199254740991,"conf_pct":90,"m":0,"d":9007199254740991,"error_message":null,"created_at":"2026-12-16T08:03:58.243Z","completed_at":"2026-12-16T08:03:58.624Z","override":null},{"id":"59924f2d-7f75-460f-ad39-db4a2cc371cc","batch_id":"2dee9891-8a9b-475f-af72-e624be41e4da","file_name":"n0_v0_g2147483648_m0.jpg","unit":"U1","urgent":false,"status":"ALERT","original_status":"ALERT","seq":28,"attempts":1,"upstream":"172.19.0.3:8000","request_id":"4942416994ff0c680e8c57e2a98cfc5a","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":0,"vat_c":0,"gross_c":2147483648,"conf_pct":90,"m":0,"d":2147483648,"error_message":null,"created_at":"2026-12-16T08:03:58.243Z","completed_at":"2026-12-16T08:03:58.509Z","override":null},{"id":"5e9af72d-2b0a-42fb-b199-cd1bdd2f9f9c","batch_id":"81c78366-b1db-4f50-9606-652a9f78d4b3","file_name":"n0_v0_g9007199254740993_m0.jpg","unit":"U1","urgent":false,"status":"INVALID","original_status":"INVALID","seq":27,"attempts":1,"upstream":"172.19.0.3:8000","request_id":"b562eaf783b287884e9e5820d625c9c2","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","clie
+### 2026-12-16T08:04:15Z [api as reviewer1] GET /api/items/5e9af72d-2b0a-42fb-b199-cd1bdd2f9f9c 
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:04:15 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"item":{"id":"5e9af72d-2b0a-42fb-b199-cd1bdd2f9f9c","batch_id":"81c78366-b1db-4f50-9606-652a9f78d4b3","file_name":"n0_v0_g9007199254740993_m0.jpg","unit":"U1","urgent":false,"status":"INVALID","original_status":"INVALID","seq":27,"attempts":1,"upstream":"172.19.0.3:8000","request_id":"b562eaf783b287884e9e5820d625c9c2","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":0,"vat_c":0,"gross_c":null,"conf_pct":90,"m":0,"d":null,"error_message":null,"created_at":"2026-12-16T08:03:31.162Z","completed_at":"2026-12-16T08:03:31.496Z","override":null}}
+

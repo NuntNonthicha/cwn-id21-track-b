@@ -1,0 +1,1858 @@
+### 2026-12-16T08:11:37Z [api as -] POST /api/test/reset -H X-Test-Key:hw-test-key
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:11:37 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"ok":true,"dispatcher_paused":false,"urgent_streak":0,"last_dispatch_seq":0}
+
+### 2026-12-16T08:11:38Z [api as staff1] POST /api/batches -F files=@/workspace/clone-b/explore/f2/n10000_v700_g10702_m0.jpg -F files=@/workspace/clone-b/explore/f2/n10000_v700_g10701_m0.jpg
+HTTP/1.1 201 Created
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:11:38 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"batch_id":"0d00d8c1-27af-4441-9675-28edb9dccd30","unit":"U1","urgent":false,"item_count":2,"items":[{"id":"864b5058-2e53-4c70-b6ce-312b1884a7c3","file_name":"n10000_v700_g10702_m0.jpg","status":"QUEUED"},{"id":"11e05b15-6754-4089-ba74-a68040fa9f8b","file_name":"n10000_v700_g10701_m0.jpg","status":"QUEUED"}]}
+
+### 2026-12-16T08:11:38Z [api as staff2] POST /api/batches -F files=@/workspace/clone-b/explore/f2/n10000_v700_g10700_m1.jpg -F files=@/workspace/clone-b/explore/f2/n934579_v65421_g1000000_m0.jpg
+HTTP/1.1 201 Created
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:11:38 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"batch_id":"7affa9b5-0ae1-48f2-baf1-21eddd5f7ccd","unit":"U2","urgent":false,"item_count":2,"items":[{"id":"e7dd9b61-bf4c-49ac-a450-c6a079bc3829","file_name":"n10000_v700_g10700_m1.jpg","status":"QUEUED"},{"id":"42399a7f-b9c4-4fd3-ad58-7e736c2017af","file_name":"n934579_v65421_g1000000_m0.jpg","status":"QUEUED"}]}
+
+### 2026-12-16T08:11:43Z [api as staff1] GET /api/results 
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:11:43 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"count":2,"items":[{"id":"11e05b15-6754-4089-ba74-a68040fa9f8b","batch_id":"0d00d8c1-27af-4441-9675-28edb9dccd30","file_name":"n10000_v700_g10701_m0.jpg","unit":"U1","urgent":false,"status":"OK","original_status":"OK","seq":2,"attempts":1,"upstream":"172.19.0.3:8000","request_id":"2535a68194b86e68a681169e7fdbf524","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":10000,"vat_c":700,"gross_c":10701,"conf_pct":90,"m":0,"d":1,"error_message":null,"created_at":"2026-12-16T08:11:38.004Z","completed_at":"2026-12-16T08:11:38.322Z","override":null},{"id":"864b5058-2e53-4c70-b6ce-312b1884a7c3","batch_id":"0d00d8c1-27af-4441-9675-28edb9dccd30","file_name":"n10000_v700_g10702_m0.jpg","unit":"U1","urgent":false,"status":"ALERT","original_status":"ALERT","seq":1,"attempts":1,"upstream":"172.19.0.4:8000","request_id":"fef77fee2984b650923e888ae84279c4","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":10000,"vat_c":700,"gross_c":10702,"conf_pct":90,"m":0,"d":2,"error_message":null,"created_at":"2026-12-16T08:11:38.004Z","completed_at":"2026-12-16T08:11:38.315Z","override":null}]}
+
+### 2026-12-16T08:11:43Z [api as staff1] GET /api/results?unit=U2 
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:11:43 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"count":2,"items":[{"id":"11e05b15-6754-4089-ba74-a68040fa9f8b","batch_id":"0d00d8c1-27af-4441-9675-28edb9dccd30","file_name":"n10000_v700_g10701_m0.jpg","unit":"U1","urgent":false,"status":"OK","original_status":"OK","seq":2,"attempts":1,"upstream":"172.19.0.3:8000","request_id":"2535a68194b86e68a681169e7fdbf524","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":10000,"vat_c":700,"gross_c":10701,"conf_pct":90,"m":0,"d":1,"error_message":null,"created_at":"2026-12-16T08:11:38.004Z","completed_at":"2026-12-16T08:11:38.322Z","override":null},{"id":"864b5058-2e53-4c70-b6ce-312b1884a7c3","batch_id":"0d00d8c1-27af-4441-9675-28edb9dccd30","file_name":"n10000_v700_g10702_m0.jpg","unit":"U1","urgent":false,"status":"ALERT","original_status":"ALERT","seq":1,"attempts":1,"upstream":"172.19.0.4:8000","request_id":"fef77fee2984b650923e888ae84279c4","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":10000,"vat_c":700,"gross_c":10702,"conf_pct":90,"m":0,"d":2,"error_message":null,"created_at":"2026-12-16T08:11:38.004Z","completed_at":"2026-12-16T08:11:38.315Z","override":null}]}
+
+### 2026-12-16T08:11:43Z [api as staff1] GET /api/results?unit=U1 
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:11:43 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"count":2,"items":[{"id":"11e05b15-6754-4089-ba74-a68040fa9f8b","batch_id":"0d00d8c1-27af-4441-9675-28edb9dccd30","file_name":"n10000_v700_g10701_m0.jpg","unit":"U1","urgent":false,"status":"OK","original_status":"OK","seq":2,"attempts":1,"upstream":"172.19.0.3:8000","request_id":"2535a68194b86e68a681169e7fdbf524","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":10000,"vat_c":700,"gross_c":10701,"conf_pct":90,"m":0,"d":1,"error_message":null,"created_at":"2026-12-16T08:11:38.004Z","completed_at":"2026-12-16T08:11:38.322Z","override":null},{"id":"864b5058-2e53-4c70-b6ce-312b1884a7c3","batch_id":"0d00d8c1-27af-4441-9675-28edb9dccd30","file_name":"n10000_v700_g10702_m0.jpg","unit":"U1","urgent":false,"status":"ALERT","original_status":"ALERT","seq":1,"attempts":1,"upstream":"172.19.0.4:8000","request_id":"fef77fee2984b650923e888ae84279c4","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":10000,"vat_c":700,"gross_c":10702,"conf_pct":90,"m":0,"d":2,"error_message":null,"created_at":"2026-12-16T08:11:38.004Z","completed_at":"2026-12-16T08:11:38.315Z","override":null}]}
+
+### 2026-12-16T08:11:43Z [api as staff1] GET /api/report 
+HTTP/1.1 403 Forbidden
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:11:43 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"ไม่มีสิทธิ์","rule":"G12"}
+
+### 2026-12-16T08:11:43Z [api as staff1] GET /api/report/csv 
+HTTP/1.1 403 Forbidden
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:11:43 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"ไม่มีสิทธิ์","rule":"G12"}
+
+### 2026-12-16T08:11:43Z [api as staff1] GET /api/telemetry 
+HTTP/1.1 403 Forbidden
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:11:43 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"ไม่มีสิทธิ์","rule":"G12"}
+
+### 2026-12-16T08:11:43Z [api as staff1] GET /api/auth/me 
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:11:43 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"user":{"username":"staff1","role":"staff","unit":"U1"},"landing":"/submit"}
+
+### 2026-12-16T08:11:43Z [api as staff2] GET /api/results 
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:11:43 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"count":2,"items":[{"id":"42399a7f-b9c4-4fd3-ad58-7e736c2017af","batch_id":"7affa9b5-0ae1-48f2-baf1-21eddd5f7ccd","file_name":"n934579_v65421_g1000000_m0.jpg","unit":"U2","urgent":false,"status":"WARN","original_status":"WARN","seq":4,"attempts":1,"upstream":"172.19.0.4:8000","request_id":"2276f458c5bf391fec9e8297f0930249","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":934579,"vat_c":65421,"gross_c":1000000,"conf_pct":90,"m":0,"d":0,"error_message":null,"created_at":"2026-12-16T08:11:38.089Z","completed_at":"2026-12-16T08:11:38.421Z","override":null},{"id":"e7dd9b61-bf4c-49ac-a450-c6a079bc3829","batch_id":"7affa9b5-0ae1-48f2-baf1-21eddd5f7ccd","file_name":"n10000_v700_g10700_m1.jpg","unit":"U2","urgent":false,"status":"WARN","original_status":"WARN","seq":3,"attempts":1,"upstream":"172.19.0.3:8000","request_id":"76efc9c9b6eae51266a772562bd73c39","invoice_no":null,"invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":10000,"vat_c":700,"gross_c":10700,"conf_pct":90,"m":1,"d":0,"error_message":null,"created_at":"2026-12-16T08:11:38.089Z","completed_at":"2026-12-16T08:11:38.331Z","override":null}]}
+
+### 2026-12-16T08:11:43Z [api as staff2] GET /api/results?unit=U2 
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:11:43 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"count":2,"items":[{"id":"42399a7f-b9c4-4fd3-ad58-7e736c2017af","batch_id":"7affa9b5-0ae1-48f2-baf1-21eddd5f7ccd","file_name":"n934579_v65421_g1000000_m0.jpg","unit":"U2","urgent":false,"status":"WARN","original_status":"WARN","seq":4,"attempts":1,"upstream":"172.19.0.4:8000","request_id":"2276f458c5bf391fec9e8297f0930249","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":934579,"vat_c":65421,"gross_c":1000000,"conf_pct":90,"m":0,"d":0,"error_message":null,"created_at":"2026-12-16T08:11:38.089Z","completed_at":"2026-12-16T08:11:38.421Z","override":null},{"id":"e7dd9b61-bf4c-49ac-a450-c6a079bc3829","batch_id":"7affa9b5-0ae1-48f2-baf1-21eddd5f7ccd","file_name":"n10000_v700_g10700_m1.jpg","unit":"U2","urgent":false,"status":"WARN","original_status":"WARN","seq":3,"attempts":1,"upstream":"172.19.0.3:8000","request_id":"76efc9c9b6eae51266a772562bd73c39","invoice_no":null,"invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":10000,"vat_c":700,"gross_c":10700,"conf_pct":90,"m":1,"d":0,"error_message":null,"created_at":"2026-12-16T08:11:38.089Z","completed_at":"2026-12-16T08:11:38.331Z","override":null}]}
+
+### 2026-12-16T08:11:43Z [api as staff2] GET /api/results?unit=U1 
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:11:43 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"count":2,"items":[{"id":"42399a7f-b9c4-4fd3-ad58-7e736c2017af","batch_id":"7affa9b5-0ae1-48f2-baf1-21eddd5f7ccd","file_name":"n934579_v65421_g1000000_m0.jpg","unit":"U2","urgent":false,"status":"WARN","original_status":"WARN","seq":4,"attempts":1,"upstream":"172.19.0.4:8000","request_id":"2276f458c5bf391fec9e8297f0930249","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":934579,"vat_c":65421,"gross_c":1000000,"conf_pct":90,"m":0,"d":0,"error_message":null,"created_at":"2026-12-16T08:11:38.089Z","completed_at":"2026-12-16T08:11:38.421Z","override":null},{"id":"e7dd9b61-bf4c-49ac-a450-c6a079bc3829","batch_id":"7affa9b5-0ae1-48f2-baf1-21eddd5f7ccd","file_name":"n10000_v700_g10700_m1.jpg","unit":"U2","urgent":false,"status":"WARN","original_status":"WARN","seq":3,"attempts":1,"upstream":"172.19.0.3:8000","request_id":"76efc9c9b6eae51266a772562bd73c39","invoice_no":null,"invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":10000,"vat_c":700,"gross_c":10700,"conf_pct":90,"m":1,"d":0,"error_message":null,"created_at":"2026-12-16T08:11:38.089Z","completed_at":"2026-12-16T08:11:38.331Z","override":null}]}
+
+### 2026-12-16T08:11:43Z [api as staff2] GET /api/report 
+HTTP/1.1 403 Forbidden
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:11:43 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"ไม่มีสิทธิ์","rule":"G12"}
+
+### 2026-12-16T08:11:43Z [api as staff2] GET /api/report/csv 
+HTTP/1.1 403 Forbidden
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:11:43 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"ไม่มีสิทธิ์","rule":"G12"}
+
+### 2026-12-16T08:11:43Z [api as staff2] GET /api/telemetry 
+HTTP/1.1 403 Forbidden
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:11:43 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"ไม่มีสิทธิ์","rule":"G12"}
+
+### 2026-12-16T08:11:43Z [api as staff2] GET /api/auth/me 
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:11:43 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"user":{"username":"staff2","role":"staff","unit":"U2"},"landing":"/submit"}
+
+### 2026-12-16T08:11:43Z [api as reviewer1] GET /api/results 
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:11:43 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"count":4,"items":[{"id":"42399a7f-b9c4-4fd3-ad58-7e736c2017af","batch_id":"7affa9b5-0ae1-48f2-baf1-21eddd5f7ccd","file_name":"n934579_v65421_g1000000_m0.jpg","unit":"U2","urgent":false,"status":"WARN","original_status":"WARN","seq":4,"attempts":1,"upstream":"172.19.0.4:8000","request_id":"2276f458c5bf391fec9e8297f0930249","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":934579,"vat_c":65421,"gross_c":1000000,"conf_pct":90,"m":0,"d":0,"error_message":null,"created_at":"2026-12-16T08:11:38.089Z","completed_at":"2026-12-16T08:11:38.421Z","override":null},{"id":"e7dd9b61-bf4c-49ac-a450-c6a079bc3829","batch_id":"7affa9b5-0ae1-48f2-baf1-21eddd5f7ccd","file_name":"n10000_v700_g10700_m1.jpg","unit":"U2","urgent":false,"status":"WARN","original_status":"WARN","seq":3,"attempts":1,"upstream":"172.19.0.3:8000","request_id":"76efc9c9b6eae51266a772562bd73c39","invoice_no":null,"invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":10000,"vat_c":700,"gross_c":10700,"conf_pct":90,"m":1,"d":0,"error_message":null,"created_at":"2026-12-16T08:11:38.089Z","completed_at":"2026-12-16T08:11:38.331Z","override":null},{"id":"11e05b15-6754-4089-ba74-a68040fa9f8b","batch_id":"0d00d8c1-27af-4441-9675-28edb9dccd30","file_name":"n10000_v700_g10701_m0.jpg","unit":"U1","urgent":false,"status":"OK","original_status":"OK","seq":2,"attempts":1,"upstream":"172.19.0.3:8000","request_id":"2535a68194b86e68a681169e7fdbf524","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":10000,"vat_c":700,"gross_c":10701,"conf_pct":90,"m":0,"d":1,"error_message":null,"created_at":"2026-12-16T08:11:38.004Z","completed_at":"2026-12-16T08:11:38.322Z","override":null},{"id":"864b5058-2e53-4c70-b6ce-312b1884a7c3","batch_id":"0d00d8c1-27af-4441-9675-28edb9dccd30","file_name":"n10000_v700_g10702_m0.jpg","unit":"U1","urgent":false,"status":"ALERT","original_status":"ALERT","seq":1,"attempts":1,"upstream":"172.19.0.4:8000","request_id":"fef77fee2984b650923e888ae84279c4","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":10000,"vat_c":700,"gross_c":10702,"conf_pct":90,"m":0,"d":2,"error_message":null,"created_at":"2026-12-16T08:11:38.004Z","completed_at":"2026-12-16T08:11:38.315Z","override":null}]}
+
+### 2026-12-16T08:11:43Z [api as reviewer1] GET /api/results?unit=U2 
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:11:43 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"count":4,"items":[{"id":"42399a7f-b9c4-4fd3-ad58-7e736c2017af","batch_id":"7affa9b5-0ae1-48f2-baf1-21eddd5f7ccd","file_name":"n934579_v65421_g1000000_m0.jpg","unit":"U2","urgent":false,"status":"WARN","original_status":"WARN","seq":4,"attempts":1,"upstream":"172.19.0.4:8000","request_id":"2276f458c5bf391fec9e8297f0930249","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":934579,"vat_c":65421,"gross_c":1000000,"conf_pct":90,"m":0,"d":0,"error_message":null,"created_at":"2026-12-16T08:11:38.089Z","completed_at":"2026-12-16T08:11:38.421Z","override":null},{"id":"e7dd9b61-bf4c-49ac-a450-c6a079bc3829","batch_id":"7affa9b5-0ae1-48f2-baf1-21eddd5f7ccd","file_name":"n10000_v700_g10700_m1.jpg","unit":"U2","urgent":false,"status":"WARN","original_status":"WARN","seq":3,"attempts":1,"upstream":"172.19.0.3:8000","request_id":"76efc9c9b6eae51266a772562bd73c39","invoice_no":null,"invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":10000,"vat_c":700,"gross_c":10700,"conf_pct":90,"m":1,"d":0,"error_message":null,"created_at":"2026-12-16T08:11:38.089Z","completed_at":"2026-12-16T08:11:38.331Z","override":null},{"id":"11e05b15-6754-4089-ba74-a68040fa9f8b","batch_id":"0d00d8c1-27af-4441-9675-28edb9dccd30","file_name":"n10000_v700_g10701_m0.jpg","unit":"U1","urgent":false,"status":"OK","original_status":"OK","seq":2,"attempts":1,"upstream":"172.19.0.3:8000","request_id":"2535a68194b86e68a681169e7fdbf524","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":10000,"vat_c":700,"gross_c":10701,"conf_pct":90,"m":0,"d":1,"error_message":null,"created_at":"2026-12-16T08:11:38.004Z","completed_at":"2026-12-16T08:11:38.322Z","override":null},{"id":"864b5058-2e53-4c70-b6ce-312b1884a7c3","batch_id":"0d00d8c1-27af-4441-9675-28edb9dccd30","file_name":"n10000_v700_g10702_m0.jpg","unit":"U1","urgent":false,"status":"ALERT","original_status":"ALERT","seq":1,"attempts":1,"upstream":"172.19.0.4:8000","request_id":"fef77fee2984b650923e888ae84279c4","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":10000,"vat_c":700,"gross_c":10702,"conf_pct":90,"m":0,"d":2,"error_message":null,"created_at":"2026-12-16T08:11:38.004Z","completed_at":"2026-12-16T08:11:38.315Z","override":null}]}
+
+### 2026-12-16T08:11:43Z [api as reviewer1] GET /api/results?unit=U1 
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:11:43 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"count":4,"items":[{"id":"42399a7f-b9c4-4fd3-ad58-7e736c2017af","batch_id":"7affa9b5-0ae1-48f2-baf1-21eddd5f7ccd","file_name":"n934579_v65421_g1000000_m0.jpg","unit":"U2","urgent":false,"status":"WARN","original_status":"WARN","seq":4,"attempts":1,"upstream":"172.19.0.4:8000","request_id":"2276f458c5bf391fec9e8297f0930249","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":934579,"vat_c":65421,"gross_c":1000000,"conf_pct":90,"m":0,"d":0,"error_message":null,"created_at":"2026-12-16T08:11:38.089Z","completed_at":"2026-12-16T08:11:38.421Z","override":null},{"id":"e7dd9b61-bf4c-49ac-a450-c6a079bc3829","batch_id":"7affa9b5-0ae1-48f2-baf1-21eddd5f7ccd","file_name":"n10000_v700_g10700_m1.jpg","unit":"U2","urgent":false,"status":"WARN","original_status":"WARN","seq":3,"attempts":1,"upstream":"172.19.0.3:8000","request_id":"76efc9c9b6eae51266a772562bd73c39","invoice_no":null,"invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":10000,"vat_c":700,"gross_c":10700,"conf_pct":90,"m":1,"d":0,"error_message":null,"created_at":"2026-12-16T08:11:38.089Z","completed_at":"2026-12-16T08:11:38.331Z","override":null},{"id":"11e05b15-6754-4089-ba74-a68040fa9f8b","batch_id":"0d00d8c1-27af-4441-9675-28edb9dccd30","file_name":"n10000_v700_g10701_m0.jpg","unit":"U1","urgent":false,"status":"OK","original_status":"OK","seq":2,"attempts":1,"upstream":"172.19.0.3:8000","request_id":"2535a68194b86e68a681169e7fdbf524","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":10000,"vat_c":700,"gross_c":10701,"conf_pct":90,"m":0,"d":1,"error_message":null,"created_at":"2026-12-16T08:11:38.004Z","completed_at":"2026-12-16T08:11:38.322Z","override":null},{"id":"864b5058-2e53-4c70-b6ce-312b1884a7c3","batch_id":"0d00d8c1-27af-4441-9675-28edb9dccd30","file_name":"n10000_v700_g10702_m0.jpg","unit":"U1","urgent":false,"status":"ALERT","original_status":"ALERT","seq":1,"attempts":1,"upstream":"172.19.0.4:8000","request_id":"fef77fee2984b650923e888ae84279c4","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":10000,"vat_c":700,"gross_c":10702,"conf_pct":90,"m":0,"d":2,"error_message":null,"created_at":"2026-12-16T08:11:38.004Z","completed_at":"2026-12-16T08:11:38.315Z","override":null}]}
+
+### 2026-12-16T08:11:43Z [api as reviewer1] GET /api/report 
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:11:43 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"date":"2026-12-16","rows":[{"date":"2026-12-16","unit":"U1","total":2,"ok":1,"warn":0,"alert":1,"invalid":0,"error":0,"ok_rate":"50.0","ok_rate_tenths":500,"alert_flag":"red"},{"date":"2026-12-16","unit":"U2","total":2,"ok":0,"warn":2,"alert":0,"invalid":0,"error":0,"ok_rate":"0.0","ok_rate_tenths":0,"alert_flag":"red"}]}
+
+### 2026-12-16T08:11:43Z [api as reviewer1] GET /api/report/csv 
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-disposition: attachment; filename="report-2026-12-16.csv"
+content-type: text/csv; charset=utf-8
+Date: Wed, 16 Dec 2026 08:11:43 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+date,unit,total,ok,warn,alert,invalid,error,ok_rate
+2026-12-16,U1,2,1,0,1,0,0,50.0
+2026-12-16,U2,2,0,2,0,0,0,0.0
+
+### 2026-12-16T08:11:43Z [api as reviewer1] GET /api/telemetry 
+HTTP/1.1 403 Forbidden
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:11:43 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"ไม่มีสิทธิ์","rule":"G12"}
+
+### 2026-12-16T08:11:43Z [api as reviewer1] GET /api/auth/me 
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:11:43 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"user":{"username":"reviewer1","role":"reviewer","unit":null},"landing":"/results"}
+
+### 2026-12-16T08:11:43Z [api as admin1] GET /api/results 
+HTTP/1.1 403 Forbidden
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:11:43 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"ไม่มีสิทธิ์","rule":"G12"}
+
+### 2026-12-16T08:11:43Z [api as admin1] GET /api/results?unit=U2 
+HTTP/1.1 403 Forbidden
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:11:43 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"ไม่มีสิทธิ์","rule":"G12"}
+
+### 2026-12-16T08:11:44Z [api as admin1] GET /api/results?unit=U1 
+HTTP/1.1 403 Forbidden
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:11:44 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"ไม่มีสิทธิ์","rule":"G12"}
+
+### 2026-12-16T08:11:44Z [api as admin1] GET /api/report 
+HTTP/1.1 403 Forbidden
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:11:44 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"ไม่มีสิทธิ์","rule":"G12"}
+
+### 2026-12-16T08:11:44Z [api as admin1] GET /api/report/csv 
+HTTP/1.1 403 Forbidden
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:11:44 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"ไม่มีสิทธิ์","rule":"G12"}
+
+### 2026-12-16T08:11:44Z [api as admin1] GET /api/telemetry 
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:11:44 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"pending":0,"urgent_pending":0,"dispatcher_paused":false,"upstreams":[{"upstream":"172.19.0.3:8000","state":"up","count":2,"last_ok":true,"last_response_at":"2026-12-16T08:11:38.329Z"},{"upstream":"172.19.0.4:8000","state":"up","count":2,"last_ok":true,"last_response_at":"2026-12-16T08:11:38.417Z"}]}
+
+### 2026-12-16T08:11:44Z [api as admin1] GET /api/auth/me 
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:11:44 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"user":{"username":"admin1","role":"admin","unit":null},"landing":"/telemetry"}
+
+### 2026-12-16T08:11:50Z [api as staff1] GET /api/results 
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:11:50 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"count":2,"items":[{"id":"11e05b15-6754-4089-ba74-a68040fa9f8b","batch_id":"0d00d8c1-27af-4441-9675-28edb9dccd30","file_name":"n10000_v700_g10701_m0.jpg","unit":"U1","urgent":false,"status":"OK","original_status":"OK","seq":2,"attempts":1,"upstream":"172.19.0.3:8000","request_id":"2535a68194b86e68a681169e7fdbf524","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":10000,"vat_c":700,"gross_c":10701,"conf_pct":90,"m":0,"d":1,"error_message":null,"created_at":"2026-12-16T08:11:38.004Z","completed_at":"2026-12-16T08:11:38.322Z","override":null},{"id":"864b5058-2e53-4c70-b6ce-312b1884a7c3","batch_id":"0d00d8c1-27af-4441-9675-28edb9dccd30","file_name":"n10000_v700_g10702_m0.jpg","unit":"U1","urgent":false,"status":"ALERT","original_status":"ALERT","seq":1,"attempts":1,"upstream":"172.19.0.4:8000","request_id":"fef77fee2984b650923e888ae84279c4","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":10000,"vat_c":700,"gross_c":10702,"conf_pct":90,"m":0,"d":2,"error_message":null,"created_at":"2026-12-16T08:11:38.004Z","completed_at":"2026-12-16T08:11:38.315Z","override":null}]}
+
+### 2026-12-16T08:11:50Z [api as staff1] GET /api/results?unit=U2 
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:11:50 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"count":2,"items":[{"id":"11e05b15-6754-4089-ba74-a68040fa9f8b","batch_id":"0d00d8c1-27af-4441-9675-28edb9dccd30","file_name":"n10000_v700_g10701_m0.jpg","unit":"U1","urgent":false,"status":"OK","original_status":"OK","seq":2,"attempts":1,"upstream":"172.19.0.3:8000","request_id":"2535a68194b86e68a681169e7fdbf524","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":10000,"vat_c":700,"gross_c":10701,"conf_pct":90,"m":0,"d":1,"error_message":null,"created_at":"2026-12-16T08:11:38.004Z","completed_at":"2026-12-16T08:11:38.322Z","override":null},{"id":"864b5058-2e53-4c70-b6ce-312b1884a7c3","batch_id":"0d00d8c1-27af-4441-9675-28edb9dccd30","file_name":"n10000_v700_g10702_m0.jpg","unit":"U1","urgent":false,"status":"ALERT","original_status":"ALERT","seq":1,"attempts":1,"upstream":"172.19.0.4:8000","request_id":"fef77fee2984b650923e888ae84279c4","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":10000,"vat_c":700,"gross_c":10702,"conf_pct":90,"m":0,"d":2,"error_message":null,"created_at":"2026-12-16T08:11:38.004Z","completed_at":"2026-12-16T08:11:38.315Z","override":null}]}
+
+### 2026-12-16T08:11:50Z [api as staff1] GET /api/results?unit=U1 
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:11:50 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"count":2,"items":[{"id":"11e05b15-6754-4089-ba74-a68040fa9f8b","batch_id":"0d00d8c1-27af-4441-9675-28edb9dccd30","file_name":"n10000_v700_g10701_m0.jpg","unit":"U1","urgent":false,"status":"OK","original_status":"OK","seq":2,"attempts":1,"upstream":"172.19.0.3:8000","request_id":"2535a68194b86e68a681169e7fdbf524","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":10000,"vat_c":700,"gross_c":10701,"conf_pct":90,"m":0,"d":1,"error_message":null,"created_at":"2026-12-16T08:11:38.004Z","completed_at":"2026-12-16T08:11:38.322Z","override":null},{"id":"864b5058-2e53-4c70-b6ce-312b1884a7c3","batch_id":"0d00d8c1-27af-4441-9675-28edb9dccd30","file_name":"n10000_v700_g10702_m0.jpg","unit":"U1","urgent":false,"status":"ALERT","original_status":"ALERT","seq":1,"attempts":1,"upstream":"172.19.0.4:8000","request_id":"fef77fee2984b650923e888ae84279c4","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":10000,"vat_c":700,"gross_c":10702,"conf_pct":90,"m":0,"d":2,"error_message":null,"created_at":"2026-12-16T08:11:38.004Z","completed_at":"2026-12-16T08:11:38.315Z","override":null}]}
+
+### 2026-12-16T08:11:50Z [api as staff2] GET /api/results 
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:11:50 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"count":2,"items":[{"id":"42399a7f-b9c4-4fd3-ad58-7e736c2017af","batch_id":"7affa9b5-0ae1-48f2-baf1-21eddd5f7ccd","file_name":"n934579_v65421_g1000000_m0.jpg","unit":"U2","urgent":false,"status":"WARN","original_status":"WARN","seq":4,"attempts":1,"upstream":"172.19.0.4:8000","request_id":"2276f458c5bf391fec9e8297f0930249","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":934579,"vat_c":65421,"gross_c":1000000,"conf_pct":90,"m":0,"d":0,"error_message":null,"created_at":"2026-12-16T08:11:38.089Z","completed_at":"2026-12-16T08:11:38.421Z","override":null},{"id":"e7dd9b61-bf4c-49ac-a450-c6a079bc3829","batch_id":"7affa9b5-0ae1-48f2-baf1-21eddd5f7ccd","file_name":"n10000_v700_g10700_m1.jpg","unit":"U2","urgent":false,"status":"WARN","original_status":"WARN","seq":3,"attempts":1,"upstream":"172.19.0.3:8000","request_id":"76efc9c9b6eae51266a772562bd73c39","invoice_no":null,"invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":10000,"vat_c":700,"gross_c":10700,"conf_pct":90,"m":1,"d":0,"error_message":null,"created_at":"2026-12-16T08:11:38.089Z","completed_at":"2026-12-16T08:11:38.331Z","override":null}]}
+
+### 2026-12-16T08:11:50Z [api as staff2] GET /api/results?unit=U2 
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:11:50 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"count":2,"items":[{"id":"42399a7f-b9c4-4fd3-ad58-7e736c2017af","batch_id":"7affa9b5-0ae1-48f2-baf1-21eddd5f7ccd","file_name":"n934579_v65421_g1000000_m0.jpg","unit":"U2","urgent":false,"status":"WARN","original_status":"WARN","seq":4,"attempts":1,"upstream":"172.19.0.4:8000","request_id":"2276f458c5bf391fec9e8297f0930249","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":934579,"vat_c":65421,"gross_c":1000000,"conf_pct":90,"m":0,"d":0,"error_message":null,"created_at":"2026-12-16T08:11:38.089Z","completed_at":"2026-12-16T08:11:38.421Z","override":null},{"id":"e7dd9b61-bf4c-49ac-a450-c6a079bc3829","batch_id":"7affa9b5-0ae1-48f2-baf1-21eddd5f7ccd","file_name":"n10000_v700_g10700_m1.jpg","unit":"U2","urgent":false,"status":"WARN","original_status":"WARN","seq":3,"attempts":1,"upstream":"172.19.0.3:8000","request_id":"76efc9c9b6eae51266a772562bd73c39","invoice_no":null,"invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":10000,"vat_c":700,"gross_c":10700,"conf_pct":90,"m":1,"d":0,"error_message":null,"created_at":"2026-12-16T08:11:38.089Z","completed_at":"2026-12-16T08:11:38.331Z","override":null}]}
+
+### 2026-12-16T08:11:50Z [api as staff2] GET /api/results?unit=U1 
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:11:50 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"count":2,"items":[{"id":"42399a7f-b9c4-4fd3-ad58-7e736c2017af","batch_id":"7affa9b5-0ae1-48f2-baf1-21eddd5f7ccd","file_name":"n934579_v65421_g1000000_m0.jpg","unit":"U2","urgent":false,"status":"WARN","original_status":"WARN","seq":4,"attempts":1,"upstream":"172.19.0.4:8000","request_id":"2276f458c5bf391fec9e8297f0930249","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":934579,"vat_c":65421,"gross_c":1000000,"conf_pct":90,"m":0,"d":0,"error_message":null,"created_at":"2026-12-16T08:11:38.089Z","completed_at":"2026-12-16T08:11:38.421Z","override":null},{"id":"e7dd9b61-bf4c-49ac-a450-c6a079bc3829","batch_id":"7affa9b5-0ae1-48f2-baf1-21eddd5f7ccd","file_name":"n10000_v700_g10700_m1.jpg","unit":"U2","urgent":false,"status":"WARN","original_status":"WARN","seq":3,"attempts":1,"upstream":"172.19.0.3:8000","request_id":"76efc9c9b6eae51266a772562bd73c39","invoice_no":null,"invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":10000,"vat_c":700,"gross_c":10700,"conf_pct":90,"m":1,"d":0,"error_message":null,"created_at":"2026-12-16T08:11:38.089Z","completed_at":"2026-12-16T08:11:38.331Z","override":null}]}
+
+### 2026-12-16T08:11:50Z [api as reviewer1] GET /api/results 
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:11:50 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"count":4,"items":[{"id":"42399a7f-b9c4-4fd3-ad58-7e736c2017af","batch_id":"7affa9b5-0ae1-48f2-baf1-21eddd5f7ccd","file_name":"n934579_v65421_g1000000_m0.jpg","unit":"U2","urgent":false,"status":"WARN","original_status":"WARN","seq":4,"attempts":1,"upstream":"172.19.0.4:8000","request_id":"2276f458c5bf391fec9e8297f0930249","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":934579,"vat_c":65421,"gross_c":1000000,"conf_pct":90,"m":0,"d":0,"error_message":null,"created_at":"2026-12-16T08:11:38.089Z","completed_at":"2026-12-16T08:11:38.421Z","override":null},{"id":"e7dd9b61-bf4c-49ac-a450-c6a079bc3829","batch_id":"7affa9b5-0ae1-48f2-baf1-21eddd5f7ccd","file_name":"n10000_v700_g10700_m1.jpg","unit":"U2","urgent":false,"status":"WARN","original_status":"WARN","seq":3,"attempts":1,"upstream":"172.19.0.3:8000","request_id":"76efc9c9b6eae51266a772562bd73c39","invoice_no":null,"invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":10000,"vat_c":700,"gross_c":10700,"conf_pct":90,"m":1,"d":0,"error_message":null,"created_at":"2026-12-16T08:11:38.089Z","completed_at":"2026-12-16T08:11:38.331Z","override":null},{"id":"11e05b15-6754-4089-ba74-a68040fa9f8b","batch_id":"0d00d8c1-27af-4441-9675-28edb9dccd30","file_name":"n10000_v700_g10701_m0.jpg","unit":"U1","urgent":false,"status":"OK","original_status":"OK","seq":2,"attempts":1,"upstream":"172.19.0.3:8000","request_id":"2535a68194b86e68a681169e7fdbf524","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":10000,"vat_c":700,"gross_c":10701,"conf_pct":90,"m":0,"d":1,"error_message":null,"created_at":"2026-12-16T08:11:38.004Z","completed_at":"2026-12-16T08:11:38.322Z","override":null},{"id":"864b5058-2e53-4c70-b6ce-312b1884a7c3","batch_id":"0d00d8c1-27af-4441-9675-28edb9dccd30","file_name":"n10000_v700_g10702_m0.jpg","unit":"U1","urgent":false,"status":"ALERT","original_status":"ALERT","seq":1,"attempts":1,"upstream":"172.19.0.4:8000","request_id":"fef77fee2984b650923e888ae84279c4","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":10000,"vat_c":700,"gross_c":10702,"conf_pct":90,"m":0,"d":2,"error_message":null,"created_at":"2026-12-16T08:11:38.004Z","completed_at":"2026-12-16T08:11:38.315Z","override":null}]}
+
+### 2026-12-16T08:11:51Z [api as reviewer1] GET /api/results?unit=U2 
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:11:51 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"count":4,"items":[{"id":"42399a7f-b9c4-4fd3-ad58-7e736c2017af","batch_id":"7affa9b5-0ae1-48f2-baf1-21eddd5f7ccd","file_name":"n934579_v65421_g1000000_m0.jpg","unit":"U2","urgent":false,"status":"WARN","original_status":"WARN","seq":4,"attempts":1,"upstream":"172.19.0.4:8000","request_id":"2276f458c5bf391fec9e8297f0930249","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":934579,"vat_c":65421,"gross_c":1000000,"conf_pct":90,"m":0,"d":0,"error_message":null,"created_at":"2026-12-16T08:11:38.089Z","completed_at":"2026-12-16T08:11:38.421Z","override":null},{"id":"e7dd9b61-bf4c-49ac-a450-c6a079bc3829","batch_id":"7affa9b5-0ae1-48f2-baf1-21eddd5f7ccd","file_name":"n10000_v700_g10700_m1.jpg","unit":"U2","urgent":false,"status":"WARN","original_status":"WARN","seq":3,"attempts":1,"upstream":"172.19.0.3:8000","request_id":"76efc9c9b6eae51266a772562bd73c39","invoice_no":null,"invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":10000,"vat_c":700,"gross_c":10700,"conf_pct":90,"m":1,"d":0,"error_message":null,"created_at":"2026-12-16T08:11:38.089Z","completed_at":"2026-12-16T08:11:38.331Z","override":null},{"id":"11e05b15-6754-4089-ba74-a68040fa9f8b","batch_id":"0d00d8c1-27af-4441-9675-28edb9dccd30","file_name":"n10000_v700_g10701_m0.jpg","unit":"U1","urgent":false,"status":"OK","original_status":"OK","seq":2,"attempts":1,"upstream":"172.19.0.3:8000","request_id":"2535a68194b86e68a681169e7fdbf524","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":10000,"vat_c":700,"gross_c":10701,"conf_pct":90,"m":0,"d":1,"error_message":null,"created_at":"2026-12-16T08:11:38.004Z","completed_at":"2026-12-16T08:11:38.322Z","override":null},{"id":"864b5058-2e53-4c70-b6ce-312b1884a7c3","batch_id":"0d00d8c1-27af-4441-9675-28edb9dccd30","file_name":"n10000_v700_g10702_m0.jpg","unit":"U1","urgent":false,"status":"ALERT","original_status":"ALERT","seq":1,"attempts":1,"upstream":"172.19.0.4:8000","request_id":"fef77fee2984b650923e888ae84279c4","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":10000,"vat_c":700,"gross_c":10702,"conf_pct":90,"m":0,"d":2,"error_message":null,"created_at":"2026-12-16T08:11:38.004Z","completed_at":"2026-12-16T08:11:38.315Z","override":null}]}
+
+### 2026-12-16T08:11:51Z [api as reviewer1] GET /api/results?unit=U1 
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:11:51 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"count":4,"items":[{"id":"42399a7f-b9c4-4fd3-ad58-7e736c2017af","batch_id":"7affa9b5-0ae1-48f2-baf1-21eddd5f7ccd","file_name":"n934579_v65421_g1000000_m0.jpg","unit":"U2","urgent":false,"status":"WARN","original_status":"WARN","seq":4,"attempts":1,"upstream":"172.19.0.4:8000","request_id":"2276f458c5bf391fec9e8297f0930249","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":934579,"vat_c":65421,"gross_c":1000000,"conf_pct":90,"m":0,"d":0,"error_message":null,"created_at":"2026-12-16T08:11:38.089Z","completed_at":"2026-12-16T08:11:38.421Z","override":null},{"id":"e7dd9b61-bf4c-49ac-a450-c6a079bc3829","batch_id":"7affa9b5-0ae1-48f2-baf1-21eddd5f7ccd","file_name":"n10000_v700_g10700_m1.jpg","unit":"U2","urgent":false,"status":"WARN","original_status":"WARN","seq":3,"attempts":1,"upstream":"172.19.0.3:8000","request_id":"76efc9c9b6eae51266a772562bd73c39","invoice_no":null,"invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":10000,"vat_c":700,"gross_c":10700,"conf_pct":90,"m":1,"d":0,"error_message":null,"created_at":"2026-12-16T08:11:38.089Z","completed_at":"2026-12-16T08:11:38.331Z","override":null},{"id":"11e05b15-6754-4089-ba74-a68040fa9f8b","batch_id":"0d00d8c1-27af-4441-9675-28edb9dccd30","file_name":"n10000_v700_g10701_m0.jpg","unit":"U1","urgent":false,"status":"OK","original_status":"OK","seq":2,"attempts":1,"upstream":"172.19.0.3:8000","request_id":"2535a68194b86e68a681169e7fdbf524","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":10000,"vat_c":700,"gross_c":10701,"conf_pct":90,"m":0,"d":1,"error_message":null,"created_at":"2026-12-16T08:11:38.004Z","completed_at":"2026-12-16T08:11:38.322Z","override":null},{"id":"864b5058-2e53-4c70-b6ce-312b1884a7c3","batch_id":"0d00d8c1-27af-4441-9675-28edb9dccd30","file_name":"n10000_v700_g10702_m0.jpg","unit":"U1","urgent":false,"status":"ALERT","original_status":"ALERT","seq":1,"attempts":1,"upstream":"172.19.0.4:8000","request_id":"fef77fee2984b650923e888ae84279c4","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":10000,"vat_c":700,"gross_c":10702,"conf_pct":90,"m":0,"d":2,"error_message":null,"created_at":"2026-12-16T08:11:38.004Z","completed_at":"2026-12-16T08:11:38.315Z","override":null}]}
+
+### 2026-12-16T08:11:51Z [api as reviewer1] GET /api/results 
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:11:51 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"count":4,"items":[{"id":"42399a7f-b9c4-4fd3-ad58-7e736c2017af","batch_id":"7affa9b5-0ae1-48f2-baf1-21eddd5f7ccd","file_name":"n934579_v65421_g1000000_m0.jpg","unit":"U2","urgent":false,"status":"WARN","original_status":"WARN","seq":4,"attempts":1,"upstream":"172.19.0.4:8000","request_id":"2276f458c5bf391fec9e8297f0930249","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":934579,"vat_c":65421,"gross_c":1000000,"conf_pct":90,"m":0,"d":0,"error_message":null,"created_at":"2026-12-16T08:11:38.089Z","completed_at":"2026-12-16T08:11:38.421Z","override":null},{"id":"e7dd9b61-bf4c-49ac-a450-c6a079bc3829","batch_id":"7affa9b5-0ae1-48f2-baf1-21eddd5f7ccd","file_name":"n10000_v700_g10700_m1.jpg","unit":"U2","urgent":false,"status":"WARN","original_status":"WARN","seq":3,"attempts":1,"upstream":"172.19.0.3:8000","request_id":"76efc9c9b6eae51266a772562bd73c39","invoice_no":null,"invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":10000,"vat_c":700,"gross_c":10700,"conf_pct":90,"m":1,"d":0,"error_message":null,"created_at":"2026-12-16T08:11:38.089Z","completed_at":"2026-12-16T08:11:38.331Z","override":null},{"id":"11e05b15-6754-4089-ba74-a68040fa9f8b","batch_id":"0d00d8c1-27af-4441-9675-28edb9dccd30","file_name":"n10000_v700_g10701_m0.jpg","unit":"U1","urgent":false,"status":"OK","original_status":"OK","seq":2,"attempts":1,"upstream":"172.19.0.3:8000","request_id":"2535a68194b86e68a681169e7fdbf524","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":10000,"vat_c":700,"gross_c":10701,"conf_pct":90,"m":0,"d":1,"error_message":null,"created_at":"2026-12-16T08:11:38.004Z","completed_at":"2026-12-16T08:11:38.322Z","override":null},{"id":"864b5058-2e53-4c70-b6ce-312b1884a7c3","batch_id":"0d00d8c1-27af-4441-9675-28edb9dccd30","file_name":"n10000_v700_g10702_m0.jpg","unit":"U1","urgent":false,"status":"ALERT","original_status":"ALERT","seq":1,"attempts":1,"upstream":"172.19.0.4:8000","request_id":"fef77fee2984b650923e888ae84279c4","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":10000,"vat_c":700,"gross_c":10702,"conf_pct":90,"m":0,"d":2,"error_message":null,"created_at":"2026-12-16T08:11:38.004Z","completed_at":"2026-12-16T08:11:38.315Z","override":null}]}
+
+### 2026-12-16T08:12:00Z [api as staff1] GET /api/items/42399a7f-b9c4-4fd3-ad58-7e736c2017af 
+HTTP/1.1 404 Not Found
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:12:00 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"ไม่พบรายการ"}
+
+### 2026-12-16T08:12:00Z [api as staff2] GET /api/items/42399a7f-b9c4-4fd3-ad58-7e736c2017af 
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:12:00 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"item":{"id":"42399a7f-b9c4-4fd3-ad58-7e736c2017af","batch_id":"7affa9b5-0ae1-48f2-baf1-21eddd5f7ccd","file_name":"n934579_v65421_g1000000_m0.jpg","unit":"U2","urgent":false,"status":"WARN","original_status":"WARN","seq":4,"attempts":1,"upstream":"172.19.0.4:8000","request_id":"2276f458c5bf391fec9e8297f0930249","invoice_no":"MOCK","invoice_date":"MOCK","seller":"MOCK","client":"MOCK","net_c":934579,"vat_c":65421,"gross_c":1000000,"conf_pct":90,"m":0,"d":0,"error_message":null,"created_at":"2026-12-16T08:11:38.089Z","completed_at":"2026-12-16T08:11:38.421Z","override":null}}
+
+### 2026-12-16T08:12:00Z [api as admin1] GET /api/items/42399a7f-b9c4-4fd3-ad58-7e736c2017af 
+HTTP/1.1 403 Forbidden
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:12:00 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"ไม่มีสิทธิ์","rule":"G12"}
+
+### 2026-12-16T08:12:01Z [api as -] GET /api/items/42399a7f-b9c4-4fd3-ad58-7e736c2017af 
+HTTP/1.1 401 Unauthorized
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:12:00 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"ต้องเข้าสู่ระบบก่อน"}
+
+### 2026-12-16T08:12:01Z [api as staff1] POST /api/items/864b5058-2e53-4c70-b6ce-312b1884a7c3/override -H Content-Type:application/json -d {"status":"OK","reason":"ทดสอบสิทธิ์แก้ผลโดยบัญชีอื่น"}
+HTTP/1.1 403 Forbidden
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:12:01 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"เฉพาะผู้ตรวจทานเท่านั้นที่แก้ผลได้","rule":"G12"}
+
+### 2026-12-16T08:12:01Z [api as staff2] POST /api/items/864b5058-2e53-4c70-b6ce-312b1884a7c3/override -H Content-Type:application/json -d {"status":"OK","reason":"ทดสอบสิทธิ์แก้ผลโดยบัญชีอื่น"}
+HTTP/1.1 403 Forbidden
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:12:01 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"เฉพาะผู้ตรวจทานเท่านั้นที่แก้ผลได้","rule":"G12"}
+
+### 2026-12-16T08:12:01Z [api as admin1] POST /api/items/864b5058-2e53-4c70-b6ce-312b1884a7c3/override -H Content-Type:application/json -d {"status":"OK","reason":"ทดสอบสิทธิ์แก้ผลโดยบัญชีอื่น"}
+HTTP/1.1 403 Forbidden
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:12:01 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"เฉพาะผู้ตรวจทานเท่านั้นที่แก้ผลได้","rule":"G12"}
+
+### 2026-12-16T08:12:01Z [api as -] POST /api/items/864b5058-2e53-4c70-b6ce-312b1884a7c3/override -H Content-Type:application/json -d {"status":"OK","reason":"ทดสอบสิทธิ์แก้ผลโดยบัญชีอื่น"}
+HTTP/1.1 401 Unauthorized
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:12:01 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"ต้องเข้าสู่ระบบก่อน"}
+
+### 2026-12-16T08:12:01Z [api as staff1] GET /api/items/864b5058-2e53-4c70-b6ce-312b1884a7c3/override 
+HTTP/1.1 403 Forbidden
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:12:01 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"ไม่มีสิทธิ์","rule":"G12"}
+
+### 2026-12-16T08:12:01Z [api as admin1] GET /api/items/864b5058-2e53-4c70-b6ce-312b1884a7c3/override 
+HTTP/1.1 403 Forbidden
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:12:01 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"ไม่มีสิทธิ์","rule":"G12"}
+
+### 2026-12-16T08:12:01Z [api as reviewer1] POST /api/batches -F files=@/workspace/clone-b/explore/f2/n1_v0_g1_m0.jpg
+HTTP/1.1 403 Forbidden
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:12:01 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"ไม่มีสิทธิ์","rule":"G12"}
+
+### 2026-12-16T08:12:01Z [api as admin1] POST /api/batches -F files=@/workspace/clone-b/explore/f2/n1_v0_g1_m0.jpg
+HTTP/1.1 403 Forbidden
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:12:01 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"ไม่มีสิทธิ์","rule":"G12"}
+
+### 2026-12-16T08:12:01Z [api as -] POST /api/batches -F files=@/workspace/clone-b/explore/f2/n1_v0_g1_m0.jpg
+HTTP/1.1 401 Unauthorized
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:12:01 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"ต้องเข้าสู่ระบบก่อน"}
+
+### 2026-12-16T08:12:01Z [api as -] GET /api/results 
+HTTP/1.1 401 Unauthorized
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:12:01 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"ต้องเข้าสู่ระบบก่อน"}
+
+### 2026-12-16T08:12:01Z [api as -] GET /api/report 
+HTTP/1.1 401 Unauthorized
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:12:01 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"ต้องเข้าสู่ระบบก่อน"}
+
+### 2026-12-16T08:12:01Z [api as -] GET /api/report/csv 
+HTTP/1.1 401 Unauthorized
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:12:01 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"ต้องเข้าสู่ระบบก่อน"}
+
+### 2026-12-16T08:12:01Z [api as -] GET /api/telemetry 
+HTTP/1.1 401 Unauthorized
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:12:01 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"ต้องเข้าสู่ระบบก่อน"}
+
+### 2026-12-16T08:12:01Z [api as -] GET /api/auth/me 
+HTTP/1.1 401 Unauthorized
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:12:01 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"ต้องเข้าสู่ระบบก่อน"}
+
+### 2026-12-16T08:12:01Z [api as -] GET /api/health 
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:12:01 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"status":"ok"}
+
+### 2026-12-16T08:12:01Z [api as -] POST /api/test/dispatcher -H Content-Type:application/json -d {"paused":true}
+HTTP/1.1 403 Forbidden
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:12:01 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"forbidden"}
+
+### 2026-12-16T08:12:01Z [api as -] POST /api/test/reset -H X-Test-Key:wrong
+HTTP/1.1 403 Forbidden
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:12:01 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"forbidden"}
+
+### 2026-12-16T08:12:01Z [api as reviewer1] POST /api/test/reset 
+HTTP/1.1 403 Forbidden
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:12:01 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"forbidden"}
+
+### 2026-12-16T08:12:20Z [api as old] GET /api/auth/me 
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:12:20 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"user":{"username":"staff1","role":"staff","unit":"U1"},"landing":"/submit"}
+
+### 2026-12-16T08:12:20Z [api as old] POST /api/auth/logout 
+HTTP/1.1 200 OK
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+x-middleware-set-cookie: if_session=; Path=/; Max-Age=0; HttpOnly; SameSite=lax
+Date: Wed, 16 Dec 2026 08:12:20 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"ok":true,"redirect":"/login"}
+
+### 2026-12-16T08:12:20Z [api as old] GET /api/auth/me 
+HTTP/1.1 401 Unauthorized
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:12:20 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"ต้องเข้าสู่ระบบก่อน"}
+
+### 2026-12-16T08:12:20Z [api as old] GET /api/auth/me 
+HTTP/1.1 401 Unauthorized
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 16 Dec 2026 08:12:20 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"ต้องเข้าสู่ระบบก่อน"}
+
+### 2026-12-16T08:12:39Z $ playwright-cli cookie-clear
+### Ran Playwright code
+```js
+await page.context().clearCookies();
+```
+
+### 2026-12-16T08:12:40Z $ playwright-cli goto http://127.0.0.1:3430/login
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/login');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/login
+- Page Title: InvoiceFlow
+### Snapshot r116
+- [Snapshot](.playwright-cli/page-2026-12-16T08-12-41-281Z.yml)
+
+### 2026-12-16T08:12:41Z $ playwright-cli fill [data-testid=login-username] staff1
+### Ran Playwright code
+```js
+await page.locator('[data-testid=login-username]').fill('staff1');
+```
+
+### 2026-12-16T08:12:42Z $ playwright-cli fill [data-testid=login-password] wrongpass
+### Ran Playwright code
+```js
+await page.locator('[data-testid=login-password]').fill('wrongpass');
+```
+
+### 2026-12-16T08:12:43Z $ playwright-cli click [data-testid=login-submit]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=login-submit]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/login
+- Page Title: InvoiceFlow
+- Console: 1 errors, 0 warnings
+### Snapshot r117
+- [Snapshot](.playwright-cli/page-2026-12-16T08-12-45-075Z.yml)
+### Snapshot changes since r116
+```diff
+  - generic [active] [ref=f47e1]:
+    - main [ref=f47e2]:
+      - generic [ref=f47e3]:
+        - generic [ref=f47e7]:
+          - generic [ref=f47e8]:
+-           - textbox "ชื่อผู้ใช้" [ref=f47e9]
++           - textbox "ชื่อผู้ใช้" [ref=f47e9]: staff1
+          - generic [ref=f47e10]:
+-           - textbox "รหัสผ่าน" [ref=f47e11]
++           - textbox "รหัสผ่าน" [ref=f47e11]: wrongpass
++         - alert [ref=f47e15]: ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง
+```
+### Events
+- New console entries: .playwright-cli/console-2026-12-16T08-12-41-144Z.log#L1
+
+### 2026-12-16T08:12:46Z $ playwright-cli eval () => location.pathname
+### Result
+"/login"
+### Ran Playwright code
+```js
+await page.evaluate('() => location.pathname');
+```
+
+### 2026-12-16T08:12:47Z $ playwright-cli eval () => document.querySelector("[data-testid=login-error]")?.innerText
+### Result
+"ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง"
+### Ran Playwright code
+```js
+await page.evaluate('() => document.querySelector("[data-testid=login-error]")?.innerText');
+```
+
+### 2026-12-16T08:12:48Z $ playwright-cli screenshot --filename=/workspace/clone-b/explore/CH-4/01-login-error.png
+### Result
+- [Screenshot of viewport](CH-4/01-login-error.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as CH-4/01-login-error.png
+await page.screenshot({
+  path: 'CH-4/01-login-error.png',
+  scale: 'css',
+  type: 'png'
+});
+```
+
+### 2026-12-16T08:12:49Z $ playwright-cli cookie-clear
+### Ran Playwright code
+```js
+await page.context().clearCookies();
+```
+
+### 2026-12-16T08:12:50Z $ playwright-cli goto http://127.0.0.1:3430/login
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/login');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/login
+- Page Title: InvoiceFlow
+### Snapshot r118
+- [Snapshot](.playwright-cli/page-2026-12-16T08-12-51-550Z.yml)
+
+### 2026-12-16T08:12:51Z $ playwright-cli fill [data-testid=login-username] staff1
+### Ran Playwright code
+```js
+await page.locator('[data-testid=login-username]').fill('staff1');
+```
+
+### 2026-12-16T08:12:52Z $ playwright-cli fill [data-testid=login-password] Hw-test-pass
+### Ran Playwright code
+```js
+await page.locator('[data-testid=login-password]').fill('Hw-test-pass');
+```
+
+### 2026-12-16T08:12:53Z $ playwright-cli click [data-testid=login-submit]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=login-submit]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: InvoiceFlow
+### Snapshot r119
+- [Snapshot](.playwright-cli/page-2026-12-16T08-12-55-441Z.yml)
+
+### 2026-12-16T08:12:56Z $ playwright-cli eval () => location.pathname
+### Result
+"/submit"
+### Ran Playwright code
+```js
+await page.evaluate('() => location.pathname');
+```
+
+### 2026-12-16T08:12:58Z $ playwright-cli goto http://127.0.0.1:3430/
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: InvoiceFlow
+### Snapshot r120
+- [Snapshot](.playwright-cli/page-2026-12-16T08-13-00-086Z.yml)
+
+### 2026-12-16T08:13:00Z $ playwright-cli eval () => location.pathname+" rows="+document.querySelectorAll("[data-testid=result-row]").length+" override-open="+document.querySelectorAll("[data-testid=override-open]").length+" nav="+[...document.querySelectorAll("nav a")].map(a=>a.innerText).join(",")
+### Result
+"/submit rows=0 override-open=0 nav=ส่งงาน,ผล"
+### Ran Playwright code
+```js
+await page.evaluate('() => location.pathname+" rows="+document.querySelectorAll("[data-testid=result-row]").length+" override-open="+document.querySelectorAll("[data-testid=override-open]").length+" nav="+[...document.querySelectorAll("nav a")].map(a=>a.innerText).join(",")');
+```
+
+### 2026-12-16T08:13:01Z $ playwright-cli goto http://127.0.0.1:3430/submit
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/submit');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: InvoiceFlow
+### Snapshot r121
+- [Snapshot](.playwright-cli/page-2026-12-16T08-13-03-512Z.yml)
+
+### 2026-12-16T08:13:03Z $ playwright-cli eval () => location.pathname+" rows="+document.querySelectorAll("[data-testid=result-row]").length+" override-open="+document.querySelectorAll("[data-testid=override-open]").length+" nav="+[...document.querySelectorAll("nav a")].map(a=>a.innerText).join(",")
+### Result
+"/submit rows=0 override-open=0 nav=ส่งงาน,ผล"
+### Ran Playwright code
+```js
+await page.evaluate('() => location.pathname+" rows="+document.querySelectorAll("[data-testid=result-row]").length+" override-open="+document.querySelectorAll("[data-testid=override-open]").length+" nav="+[...document.querySelectorAll("nav a")].map(a=>a.innerText).join(",")');
+```
+
+### 2026-12-16T08:13:05Z $ playwright-cli goto http://127.0.0.1:3430/results
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/results');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: InvoiceFlow
+### Snapshot r122
+- [Snapshot](.playwright-cli/page-2026-12-16T08-13-07-325Z.yml)
+
+### 2026-12-16T08:13:07Z $ playwright-cli eval () => location.pathname+" rows="+document.querySelectorAll("[data-testid=result-row]").length+" override-open="+document.querySelectorAll("[data-testid=override-open]").length+" nav="+[...document.querySelectorAll("nav a")].map(a=>a.innerText).join(",")
+### Result
+"/results rows=2 override-open=0 nav=ส่งงาน,ผล"
+### Ran Playwright code
+```js
+await page.evaluate('() => location.pathname+" rows="+document.querySelectorAll("[data-testid=result-row]").length+" override-open="+document.querySelectorAll("[data-testid=override-open]").length+" nav="+[...document.querySelectorAll("nav a")].map(a=>a.innerText).join(",")');
+```
+
+### 2026-12-16T08:13:09Z $ playwright-cli goto http://127.0.0.1:3430/report
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/report');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/login
+- Page Title: InvoiceFlow
+### Snapshot r123
+- [Snapshot](.playwright-cli/page-2026-12-16T08-13-10-272Z.yml)
+
+### 2026-12-16T08:13:10Z $ playwright-cli eval () => location.pathname+" rows="+document.querySelectorAll("[data-testid=result-row]").length+" override-open="+document.querySelectorAll("[data-testid=override-open]").length+" nav="+[...document.querySelectorAll("nav a")].map(a=>a.innerText).join(",")
+### Result
+"/login rows=0 override-open=0 nav="
+### Ran Playwright code
+```js
+await page.evaluate('() => location.pathname+" rows="+document.querySelectorAll("[data-testid=result-row]").length+" override-open="+document.querySelectorAll("[data-testid=override-open]").length+" nav="+[...document.querySelectorAll("nav a")].map(a=>a.innerText).join(",")');
+```
+
+### 2026-12-16T08:13:11Z $ playwright-cli goto http://127.0.0.1:3430/telemetry
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/telemetry');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/login
+- Page Title: InvoiceFlow
+### Snapshot r124
+- [Snapshot](.playwright-cli/page-2026-12-16T08-13-13-253Z.yml)
+
+### 2026-12-16T08:13:13Z $ playwright-cli eval () => location.pathname+" rows="+document.querySelectorAll("[data-testid=result-row]").length+" override-open="+document.querySelectorAll("[data-testid=override-open]").length+" nav="+[...document.querySelectorAll("nav a")].map(a=>a.innerText).join(",")
+### Result
+"/login rows=0 override-open=0 nav="
+### Ran Playwright code
+```js
+await page.evaluate('() => location.pathname+" rows="+document.querySelectorAll("[data-testid=result-row]").length+" override-open="+document.querySelectorAll("[data-testid=override-open]").length+" nav="+[...document.querySelectorAll("nav a")].map(a=>a.innerText).join(",")');
+```
+
+### 2026-12-16T08:13:14Z $ playwright-cli cookie-clear
+### Ran Playwright code
+```js
+await page.context().clearCookies();
+```
+
+### 2026-12-16T08:13:16Z $ playwright-cli goto http://127.0.0.1:3430/login
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/login');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/login
+- Page Title: InvoiceFlow
+### Snapshot r125
+- [Snapshot](.playwright-cli/page-2026-12-16T08-13-18-055Z.yml)
+
+### 2026-12-16T08:13:18Z $ playwright-cli fill [data-testid=login-username] staff2
+### Ran Playwright code
+```js
+await page.locator('[data-testid=login-username]').fill('staff2');
+```
+
+### 2026-12-16T08:13:19Z $ playwright-cli fill [data-testid=login-password] Hw-test-pass
+### Ran Playwright code
+```js
+await page.locator('[data-testid=login-password]').fill('Hw-test-pass');
+```
+
+### 2026-12-16T08:13:20Z $ playwright-cli click [data-testid=login-submit]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=login-submit]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: InvoiceFlow
+### Snapshot r126
+- [Snapshot](.playwright-cli/page-2026-12-16T08-13-21-721Z.yml)
+
+### 2026-12-16T08:13:22Z $ playwright-cli eval () => location.pathname
+### Result
+"/submit"
+### Ran Playwright code
+```js
+await page.evaluate('() => location.pathname');
+```
+
+### 2026-12-16T08:13:24Z $ playwright-cli goto http://127.0.0.1:3430/
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: InvoiceFlow
+### Snapshot r127
+- [Snapshot](.playwright-cli/page-2026-12-16T08-13-25-122Z.yml)
+
+### 2026-12-16T08:13:25Z $ playwright-cli eval () => location.pathname+" rows="+document.querySelectorAll("[data-testid=result-row]").length+" override-open="+document.querySelectorAll("[data-testid=override-open]").length+" nav="+[...document.querySelectorAll("nav a")].map(a=>a.innerText).join(",")
+### Result
+"/submit rows=0 override-open=0 nav=ส่งงาน,ผล"
+### Ran Playwright code
+```js
+await page.evaluate('() => location.pathname+" rows="+document.querySelectorAll("[data-testid=result-row]").length+" override-open="+document.querySelectorAll("[data-testid=override-open]").length+" nav="+[...document.querySelectorAll("nav a")].map(a=>a.innerText).join(",")');
+```
+
+### 2026-12-16T08:13:26Z $ playwright-cli goto http://127.0.0.1:3430/submit
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/submit');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: InvoiceFlow
+### Snapshot r128
+- [Snapshot](.playwright-cli/page-2026-12-16T08-13-27-374Z.yml)
+
+### 2026-12-16T08:13:27Z $ playwright-cli eval () => location.pathname+" rows="+document.querySelectorAll("[data-testid=result-row]").length+" override-open="+document.querySelectorAll("[data-testid=override-open]").length+" nav="+[...document.querySelectorAll("nav a")].map(a=>a.innerText).join(",")
+### Result
+"/submit rows=0 override-open=0 nav=ส่งงาน,ผล"
+### Ran Playwright code
+```js
+await page.evaluate('() => location.pathname+" rows="+document.querySelectorAll("[data-testid=result-row]").length+" override-open="+document.querySelectorAll("[data-testid=override-open]").length+" nav="+[...document.querySelectorAll("nav a")].map(a=>a.innerText).join(",")');
+```
+
+### 2026-12-16T08:13:28Z $ playwright-cli goto http://127.0.0.1:3430/results
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/results');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: InvoiceFlow
+### Snapshot r129
+- [Snapshot](.playwright-cli/page-2026-12-16T08-13-29-991Z.yml)
+
+### 2026-12-16T08:13:30Z $ playwright-cli eval () => location.pathname+" rows="+document.querySelectorAll("[data-testid=result-row]").length+" override-open="+document.querySelectorAll("[data-testid=override-open]").length+" nav="+[...document.querySelectorAll("nav a")].map(a=>a.innerText).join(",")
+### Result
+"/results rows=2 override-open=0 nav=ส่งงาน,ผล"
+### Ran Playwright code
+```js
+await page.evaluate('() => location.pathname+" rows="+document.querySelectorAll("[data-testid=result-row]").length+" override-open="+document.querySelectorAll("[data-testid=override-open]").length+" nav="+[...document.querySelectorAll("nav a")].map(a=>a.innerText).join(",")');
+```
+
+### 2026-12-16T08:13:31Z $ playwright-cli goto http://127.0.0.1:3430/report
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/report');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/login
+- Page Title: InvoiceFlow
+### Snapshot r130
+- [Snapshot](.playwright-cli/page-2026-12-16T08-13-32-251Z.yml)
+
+### 2026-12-16T08:13:32Z $ playwright-cli eval () => location.pathname+" rows="+document.querySelectorAll("[data-testid=result-row]").length+" override-open="+document.querySelectorAll("[data-testid=override-open]").length+" nav="+[...document.querySelectorAll("nav a")].map(a=>a.innerText).join(",")
+### Result
+"/login rows=0 override-open=0 nav="
+### Ran Playwright code
+```js
+await page.evaluate('() => location.pathname+" rows="+document.querySelectorAll("[data-testid=result-row]").length+" override-open="+document.querySelectorAll("[data-testid=override-open]").length+" nav="+[...document.querySelectorAll("nav a")].map(a=>a.innerText).join(",")');
+```
+
+### 2026-12-16T08:13:33Z $ playwright-cli goto http://127.0.0.1:3430/telemetry
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/telemetry');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/login
+- Page Title: InvoiceFlow
+### Snapshot r131
+- [Snapshot](.playwright-cli/page-2026-12-16T08-13-34-738Z.yml)
+
+### 2026-12-16T08:13:34Z $ playwright-cli eval () => location.pathname+" rows="+document.querySelectorAll("[data-testid=result-row]").length+" override-open="+document.querySelectorAll("[data-testid=override-open]").length+" nav="+[...document.querySelectorAll("nav a")].map(a=>a.innerText).join(",")
+### Result
+"/login rows=0 override-open=0 nav="
+### Ran Playwright code
+```js
+await page.evaluate('() => location.pathname+" rows="+document.querySelectorAll("[data-testid=result-row]").length+" override-open="+document.querySelectorAll("[data-testid=override-open]").length+" nav="+[...document.querySelectorAll("nav a")].map(a=>a.innerText).join(",")');
+```
+
+### 2026-12-16T08:13:36Z $ playwright-cli cookie-clear
+### Ran Playwright code
+```js
+await page.context().clearCookies();
+```
+
+### 2026-12-16T08:13:36Z $ playwright-cli goto http://127.0.0.1:3430/login
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/login');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/login
+- Page Title: InvoiceFlow
+### Snapshot r132
+- [Snapshot](.playwright-cli/page-2026-12-16T08-13-37-921Z.yml)
+
+### 2026-12-16T08:13:37Z $ playwright-cli fill [data-testid=login-username] reviewer1
+### Ran Playwright code
+```js
+await page.locator('[data-testid=login-username]').fill('reviewer1');
+```
+
+### 2026-12-16T08:13:38Z $ playwright-cli fill [data-testid=login-password] Hw-test-pass
+### Ran Playwright code
+```js
+await page.locator('[data-testid=login-password]').fill('Hw-test-pass');
+```
+
+### 2026-12-16T08:13:39Z $ playwright-cli click [data-testid=login-submit]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=login-submit]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: InvoiceFlow
+### Snapshot r133
+- [Snapshot](.playwright-cli/page-2026-12-16T08-13-41-084Z.yml)
+
+### 2026-12-16T08:13:42Z $ playwright-cli eval () => location.pathname
+### Result
+"/results"
+### Ran Playwright code
+```js
+await page.evaluate('() => location.pathname');
+```
+
+### 2026-12-16T08:13:43Z $ playwright-cli goto http://127.0.0.1:3430/
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: InvoiceFlow
+### Snapshot r134
+- [Snapshot](.playwright-cli/page-2026-12-16T08-13-45-173Z.yml)
+
+### 2026-12-16T08:13:45Z $ playwright-cli eval () => location.pathname+" rows="+document.querySelectorAll("[data-testid=result-row]").length+" override-open="+document.querySelectorAll("[data-testid=override-open]").length+" nav="+[...document.querySelectorAll("nav a")].map(a=>a.innerText).join(",")
+### Result
+"/results rows=4 override-open=4 nav=ผล,รายงานรายวัน"
+### Ran Playwright code
+```js
+await page.evaluate('() => location.pathname+" rows="+document.querySelectorAll("[data-testid=result-row]").length+" override-open="+document.querySelectorAll("[data-testid=override-open]").length+" nav="+[...document.querySelectorAll("nav a")].map(a=>a.innerText).join(",")');
+```
+
+### 2026-12-16T08:13:46Z $ playwright-cli goto http://127.0.0.1:3430/submit
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/submit');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/login
+- Page Title: InvoiceFlow
+### Snapshot r135
+- [Snapshot](.playwright-cli/page-2026-12-16T08-13-47-444Z.yml)
+
+### 2026-12-16T08:13:47Z $ playwright-cli eval () => location.pathname+" rows="+document.querySelectorAll("[data-testid=result-row]").length+" override-open="+document.querySelectorAll("[data-testid=override-open]").length+" nav="+[...document.querySelectorAll("nav a")].map(a=>a.innerText).join(",")
+### Result
+"/login rows=0 override-open=0 nav="
+### Ran Playwright code
+```js
+await page.evaluate('() => location.pathname+" rows="+document.querySelectorAll("[data-testid=result-row]").length+" override-open="+document.querySelectorAll("[data-testid=override-open]").length+" nav="+[...document.querySelectorAll("nav a")].map(a=>a.innerText).join(",")');
+```
+
+### 2026-12-16T08:13:49Z $ playwright-cli goto http://127.0.0.1:3430/results
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/results');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: InvoiceFlow
+### Snapshot r136
+- [Snapshot](.playwright-cli/page-2026-12-16T08-13-50-273Z.yml)
+
+### 2026-12-16T08:13:50Z $ playwright-cli eval () => location.pathname+" rows="+document.querySelectorAll("[data-testid=result-row]").length+" override-open="+document.querySelectorAll("[data-testid=override-open]").length+" nav="+[...document.querySelectorAll("nav a")].map(a=>a.innerText).join(",")
+### Result
+"/results rows=4 override-open=4 nav=ผล,รายงานรายวัน"
+### Ran Playwright code
+```js
+await page.evaluate('() => location.pathname+" rows="+document.querySelectorAll("[data-testid=result-row]").length+" override-open="+document.querySelectorAll("[data-testid=override-open]").length+" nav="+[...document.querySelectorAll("nav a")].map(a=>a.innerText).join(",")');
+```
+
+### 2026-12-16T08:13:51Z $ playwright-cli goto http://127.0.0.1:3430/report
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/report');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/report
+- Page Title: InvoiceFlow
+### Snapshot r137
+- [Snapshot](.playwright-cli/page-2026-12-16T08-13-52-433Z.yml)
+
+### 2026-12-16T08:13:52Z $ playwright-cli eval () => location.pathname+" rows="+document.querySelectorAll("[data-testid=result-row]").length+" override-open="+document.querySelectorAll("[data-testid=override-open]").length+" nav="+[...document.querySelectorAll("nav a")].map(a=>a.innerText).join(",")
+### Result
+"/report rows=0 override-open=0 nav=ผล,รายงานรายวัน"
+### Ran Playwright code
+```js
+await page.evaluate('() => location.pathname+" rows="+document.querySelectorAll("[data-testid=result-row]").length+" override-open="+document.querySelectorAll("[data-testid=override-open]").length+" nav="+[...document.querySelectorAll("nav a")].map(a=>a.innerText).join(",")');
+```
+
+### 2026-12-16T08:13:53Z $ playwright-cli goto http://127.0.0.1:3430/telemetry
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/telemetry');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/login
+- Page Title: InvoiceFlow
+### Snapshot r138
+- [Snapshot](.playwright-cli/page-2026-12-16T08-13-55-289Z.yml)
+
+### 2026-12-16T08:13:55Z $ playwright-cli eval () => location.pathname+" rows="+document.querySelectorAll("[data-testid=result-row]").length+" override-open="+document.querySelectorAll("[data-testid=override-open]").length+" nav="+[...document.querySelectorAll("nav a")].map(a=>a.innerText).join(",")
+### Result
+"/login rows=0 override-open=0 nav="
+### Ran Playwright code
+```js
+await page.evaluate('() => location.pathname+" rows="+document.querySelectorAll("[data-testid=result-row]").length+" override-open="+document.querySelectorAll("[data-testid=override-open]").length+" nav="+[...document.querySelectorAll("nav a")].map(a=>a.innerText).join(",")');
+```
+
+### 2026-12-16T08:13:56Z $ playwright-cli cookie-clear
+### Ran Playwright code
+```js
+await page.context().clearCookies();
+```
+
+### 2026-12-16T08:13:57Z $ playwright-cli goto http://127.0.0.1:3430/login
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/login');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/login
+- Page Title: InvoiceFlow
+### Snapshot r139
+- [Snapshot](.playwright-cli/page-2026-12-16T08-13-58-484Z.yml)
+
+### 2026-12-16T08:13:58Z $ playwright-cli fill [data-testid=login-username] admin1
+### Ran Playwright code
+```js
+await page.locator('[data-testid=login-username]').fill('admin1');
+```
+
+### 2026-12-16T08:13:59Z $ playwright-cli fill [data-testid=login-password] Hw-test-pass
+### Ran Playwright code
+```js
+await page.locator('[data-testid=login-password]').fill('Hw-test-pass');
+```
+
+### 2026-12-16T08:14:00Z $ playwright-cli click [data-testid=login-submit]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=login-submit]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/telemetry
+- Page Title: InvoiceFlow
+### Snapshot r140
+- [Snapshot](.playwright-cli/page-2026-12-16T08-14-01-891Z.yml)
+
+### 2026-12-16T08:14:02Z $ playwright-cli eval () => location.pathname
+### Result
+"/telemetry"
+### Ran Playwright code
+```js
+await page.evaluate('() => location.pathname');
+```
+
+### 2026-12-16T08:14:04Z $ playwright-cli goto http://127.0.0.1:3430/
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/telemetry
+- Page Title: InvoiceFlow
+### Snapshot r141
+- [Snapshot](.playwright-cli/page-2026-12-16T08-14-05-342Z.yml)
+
+### 2026-12-16T08:14:05Z $ playwright-cli eval () => location.pathname+" rows="+document.querySelectorAll("[data-testid=result-row]").length+" override-open="+document.querySelectorAll("[data-testid=override-open]").length+" nav="+[...document.querySelectorAll("nav a")].map(a=>a.innerText).join(",")
+### Result
+"/telemetry rows=0 override-open=0 nav=สถานะระบบ"
+### Ran Playwright code
+```js
+await page.evaluate('() => location.pathname+" rows="+document.querySelectorAll("[data-testid=result-row]").length+" override-open="+document.querySelectorAll("[data-testid=override-open]").length+" nav="+[...document.querySelectorAll("nav a")].map(a=>a.innerText).join(",")');
+```
+
+### 2026-12-16T08:14:06Z $ playwright-cli goto http://127.0.0.1:3430/submit
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/submit');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/login
+- Page Title: InvoiceFlow
+### Snapshot r142
+- [Snapshot](.playwright-cli/page-2026-12-16T08-14-07-669Z.yml)
+
+### 2026-12-16T08:14:07Z $ playwright-cli eval () => location.pathname+" rows="+document.querySelectorAll("[data-testid=result-row]").length+" override-open="+document.querySelectorAll("[data-testid=override-open]").length+" nav="+[...document.querySelectorAll("nav a")].map(a=>a.innerText).join(",")
+### Result
+"/login rows=0 override-open=0 nav="
+### Ran Playwright code
+```js
+await page.evaluate('() => location.pathname+" rows="+document.querySelectorAll("[data-testid=result-row]").length+" override-open="+document.querySelectorAll("[data-testid=override-open]").length+" nav="+[...document.querySelectorAll("nav a")].map(a=>a.innerText).join(",")');
+```
+
+### 2026-12-16T08:14:09Z $ playwright-cli goto http://127.0.0.1:3430/results
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/results');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/login
+- Page Title: InvoiceFlow
+### Snapshot r143
+- [Snapshot](.playwright-cli/page-2026-12-16T08-14-09-941Z.yml)
+
+### 2026-12-16T08:14:09Z $ playwright-cli eval () => location.pathname+" rows="+document.querySelectorAll("[data-testid=result-row]").length+" override-open="+document.querySelectorAll("[data-testid=override-open]").length+" nav="+[...document.querySelectorAll("nav a")].map(a=>a.innerText).join(",")
+### Result
+"/login rows=0 override-open=0 nav="
+### Ran Playwright code
+```js
+await page.evaluate('() => location.pathname+" rows="+document.querySelectorAll("[data-testid=result-row]").length+" override-open="+document.querySelectorAll("[data-testid=override-open]").length+" nav="+[...document.querySelectorAll("nav a")].map(a=>a.innerText).join(",")');
+```
+
+### 2026-12-16T08:14:11Z $ playwright-cli goto http://127.0.0.1:3430/report
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/report');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/login
+- Page Title: InvoiceFlow
+### Snapshot r144
+- [Snapshot](.playwright-cli/page-2026-12-16T08-14-12-252Z.yml)
+
+### 2026-12-16T08:14:12Z $ playwright-cli eval () => location.pathname+" rows="+document.querySelectorAll("[data-testid=result-row]").length+" override-open="+document.querySelectorAll("[data-testid=override-open]").length+" nav="+[...document.querySelectorAll("nav a")].map(a=>a.innerText).join(",")
+### Result
+"/login rows=0 override-open=0 nav="
+### Ran Playwright code
+```js
+await page.evaluate('() => location.pathname+" rows="+document.querySelectorAll("[data-testid=result-row]").length+" override-open="+document.querySelectorAll("[data-testid=override-open]").length+" nav="+[...document.querySelectorAll("nav a")].map(a=>a.innerText).join(",")');
+```
+
+### 2026-12-16T08:14:13Z $ playwright-cli goto http://127.0.0.1:3430/telemetry
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/telemetry');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/telemetry
+- Page Title: InvoiceFlow
+### Snapshot r145
+- [Snapshot](.playwright-cli/page-2026-12-16T08-14-14-717Z.yml)
+
+### 2026-12-16T08:14:14Z $ playwright-cli eval () => location.pathname+" rows="+document.querySelectorAll("[data-testid=result-row]").length+" override-open="+document.querySelectorAll("[data-testid=override-open]").length+" nav="+[...document.querySelectorAll("nav a")].map(a=>a.innerText).join(",")
+### Result
+"/telemetry rows=0 override-open=0 nav=สถานะระบบ"
+### Ran Playwright code
+```js
+await page.evaluate('() => location.pathname+" rows="+document.querySelectorAll("[data-testid=result-row]").length+" override-open="+document.querySelectorAll("[data-testid=override-open]").length+" nav="+[...document.querySelectorAll("nav a")].map(a=>a.innerText).join(",")');
+```
+
+### 2026-12-16T08:14:25Z $ playwright-cli cookie-clear
+### Ran Playwright code
+```js
+await page.context().clearCookies();
+```
+
+### 2026-12-16T08:14:26Z $ playwright-cli goto http://127.0.0.1:3430/login
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/login');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/login
+- Page Title: InvoiceFlow
+### Snapshot r146
+- [Snapshot](.playwright-cli/page-2026-12-16T08-14-27-086Z.yml)
+
+### 2026-12-16T08:14:27Z $ playwright-cli fill [data-testid=login-username] staff1
+### Ran Playwright code
+```js
+await page.locator('[data-testid=login-username]').fill('staff1');
+```
+
+### 2026-12-16T08:14:28Z $ playwright-cli fill [data-testid=login-password] Hw-test-pass
+### Ran Playwright code
+```js
+await page.locator('[data-testid=login-password]').fill('Hw-test-pass');
+```
+
+### 2026-12-16T08:14:29Z $ playwright-cli click [data-testid=login-submit]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=login-submit]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: InvoiceFlow
+### Snapshot r147
+- [Snapshot](.playwright-cli/page-2026-12-16T08-14-30-743Z.yml)
+
+### 2026-12-16T08:14:31Z $ playwright-cli eval () => location.pathname
+### Result
+"/submit"
+### Ran Playwright code
+```js
+await page.evaluate('() => location.pathname');
+```
+
+### 2026-12-16T08:14:33Z $ playwright-cli goto http://127.0.0.1:3430/report
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/report');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/login
+- Page Title: InvoiceFlow
+### Snapshot r148
+- [Snapshot](.playwright-cli/page-2026-12-16T08-14-34-094Z.yml)
+
+### 2026-12-16T08:14:34Z $ playwright-cli snapshot
+### Page
+- Page URL: http://127.0.0.1:3430/login
+- Page Title: InvoiceFlow
+### Snapshot r148
+```yaml
+- generic [active] [ref=f78e1]:
+  - main [ref=f78e2]:
+    - generic [ref=f78e3]:
+      - generic [ref=f78e4]:
+        - img "InvoiceFlow" [ref=f78e5]
+        - text: InvoiceFlow
+      - heading "เข้าสู่ระบบ" [level=1] [ref=f78e6]
+      - generic [ref=f78e7]:
+        - generic [ref=f78e8]:
+          - text: ชื่อผู้ใช้
+          - textbox "ชื่อผู้ใช้" [ref=f78e9]
+        - generic [ref=f78e10]:
+          - text: รหัสผ่าน
+          - textbox "รหัสผ่าน" [ref=f78e11]
+        - button "เข้าสู่ระบบ" [ref=f78e12] [cursor=pointer]
+  - contentinfo [ref=f78e13]: hw-21b-2ogiw8 · mock · 2e677cc · 2026-12-16T08:14:33.969Z
+  - alert [ref=f78e14]
+```
+
+### 2026-12-16T08:14:34Z $ playwright-cli screenshot --filename=/workspace/clone-b/explore/CH-4/02-staff1-report-redirect.png
+### Result
+- [Screenshot of viewport](CH-4/02-staff1-report-redirect.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as CH-4/02-staff1-report-redirect.png
+await page.screenshot({
+  path: 'CH-4/02-staff1-report-redirect.png',
+  scale: 'css',
+  type: 'png'
+});
+```
+
+### 2026-12-16T08:14:35Z $ playwright-cli goto http://127.0.0.1:3430/results
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/results');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: InvoiceFlow
+### Snapshot r149
+- [Snapshot](.playwright-cli/page-2026-12-16T08-14-36-773Z.yml)
+
+### 2026-12-16T08:14:36Z $ playwright-cli eval () => location.pathname+" "+document.querySelectorAll("[data-testid=result-row]").length
+### Result
+"/results 2"
+### Ran Playwright code
+```js
+await page.evaluate('() => location.pathname+" "+document.querySelectorAll("[data-testid=result-row]").length');
+```
+
+### 2026-12-16T08:14:38Z $ playwright-cli click text=ออกจากระบบ
+### Ran Playwright code
+```js
+await page.locator('text=ออกจากระบบ').click();
+```
+### Page
+- Page URL: chrome-error://chromewebdata/
+- HTTP status: 303 See Other
+### Snapshot r150
+- [Snapshot](.playwright-cli/page-2026-12-16T08-14-43-603Z.yml)
+
+### 2026-12-16T08:14:44Z $ playwright-cli eval () => location.pathname
+### Result
+"/"
+### Ran Playwright code
+```js
+await page.evaluate('() => location.pathname');
+```
+
+### 2026-12-16T08:14:46Z $ playwright-cli go-back
+### Ran Playwright code
+```js
+await page.goBack();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/login
+- Page Title: InvoiceFlow
+### Snapshot r151
+- [Snapshot](.playwright-cli/page-2026-12-16T08-14-47-202Z.yml)
+
+### 2026-12-16T08:14:48Z $ playwright-cli eval () => location.pathname+" rows="+document.querySelectorAll("[data-testid=result-row]").length
+### Result
+"/login rows=0"
+### Ran Playwright code
+```js
+await page.evaluate('() => location.pathname+" rows="+document.querySelectorAll("[data-testid=result-row]").length');
+```
+
+### 2026-12-16T08:14:49Z $ playwright-cli screenshot --filename=/workspace/clone-b/explore/CH-4/03-after-logout-back.png
+### Result
+- [Screenshot of viewport](CH-4/03-after-logout-back.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as CH-4/03-after-logout-back.png
+await page.screenshot({
+  path: 'CH-4/03-after-logout-back.png',
+  scale: 'css',
+  type: 'png'
+});
+```
+
+### 2026-12-16T08:14:50Z $ playwright-cli reload
+### Ran Playwright code
+```js
+await page.reload();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/login
+- Page Title: InvoiceFlow
+### Snapshot r152
+- [Snapshot](.playwright-cli/page-2026-12-16T08-14-51-383Z.yml)
+
+### 2026-12-16T08:14:51Z $ playwright-cli eval () => location.pathname+" rows="+document.querySelectorAll("[data-testid=result-row]").length
+### Result
+"/login rows=0"
+### Ran Playwright code
+```js
+await page.evaluate('() => location.pathname+" rows="+document.querySelectorAll("[data-testid=result-row]").length');
+```
+
+### 2026-12-16T08:15:04Z $ playwright-cli cookie-clear
+### Ran Playwright code
+```js
+await page.context().clearCookies();
+```
+
+### 2026-12-16T08:15:06Z $ playwright-cli goto http://127.0.0.1:3430/login
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/login');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/login
+- Page Title: InvoiceFlow
+### Snapshot r153
+- [Snapshot](.playwright-cli/page-2026-12-16T08-15-07-771Z.yml)
+
+### 2026-12-16T08:15:07Z $ playwright-cli fill [data-testid=login-username] staff1
+### Ran Playwright code
+```js
+await page.locator('[data-testid=login-username]').fill('staff1');
+```
+
+### 2026-12-16T08:15:09Z $ playwright-cli fill [data-testid=login-password] Hw-test-pass
+### Ran Playwright code
+```js
+await page.locator('[data-testid=login-password]').fill('Hw-test-pass');
+```
+
+### 2026-12-16T08:15:10Z $ playwright-cli click [data-testid=login-submit]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=login-submit]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: InvoiceFlow
+### Snapshot r154
+- [Snapshot](.playwright-cli/page-2026-12-16T08-15-12-397Z.yml)
+
+### 2026-12-16T08:15:13Z $ playwright-cli eval () => location.pathname
+### Result
+"/submit"
+### Ran Playwright code
+```js
+await page.evaluate('() => location.pathname');
+```
+
+### 2026-12-16T08:15:15Z $ playwright-cli goto http://127.0.0.1:3430/submit
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/submit');
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: InvoiceFlow
+### Snapshot r155
+- [Snapshot](.playwright-cli/page-2026-12-16T08-15-16-728Z.yml)
+
+### 2026-12-16T08:15:16Z $ playwright-cli click [data-testid=submit-files]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=submit-files]').click();
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+### Modal state
+- [File chooser]: can be handled by upload
+### Snapshot
+- [Snapshot](.playwright-cli/page-2026-12-16T08-15-17-994Z.yml)
+
+### 2026-12-16T08:15:18Z $ playwright-cli upload /workspace/clone-b/explore/f2/n1_v0_g1_m0.jpg
+### Ran Playwright code
+```js
+await fileChooser.setFiles(["/workspace/clone-b/explore/f2/n1_v0_g1_m0.jpg"])
+```
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: InvoiceFlow
+### Snapshot r156
+- [Snapshot](.playwright-cli/page-2026-12-16T08-15-19-662Z.yml)
+### Snapshot changes since r155
+```diff
+- - generic [active] [ref=f85e1]:
++ - generic [ref=f85e1]:
+    - main [ref=f85e12]:
+      - generic [ref=f85e13]:
+        - generic [ref=f85e16]:
+          - generic [ref=f85e17]:
+-           - button "ไฟล์ภาพใบแจ้งหนี้" [ref=f85e18]
++           - button "ไฟล์ภาพใบแจ้งหนี้" [active] [ref=f85e18]
+```
+
+### 2026-12-16T08:15:19Z $ playwright-cli tab-new http://127.0.0.1:3430/login
+### Result
+- 0: [InvoiceFlow](http://127.0.0.1:3430/submit)
+- 1: (current) [InvoiceFlow](http://127.0.0.1:3430/login)
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:3430/login');
+```
+### Open tabs
+- 0: [InvoiceFlow](http://127.0.0.1:3430/submit)
+- 1: (current) [InvoiceFlow](http://127.0.0.1:3430/login)
+### Page
+- Page URL: http://127.0.0.1:3430/login
+- Page Title: InvoiceFlow
+### Snapshot r157
+- [Snapshot](.playwright-cli/page-2026-12-16T08-15-21-021Z.yml)
+
+### 2026-12-16T08:15:21Z $ playwright-cli tab-select 1
+### Result
+- 0: [InvoiceFlow](http://127.0.0.1:3430/submit)
+- 1: (current) [InvoiceFlow](http://127.0.0.1:3430/login)
+
+### 2026-12-16T08:15:21Z $ playwright-cli fill [data-testid=login-username] reviewer1
+### Ran Playwright code
+```js
+await page.locator('[data-testid=login-username]').fill('reviewer1');
+```
+
+### 2026-12-16T08:15:22Z $ playwright-cli fill [data-testid=login-password] Hw-test-pass
+### Ran Playwright code
+```js
+await page.locator('[data-testid=login-password]').fill('Hw-test-pass');
+```
+
+### 2026-12-16T08:15:23Z $ playwright-cli click [data-testid=login-submit]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=login-submit]').click();
+```
+### Open tabs
+- 0: [InvoiceFlow](http://127.0.0.1:3430/submit)
+- 1: (current) [InvoiceFlow](http://127.0.0.1:3430/results)
+### Page
+- Page URL: http://127.0.0.1:3430/results
+- Page Title: InvoiceFlow
+### Snapshot r158
+- [Snapshot](.playwright-cli/page-2026-12-16T08-15-25-472Z.yml)
+
+### 2026-12-16T08:15:26Z $ playwright-cli tab-select 0
+### Result
+- 0: (current) [InvoiceFlow](http://127.0.0.1:3430/submit)
+- 1: [InvoiceFlow](http://127.0.0.1:3430/results)
+
+### 2026-12-16T08:15:27Z $ playwright-cli click [data-testid=submit-send]
+### Ran Playwright code
+```js
+await page.locator('[data-testid=submit-send]').click();
+```
+### Open tabs
+- 0: (current) [InvoiceFlow](http://127.0.0.1:3430/submit)
+- 1: [InvoiceFlow](http://127.0.0.1:3430/results)
+### Page
+- Page URL: http://127.0.0.1:3430/submit
+- Page Title: InvoiceFlow
+- Console: 1 errors, 0 warnings
+### Snapshot r159
+- [Snapshot](.playwright-cli/page-2026-12-16T08-15-29-286Z.yml)
+### Snapshot changes since r156
+```diff
+- - generic [ref=f85e1]:
++ - generic [active] [ref=f85e1]:
+    - main [ref=f85e12]:
+      - generic [ref=f85e13]:
+        - generic [ref=f85e16]:
+          - generic [ref=f85e17]:
+-           - button "ไฟล์ภาพใบแจ้งหนี้" [active] [ref=f85e18]
++           - button "ไฟล์ภาพใบแจ้งหนี้" [ref=f85e18]
+          ...
++         - alert [ref=f85e25]: "[G12] ไม่มีสิทธิ์"
+```
+### Events
+- New console entries: .playwright-cli/console-2026-12-16T08-15-16-560Z.log#L1
+
+### 2026-12-16T08:15:30Z $ playwright-cli eval () => [...document.querySelectorAll("[data-testid=submit-error],[data-testid=submit-success]")].map(e=>e.innerText).join(" | ")+" header="+document.querySelector("header")?.innerText.replace(/\n/g," ")
+### Result
+"[G12] ไม่มีสิทธิ์ header=InvoiceFlow ส่งงาน ผล staff1 · ผู้ส่งงาน · U1 ออกจากระบบ"
+### Ran Playwright code
+```js
+await page.evaluate('() => [...document.querySelectorAll("[data-testid=submit-error],[data-testid=submit-success]")].map(e=>e.innerText).join(" | ")+" header="+document.querySelector("header")?.innerText.replace(/\\n/g," ")');
+```
+
+### 2026-12-16T08:15:32Z $ playwright-cli requests
+### Result
+767. [POST] http://127.0.0.1:3430/api/batches => [403] Forbidden
+Note: 8 static requests not shown, run with --static option to see them.
+
+### 2026-12-16T08:15:33Z $ playwright-cli screenshot --filename=/workspace/clone-b/explore/CH-4/04-stale-tab-submit-as-reviewer.png
+### Result
+- [Screenshot of viewport](CH-4/04-stale-tab-submit-as-reviewer.png)
+### Ran Playwright code
+```js
+// Screenshot viewport and save it as CH-4/04-stale-tab-submit-as-reviewer.png
+await page.screenshot({
+  path: 'CH-4/04-stale-tab-submit-as-reviewer.png',
+  scale: 'css',
+  type: 'png'
+});
+```
+
+### 2026-12-16T08:15:34Z $ playwright-cli tab-close 1
+### Result
+- 0: (current) [InvoiceFlow](http://127.0.0.1:3430/submit)
+
