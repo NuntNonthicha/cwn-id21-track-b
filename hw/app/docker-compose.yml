@@ -31,6 +31,7 @@ services:
       MOCK_DELAY_MS: ${MOCK_DELAY_MS:-200}
       STUDENT_TAG: ${STUDENT_TAG:-hw-21b-2ogiw8}
       GIT_COMMIT: ${GIT_COMMIT:-}
+      VAST_INSTANCE_ID: ${VAST_INSTANCE_ID:-}   # GPU mode: shown in build-stamp
     volumes:
       - ../../.git:/repo-git:ro
     ports:

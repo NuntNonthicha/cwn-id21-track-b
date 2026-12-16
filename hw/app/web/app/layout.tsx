@@ -20,6 +20,6 @@ function gitCommit(dir = process.env.GIT_DIR_IN_CONTAINER ?? '/repo-git'): strin
 }
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
-  const stamp = [process.env.STUDENT_TAG ?? 'hw-21b-2ogiw8', process.env.AI_MODE ?? 'mock', gitCommit(), new Date().toISOString()].join(' · ');
+  const stamp = [process.env.STUDENT_TAG ?? 'hw-21b-2ogiw8', process.env.AI_MODE ?? 'mock', gitCommit(), process.env.VAST_INSTANCE_ID, new Date().toISOString()].filter(Boolean).join(' · ');  // Vast instance id only in GPU mode
   return <html lang="th"><body>{children}<footer data-testid="build-stamp">{stamp}</footer></body></html>;
 }
