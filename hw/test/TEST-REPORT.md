@@ -16,6 +16,8 @@
 | เครื่องมือ | Node v22.23.5 · `@playwright/test` 1.66.0 · Chromium headless shell · ffmpeg 6.1.1 · Docker Compose v5.8.0 · `workers: 1` เรียงทีละข้อ · ทุกข้อเริ่มด้วย `RESET` |
 | TC-SEC-1 ④ ⑤ | รอบแรกตรวจกับ clone ที่ `f92f9d9` · รอบหลังแก้ตรวจกับ clone ที่ `2e677cc` |
 
+ผลดิบของ Playwright (JSON reporter ทุกข้อ ทุกขั้น) ของรอบใช้ตัดสิน: [`evidence/playwright/final1.json`](evidence/playwright/final1.json) · [`final2.json`](evidence/playwright/final2.json) (expected 55 · unexpected 0 · skipped 2 · flaky 0 ทั้งสองรอบ)
+
 คำสั่งที่ใช้ (จากโฟลเดอร์ `hw/test/e2e`):
 
 ```bash

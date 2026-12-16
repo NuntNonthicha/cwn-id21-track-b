@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """90-second c3 failover run; stop GPU 1 at t=30 and restore after t=90."""
 from __future__ import annotations
-import argparse, datetime as dt, gzip, json, os, subprocess, sys, threading, time
-from concurrent.futures import ThreadPoolExecutor,as_completed
+import argparse, datetime as dt, gzip, json, os, subprocess, sys, time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent)); import loadgen
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"train")); import common as C
@@ -44,8 +44,11 @@ def main():
         for r in rows:
             r.pop("_ttft",None); r.pop("_speed",None); f.write(json.dumps(r,ensure_ascii=False)+"\n")
     base=loadgen.parse_iso(t0); bins={"0_30":[],"30_40":[],"40_90":[]}
+    stop=loadgen.parse_iso(stop_info.get("stop_utc"))  # README: started before 30 s but not finished at the stop -> [30, 40)
     for r in rows:
-        age=loadgen.parse_iso(r["t_start"])-base; key="0_30" if age<30 else "30_40" if age<40 else "40_90"
+        age=loadgen.parse_iso(r["t_start"])-base
+        if age<30 and stop is not None and (not r.get("t_end") or loadgen.parse_iso(r["t_end"])>stop): age=30
+        key="0_30" if age<30 else "30_40" if age<40 else "40_90"
         bins[key].append(r)
     counts={"errors_0_30":sum(bool(x["error"]) for x in bins["0_30"]),"errors_30_40":sum(bool(x["error"]) for x in bins["30_40"]),"errors_40_90":sum(bool(x["error"]) for x in bins["40_90"]),"stream_broken_0_30":sum(x["stream_broken"] for x in bins["0_30"]),"stream_broken_30_40":sum(x["stream_broken"] for x in bins["30_40"]),"stream_broken_40_90":sum(x["stream_broken"] for x in bins["40_90"])}
     error_log=Path(a.error_log).expanduser() if a.error_log else Path(os.environ.get("NGINX_ERROR_LOG",str(Path.home()/"hw"/"results"/"serving"/"nginx_error.log"))).expanduser(); matching=[]
@@ -65,6 +68,9 @@ def main():
         except Exception: timestamp_ok=False
     timeline={"tag":C.TAG,"t0_utc":t0,"stop_utc":stop_info.get("stop_utc"),"scheduled_stop_utc":stop_info.get("scheduled_utc"),"restart_utc":loadgen.iso(time.time()),"stopped_upstreams":["127.0.0.1:8002"],"n_users":a.n_users,"requests_0_30":len(bins["0_30"]),"requests_30_40":len(bins["30_40"]),"requests_40_90":len(bins["40_90"]),**counts,"requests":len(rows),"nginx_error_log_matches":matching[-10:],"error_log_time_within_1s":timestamp_ok,"pass":counts["errors_40_90"]==0 and timestamp_ok}
     (out/"failover_timeline.json").write_text(json.dumps(timeline,indent=2)+"\n")
+    sp=out/"summary.json"; summary=json.loads(sp.read_text()) if sp.exists() else {"tag":C.TAG}
+    summary["failover"]={"n_users":a.n_users,**counts,"pass":counts["errors_40_90"]==0}  # README: pass = no error in [40, 90)
+    sp.write_text(json.dumps(summary,indent=2)+"\n",encoding="utf-8")
     if raw_path.exists() and raw_path.stat().st_size>50*1024*1024:
         with raw_path.open("rb") as src,gzip.open(str(raw_path)+".gz","wb",compresslevel=6) as gz: gz.writelines(src)
         raw_path.unlink()

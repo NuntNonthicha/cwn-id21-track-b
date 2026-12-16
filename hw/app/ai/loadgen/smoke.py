@@ -10,7 +10,6 @@ class Handler(http.server.BaseHTTPRequestHandler):
     def do_POST(self):
         self.rfile.read(int(self.headers.get("Content-Length","0"))); self.send_response(200); self.send_header("Content-Type","text/event-stream" if getattr(self,"stream",False) else "application/json")
         self.send_header("X-Request-Id",hashlib.md5(os.urandom(16)).hexdigest()); self.send_header("X-Upstream","127.0.0.1:8001")
-        body=getattr(self,"_body",None)
         # Re-read already consumed request is unnecessary; the request body is inspected before responding below.
         self.end_headers()
         # Use a single token spanning the JSON for deterministic gross-field confidence extraction.
@@ -62,6 +61,8 @@ def main():
             raw_lines=(results/"serving"/"loadgen_raw.jsonl").read_text().splitlines()
             if not raw_lines or not (results/"serving"/"summary.json").is_file(): raise SystemExit("loadgen smoke produced no persisted requests/summary")
             if not any(json.loads(line)["status"]==200 and json.loads(line)["t_first"] for line in raw_lines): raise SystemExit("loadgen smoke did not receive a streamed text response")
+            lv=json.loads((results/"serving"/"summary.json").read_text())["c1"]["levels"][0]
+            if not lv["requests"] or lv["error_rate_pct"]!=0 or lv["ttft_p95_ms"] is None: raise SystemExit(f"loadgen summary did not count the measured requests: {lv}")
             print(r.stdout.strip()); print("hidden_eval and loadgen smoke: PASS")
         finally: server.shutdown(); server.server_close(); thread.join(timeout=2)
 if __name__=="__main__": main()

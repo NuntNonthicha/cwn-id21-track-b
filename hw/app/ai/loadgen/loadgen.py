@@ -54,15 +54,15 @@ def one_request(args, item_id, path, config,n,run,user,level_start,client_start)
     ttft=(first-start)*1000 if first is not None else None
     speed=(ntok-1)/max(end-first,0.001) if first is not None and end is not None and ntok>=2 else None
     return {"tag":C.TAG,"request_id":rid,"x_upstream":ups,"status":status,"error":error,"config":config,"n":n,"run":run,"user":user,"item_id":item_id,"level_start":level_start,"t_start":iso(start),"t_first":tfirst,"t_end":tend,"completion_tokens":ntok,"stream_broken":broken,"_ttft":ttft,"_speed":speed}
-def summarize(config,levels,raw,slo):
+def summarize(config,levels,raw,slo,warmup=10.0,duration=60.0):
     successful=[]; alllevels=[]; capacity=0
     for n,run,level_start in levels:
-        start=parse_iso(level_start); window=[r for r in raw if r["config"]==config and r["n"]==n and r["run"]==run and start+10<=parse_iso(r["t_start"])<start+70]
+        start=parse_iso(level_start); window=[r for r in raw if r["config"]==config and r["n"]==n and r["run"]==run and start+warmup<=parse_iso(r["t_start"])<start+warmup+duration]
         good=[r for r in window if r["error"] is None and not r["stream_broken"] and r["completion_tokens"]>=2 and r["_ttft"] is not None and r["_speed"] is not None]
         errors=len(window)-len(good); er=errors/len(window)*100 if window else 100.0
         p95=nearest([r["_ttft"] for r in good],.95); p5=nearest([r["_speed"] for r in good],.05)
         passed=bool(window and p95 is not None and p95<=slo["ttft_ms"] and p5 is not None and p5>=slo["speed_tps"] and er<1)
-        alllevels.append({"n":n,"run":run,"requests":len(window),"error_rate_pct":er,"throughput_rps":len(good)/60,"ttft_p95_ms":p95,"speed_p5_tps":p5,"tokens_per_s":sum(r["completion_tokens"] for r in good)/60,"pass":passed})
+        alllevels.append({"n":n,"run":run,"requests":len(window),"error_rate_pct":er,"throughput_rps":len(good)/duration,"ttft_p95_ms":p95,"speed_p5_tps":p5,"tokens_per_s":sum(r["completion_tokens"] for r in good)/duration,"pass":passed})
         if passed and run==1: capacity=max(capacity,n)
         successful.extend(good)
     return {"capacity":capacity,"levels":alllevels}
@@ -109,10 +109,10 @@ def main():
                 executor.shutdown(wait=True,cancel_futures=True)
                 loop.close()
             with raw_path.open("a",encoding="utf-8") as f:
-                for r in rows:
-                    r.pop("_ttft",None); r.pop("_speed",None); f.write(json.dumps(r,ensure_ascii=False)+"\n")
+                for r in rows:  # copy without _ttft/_speed: summarize() below still needs them on rows
+                    f.write(json.dumps({k:v for k,v in r.items() if not k.startswith("_")},ensure_ascii=False)+"\n")
             all_raw.extend(rows); all_levels.append((config,n,run,level_start))
-            stat=summarize(config,[(n,run,level_start)],[r for r in rows],{"ttft_ms":a.slo_ttft_ms,"speed_tps":a.slo_speed_tps})["levels"][0]
+            stat=summarize(config,[(n,run,level_start)],[r for r in rows],{"ttft_ms":a.slo_ttft_ms,"speed_tps":a.slo_speed_tps},a.warmup,a.duration)["levels"][0]
             failures=failures+1 if not stat["pass"] else 0
             print(f"  requests={stat['requests']} errors={stat['error_rate_pct']:.2f}% p95ttft={stat['ttft_p95_ms']} p5speed={stat['speed_p5_tps']} pass={stat['pass']}",flush=True)
             if failures>=2: print(f"stopping {config}: two consecutive SLO failures",flush=True); break
@@ -131,7 +131,7 @@ def main():
     for config in configs:
         unique={(x["config"],int(x["n"]),int(x["run"]),x["level_start"]) for x in persisted if x.get("config")==config}
         level_meta=sorted([(n,r,t) for _,n,r,t in unique],key=lambda x:(x[0],x[1],x[2]))
-        summary[config]=summarize(config,level_meta,persisted,{"ttft_ms":a.slo_ttft_ms,"speed_tps":a.slo_speed_tps})
+        summary[config]=summarize(config,level_meta,persisted,{"ttft_ms":a.slo_ttft_ms,"speed_tps":a.slo_speed_tps},a.warmup,a.duration)
     summary_path.write_text(json.dumps(summary,indent=2)+"\n",encoding="utf-8"); print(f"wrote {raw_path} and {summary_path}")
     if raw_path.exists() and raw_path.stat().st_size>50*1024*1024:
         with raw_path.open("rb") as src,gzip.open(str(raw_path)+".gz","wb",compresslevel=6) as gz: gz.writelines(src)

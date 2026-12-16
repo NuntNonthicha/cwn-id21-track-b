@@ -1,0 +1,2645 @@
+{
+  "config": {
+    "argv": [
+      "/usr/bin/node",
+      "/workspace/plans/invoiceflow/test-e2e/node_modules/.bin/playwright",
+      "test"
+    ],
+    "configFile": "/workspace/plans/invoiceflow/test-e2e/playwright.config.ts",
+    "rootDir": "/workspace/plans/invoiceflow/test-e2e/specs",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/workspace/plans/invoiceflow/test-e2e/final1/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/workspace/plans/invoiceflow/test-e2e/specs",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 240000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/workspace/plans/invoiceflow/test-e2e/final1/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/workspace/plans/invoiceflow/test-e2e/specs",
+        "snapshotDir": "/workspace/plans/invoiceflow/test-e2e/specs",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 240000,
+        "use": {
+          "baseURL": "http://127.0.0.1:3430",
+          "viewport": {
+            "width": 960,
+            "height": 600
+          },
+          "video": {
+            "mode": "on",
+            "size": {
+              "width": 960,
+              "height": 600
+            }
+          },
+          "trace": "off",
+          "screenshot": "off"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "final1/results.json"
+        }
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "final1/playwright-report",
+          "open": "never"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "01-sys-auth.spec.ts",
+      "file": "01-sys-auth.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-SYS-1 Health และ Test API ต้องมีคีย์",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2443,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:29:50.551Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/test-e2e/final1/test-results/01-sys-auth-TC-SYS-1-Health-และ-Test-API-ต้องมีคีย์/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dd443a64964b9edbbc9b-9fbd09f4c860e6cda19b",
+          "file": "01-sys-auth.spec.ts",
+          "line": 5,
+          "column": 1
+        },
+        {
+          "title": "TC-AUTH-1 ล็อกอินครบ 4 บัญชี และ build-stamp ทุกหน้า",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6315,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:29:53.206Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/test-e2e/final1/test-results/01-sys-auth-TC-AUTH-1-ล็อก-dc01d-ญชี-และ-build-stamp-ทุกหน้า/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dd443a64964b9edbbc9b-323edf52c1eef4e81c43",
+          "file": "01-sys-auth.spec.ts",
+          "line": 20,
+          "column": 1
+        },
+        {
+          "title": "TC-AUTH-2 รหัสผิดเข้าไม่ได้ · ไม่มี session ถูกพากลับ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1678,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:29:59.530Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/test-e2e/final1/test-results/01-sys-auth-TC-AUTH-2-รหัส-11ca4-้-·-ไม่มี-session-ถูกพากลับ/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dd443a64964b9edbbc9b-ef0f7226131c4a606dcb",
+          "file": "01-sys-auth.spec.ts",
+          "line": 53,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "02-rules.spec.ts",
+      "file": "02-rules.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-R1-1 n10000_v700_g10700_m0.jpg → OK (M 0 · D 0)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6551,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:30:01.250Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/test-e2e/final1/test-results/02-rules-TC-R1-1-n10000-v700-g10700-m0-jpg-→-OK-M-0-·-D-0-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-150688021744ddd8e088",
+          "file": "02-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R1-2 n10000_v700_g10701_m0.jpg → OK (M 0 · D 1)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5005,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:30:07.807Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/test-e2e/final1/test-results/02-rules-TC-R1-2-n10000-v700-g10701-m0-jpg-→-OK-M-0-·-D-1-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-6b6269e4ebf9332b55e7",
+          "file": "02-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R1-3 n10000_v700_g10702_m0.jpg → ALERT (M 0 · D 2)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3359,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:30:12.822Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/test-e2e/final1/test-results/02-rules-TC-R1-3-n10000-v7-1f03b-2-m0-jpg-→-ALERT-M-0-·-D-2-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-487039acc78e501fd0f1",
+          "file": "02-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R1-4 n10000_v700_g10698_m0.jpg → ALERT (M 0 · D 2)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3627,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:30:16.188Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/test-e2e/final1/test-results/02-rules-TC-R1-4-n10000-v7-f5e6c-8-m0-jpg-→-ALERT-M-0-·-D-2-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-b868c738f69ee6f98e50",
+          "file": "02-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R2-1 n934579_v65420_g999999_m0.jpg → OK (M 0 · D 0)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3169,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:30:19.822Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/test-e2e/final1/test-results/02-rules-TC-R2-1-n934579-v-b9844-9999-m0-jpg-→-OK-M-0-·-D-0-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-68ec6799fedc9dd622b3",
+          "file": "02-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R2-2 n934579_v65421_g1000000_m0.jpg → WARN (M 0 · D 0)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4549,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:30:22.998Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/test-e2e/final1/test-results/02-rules-TC-R2-2-n934579-v-b621c-00-m0-jpg-→-WARN-M-0-·-D-0-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-4687c9363172f6871473",
+          "file": "02-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R2-3 n934579_v65422_g1000001_m0.jpg → WARN (M 0 · D 0)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5256,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:30:27.555Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/test-e2e/final1/test-results/02-rules-TC-R2-3-n934579-v-722f1-01-m0-jpg-→-WARN-M-0-·-D-0-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-469fa98e17f3ff559844",
+          "file": "02-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R3-1 n10000_v700_g10700_m0.jpg → OK (M 0 · D 0)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4292,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:30:32.815Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/test-e2e/final1/test-results/02-rules-TC-R3-1-n10000-v700-g10700-m0-jpg-→-OK-M-0-·-D-0-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-8ec52c37fab2a1fc4d25",
+          "file": "02-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R3-2 n10000_v700_g10700_m1.jpg → WARN (M 1 · D 0)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4496,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:30:37.116Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/test-e2e/final1/test-results/02-rules-TC-R3-2-n10000-v700-g10700-m1-jpg-→-WARN-M-1-·-D-0-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-caad833fb4ca9ae0b57b",
+          "file": "02-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R3-3 n10000_v700_g10700_m2.jpg → ALERT (M 2 · D 0)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4621,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:30:41.614Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/test-e2e/final1/test-results/02-rules-TC-R3-3-n10000-v7-8dd8b-0-m2-jpg-→-ALERT-M-2-·-D-0-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-3f15cb4e7fd00cb347c6",
+          "file": "02-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R4-1 n0_v0_g0_m0.jpg → INVALID (M 0 · D —)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4760,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:30:46.239Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/test-e2e/final1/test-results/02-rules-TC-R4-1-n0-v0-g0-m0-jpg-→-INVALID-M-0-·-D-—-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-e85cd0170af8ce819791",
+          "file": "02-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R4-2 n1_v0_g1_m0.jpg → OK (M 0 · D 0)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3988,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:30:51.006Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/test-e2e/final1/test-results/02-rules-TC-R4-2-n1-v0-g1-m0-jpg-→-OK-M-0-·-D-0-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-238bbcc99d615960b0f5",
+          "file": "02-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R4-3 n2_v0_g2_m0.jpg → OK (M 0 · D 0)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4686,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:30:55.003Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/test-e2e/final1/test-results/02-rules-TC-R4-3-n2-v0-g2-m0-jpg-→-OK-M-0-·-D-0-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-cd7d44abaeeb9c53e550",
+          "file": "02-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-PRI-1 n934579_v65421_g1000000_m2.jpg → ALERT (M 2 · D 0)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4262,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:30:59.697Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/test-e2e/final1/test-results/02-rules-TC-PRI-1-n934579--956b6-0-m2-jpg-→-ALERT-M-2-·-D-0-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-8ae3eb565bec8143d77a",
+          "file": "02-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-PRI-2 n10000_v700_g0_m2.jpg → INVALID (M 2 · D —)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5648,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:31:03.967Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/test-e2e/final1/test-results/02-rules-TC-PRI-2-n10000-v700-g0-m2-jpg-→-INVALID-M-2-·-D-—-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-ee02c5ff1dec56994a0b",
+          "file": "02-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-MOCK-1 scan.jpg → OK (M 0 · D 0)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4069,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:31:09.633Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/test-e2e/final1/test-results/02-rules-TC-MOCK-1-scan-jpg-→-OK-M-0-·-D-0-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-b4333b0eb786bbac3eee",
+          "file": "02-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-MOCK-2 n10000_v700_g10702_m0_a.jpg → ALERT (M 0 · D 2)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4441,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:31:13.712Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/test-e2e/final1/test-results/02-rules-TC-MOCK-2-n10000--f7e4b-m0-a-jpg-→-ALERT-M-0-·-D-2-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-23d4a1ba5f1107b97657",
+          "file": "02-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-READ-1 ช่องที่อ่านได้ 7 ช่อง · conf_pct · header ถูกเก็บ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4436,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:31:18.159Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/test-e2e/final1/test-results/02-rules-TC-READ-1-ช่องที่-23ee4-·-conf-pct-·-header-ถูกเก็บ/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ea6b1c82295783a96f88-f2b8f3cf74813efadd20",
+          "file": "02-rules.spec.ts",
+          "line": 58,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "03-batch.spec.ts",
+      "file": "03-batch.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-G1-1 ชุด 30 รายการรับ และเสร็จใน 60 วินาที",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [
+                {
+                  "type": "measured",
+                  "description": "30 items final in 3.5 s"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6067,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:31:22.621Z",
+                  "annotations": [
+                    {
+                      "type": "measured",
+                      "description": "30 items final in 3.5 s"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/test-e2e/final1/test-results/03-batch-TC-G1-1-ชุด-30-รายการรับ-และเสร็จใน-60-วินาที/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4fdad4abdc5211f09848-7cb5161a0eb82c688af9",
+          "file": "03-batch.spec.ts",
+          "line": 6,
+          "column": 1
+        },
+        {
+          "title": "TC-G1-2 ชุด 31 รายการปฏิเสธทั้งชุด",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2314,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:31:28.696Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/test-e2e/final1/test-results/03-batch-TC-G1-2-ชุด-31-รายการปฏิเสธทั้งชุด/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4fdad4abdc5211f09848-27019f2b598db81f78bb",
+          "file": "03-batch.spec.ts",
+          "line": 21,
+          "column": 1
+        },
+        {
+          "title": "TC-G1-3 ชุด 0 รายการปฏิเสธ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2547,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:31:31.018Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/test-e2e/final1/test-results/03-batch-TC-G1-3-ชุด-0-รายการปฏิเสธ/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4fdad4abdc5211f09848-37b68bb7b23ab568599d",
+          "file": "03-batch.spec.ts",
+          "line": 29,
+          "column": 1
+        },
+        {
+          "title": "TC-G2-1 ไฟล์ 5,242,879 และ 5,242,880 ไบต์รับ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2802,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:31:33.573Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/test-e2e/final1/test-results/03-batch-TC-G2-1-ไฟล์-5-242-879-และ-5-242-880-ไบต์รับ/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4fdad4abdc5211f09848-cc450fd393d291678f7d",
+          "file": "03-batch.spec.ts",
+          "line": 41,
+          "column": 1
+        },
+        {
+          "title": "TC-G2-2 ไฟล์ 5,242,881 ไบต์ (เกิน 1 ไบต์) ปฏิเสธทั้งชุด",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1896,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:31:36.380Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/test-e2e/final1/test-results/03-batch-TC-G2-2-ไฟล์-5-24-51e61-์-เกิน-1-ไบต์-ปฏิเสธทั้งชุด/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4fdad4abdc5211f09848-85b7d8fad5af60deb897",
+          "file": "03-batch.spec.ts",
+          "line": 54,
+          "column": 1
+        },
+        {
+          "title": "TC-G2-3 ตรวจ magic bytes ไม่ดูแค่นามสกุล",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2335,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:31:38.283Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/test-e2e/final1/test-results/03-batch-TC-G2-3-ตรวจ-magic-bytes-ไม่ดูแค่นามสกุล/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4fdad4abdc5211f09848-9c38c0158b60da0742b4",
+          "file": "03-batch.spec.ts",
+          "line": 62,
+          "column": 1
+        },
+        {
+          "title": "TC-G3-1 ด่วน 4 และ 5 รายการรับ · data-urgent ถูก",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2739,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:31:40.629Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/test-e2e/final1/test-results/03-batch-TC-G3-1-ด่วน-4-และ-5-รายการรับ-·-data-urgent-ถูก/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4fdad4abdc5211f09848-cdd72e46510ff36c960f",
+          "file": "03-batch.spec.ts",
+          "line": 72,
+          "column": 1
+        },
+        {
+          "title": "TC-G3-2 ด่วน 6 รายการปฏิเสธทั้งชุด",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2608,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:31:43.375Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/test-e2e/final1/test-results/03-batch-TC-G3-2-ด่วน-6-รายการปฏิเสธทั้งชุด/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4fdad4abdc5211f09848-94fdad3fb7472a3f9c4c",
+          "file": "03-batch.spec.ts",
+          "line": 85,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "04-g4.spec.ts",
+      "file": "04-g4.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-G4-1 ปกติ 10 + ด่วน 5 + 5 (แบบ V9)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5111,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:31:46.001Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/test-e2e/final1/test-results/04-g4-TC-G4-1-ปกติ-10-ด่วน-5-5-แบบ-V9-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "84b5c99dcc3b90135fb1-c627e7919b463f5b914f",
+          "file": "04-g4.spec.ts",
+          "line": 17,
+          "column": 1
+        },
+        {
+          "title": "TC-G4-2 ด่วนติดกัน 3 → ถัดไปด่วนได้ · ติดกัน 4 → ถัดไปต้องปกติ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3505,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:31:51.121Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/test-e2e/final1/test-results/04-g4-TC-G4-2-ด่วนติดกัน-3-ba675--·-ติดกัน-4-→-ถัดไปต้องปกติ/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "84b5c99dcc3b90135fb1-d69fbd178106b5be6873",
+          "file": "04-g4.spec.ts",
+          "line": 35,
+          "column": 1
+        },
+        {
+          "title": "TC-G4-3 ไม่มีปกติรอ → ด่วนติดกันได้ไม่จำกัด · FIFO · seq เริ่ม 1",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4503,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:31:54.637Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/test-e2e/final1/test-results/04-g4-TC-G4-3-ไม่มีปกติรอ--33afb-่จำกัด-·-FIFO-·-seq-เริ่ม-1/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "84b5c99dcc3b90135fb1-a5eb9c221c2611a6a6ac",
+          "file": "04-g4.spec.ts",
+          "line": 49,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "05-g5.spec.ts",
+      "file": "05-g5.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-G5-1 ล้มเหลว 3 ครั้ง → ERROR ไม่มีครั้งที่ 4",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [
+                {
+                  "type": "nginx",
+                  "description": "4914537bbc54221c2bb0251c57148f8d|1797406321.461|172.19.0.3:8000|0.204|0.204|500|POST|/v1/chat/completions|hw-21b-2ogiw8\n0de0ad438d971666c699bf0b21e5e031|1797406321.687|172.19.0.4:8000|0.202|0.202|500|POST|/v1/chat/completions|hw-21b-2ogiw8\nc52af61e183f3678eb147bb403fd4c44|1797406321.910|172.19.0.3:8000|0.206|0.205|500|POST|/v1/chat/completions|hw-21b-2ogiw8"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9350,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:31:59.162Z",
+                  "annotations": [
+                    {
+                      "type": "nginx",
+                      "description": "4914537bbc54221c2bb0251c57148f8d|1797406321.461|172.19.0.3:8000|0.204|0.204|500|POST|/v1/chat/completions|hw-21b-2ogiw8\n0de0ad438d971666c699bf0b21e5e031|1797406321.687|172.19.0.4:8000|0.202|0.202|500|POST|/v1/chat/completions|hw-21b-2ogiw8\nc52af61e183f3678eb147bb403fd4c44|1797406321.910|172.19.0.3:8000|0.206|0.205|500|POST|/v1/chat/completions|hw-21b-2ogiw8"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/test-e2e/final1/test-results/05-g5-TC-G5-1-ล้มเหลว-3-ครั้ง-→-ERROR-ไม่มีครั้งที่-4/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4668a9b01bd8fe868d18-e3b281df55246506488a",
+          "file": "05-g5.spec.ts",
+          "line": 8,
+          "column": 1
+        },
+        {
+          "title": "TC-G5-2 ชุดผสม: ล้มเหลว 2 แล้วสำเร็จ · poison · รายการอื่นครบ (แบบ V10)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3022,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:32:08.518Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/test-e2e/final1/test-results/05-g5-TC-G5-2-ชุดผสม-ล้มเห-6ecd0-on-·-รายการอื่นครบ-แบบ-V10-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4668a9b01bd8fe868d18-8d9fa164ccee9add5843",
+          "file": "05-g5.spec.ts",
+          "line": 28,
+          "column": 1
+        },
+        {
+          "title": "TC-G5-3 ระดับ unit: timeout 59/60/61 วินาที และ JSON เสีย",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [
+                {
+                  "type": "measured",
+                  "description": "59s=OK/1 60s=OK/1 61s=OK/2 json=ERROR/3 nologprobs=ERROR/3"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 905,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:32:11.543Z",
+                  "annotations": [
+                    {
+                      "type": "measured",
+                      "description": "59s=OK/1 60s=OK/1 61s=OK/2 json=ERROR/3 nologprobs=ERROR/3"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4668a9b01bd8fe868d18-d00a20af45e05a1033f6",
+          "file": "05-g5.spec.ts",
+          "line": 50,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "06-g6.spec.ts",
+      "file": "06-g6.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-G6-1 P + n = 199 และ 200 รับ · P นับทั้ง U1 และ U2",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8610,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:32:12.466Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/test-e2e/final1/test-results/06-g6-TC-G6-1-P-n-199-และ-200-รับ-·-P-นับทั้ง-U1-และ-U2/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "92d4846e5d2a526e055e-0b2399ce78afdbb62bb4",
+          "file": "06-g6.spec.ts",
+          "line": 12,
+          "column": 1
+        },
+        {
+          "title": "TC-G6-2 P + n = 201 · 208 · 209 → 429 + Retry-After",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7871,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:32:21.085Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/test-e2e/final1/test-results/06-g6-TC-G6-2-P-n-201-·-208-·-209-→-429-Retry-After/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "92d4846e5d2a526e055e-7b955f818831289ab921",
+          "file": "06-g6.spec.ts",
+          "line": 19,
+          "column": 1
+        },
+        {
+          "title": "TC-G6-3 ชุดด่วนไม่ถูกนับและไม่ถูกปฏิเสธที่ P = 200",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 23708,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:32:28.962Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/test-e2e/final1/test-results/06-g6-TC-G6-3-ชุดด่วนไม่ถูกนับและไม่ถูกปฏิเสธที่-P-200/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "92d4846e5d2a526e055e-dfa55264ce4e37419f93",
+          "file": "06-g6.spec.ts",
+          "line": 33,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "07-g8.spec.ts",
+      "file": "07-g8.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-G8-1 เหตุผล 9 ตัวอักษรปฏิเสธ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5588,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:32:52.684Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/test-e2e/final1/test-results/07-g8-TC-G8-1-เหตุผล-9-ตัวอักษรปฏิเสธ/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "607197f3d574eba2d92b-ed924dd5ea468aba847c",
+          "file": "07-g8.spec.ts",
+          "line": 32,
+          "column": 1
+        },
+        {
+          "title": "TC-G8-2 เหตุผล 10 · 11 ตัวอักษร และนับเป็น code point",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6930,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:32:58.279Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/test-e2e/final1/test-results/07-g8-TC-G8-2-เหตุผล-10-·-11-ตัวอักษร-และนับเป็น-code-point/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "607197f3d574eba2d92b-505385f5db53f53f9044",
+          "file": "07-g8.spec.ts",
+          "line": 41,
+          "column": 1
+        },
+        {
+          "title": "TC-G8-3 ผู้ไม่ใช่ผู้ตรวจทานแก้ผลไม่ได้",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7855,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:33:05.217Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/test-e2e/final1/test-results/07-g8-TC-G8-3-ผู้ไม่ใช่ผู้ตรวจทานแก้ผลไม่ได้/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "607197f3d574eba2d92b-026695fc4c0d7c023297",
+          "file": "07-g8.spec.ts",
+          "line": 52,
+          "column": 1
+        },
+        {
+          "title": "TC-G8-4 แก้ซ้ำ 2 ครั้ง สถานะเดิมยังอยู่ · ผลที่ระบบอ่านไม่ถูกเขียนทับ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [
+                {
+                  "type": "psql",
+                  "description": "2|a017abef7deb42c3d616b09e85ebf25e|172.19.0.4:8000"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6215,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": ""
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:33:13.087Z",
+                  "annotations": [
+                    {
+                      "type": "psql",
+                      "description": "2|a017abef7deb42c3d616b09e85ebf25e|172.19.0.4:8000"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/test-e2e/final1/test-results/07-g8-TC-G8-4-แก้ซ้ำ-2-ครั-34112-ผลที่ระบบอ่านไม่ถูกเขียนทับ/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "607197f3d574eba2d92b-2b163be7194502afbd00",
+          "file": "07-g8.spec.ts",
+          "line": 71,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "08-report.spec.ts",
+      "file": "08-report.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-G9-1 NA → 100.0 → 50.0 · ไม่นับ INVALID ERROR · เปิดเป็นวันนี้",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10593,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:33:19.371Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/test-e2e/final1/test-results/08-report-TC-G9-1-NA-→-100-baa85-ALID-ERROR-·-เปิดเป็นวันนี้/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "800be8890e48b8d66442-8bd7d7bb84ed69678f8c",
+          "file": "08-report.spec.ts",
+          "line": 25,
+          "column": 1
+        },
+        {
+          "title": "TC-G9-2 ระดับ unit: ปัดครึ่งขึ้นที่ 79.94 · 79.95 · 79.96",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [
+                {
+                  "type": "measured",
+                  "description": "[\"79.9\",\"80.0\",\"80.0\",\"NA\"]"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:33:29.973Z",
+                  "annotations": [
+                    {
+                      "type": "measured",
+                      "description": "[\"79.9\",\"80.0\",\"80.0\",\"NA\"]"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "800be8890e48b8d66442-14a221a80e6776f7eb63",
+          "file": "08-report.spec.ts",
+          "line": 42,
+          "column": 1
+        },
+        {
+          "title": "TC-G10-1 79.9 (ต่ำกว่าเกณฑ์ 0.1) → แดง",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12408,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:33:29.981Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/test-e2e/final1/test-results/08-report-TC-G10-1-79-9-ต่ำกว่าเกณฑ์-0-1-→-แดง/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "800be8890e48b8d66442-c0cc9fd569a45401dd3b",
+          "file": "08-report.spec.ts",
+          "line": 56,
+          "column": 1
+        },
+        {
+          "title": "TC-G10-2 80.0 → ไม่แดง · แก้ผลแล้วเปลี่ยนเป็น 60.0 แดง",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4613,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:33:42.393Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/test-e2e/final1/test-results/08-report-TC-G10-2-80-0-→--2c8db-้ผลแล้วเปลี่ยนเป็น-60-0-แดง/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "800be8890e48b8d66442-96330e635a0ce3fd201c",
+          "file": "08-report.spec.ts",
+          "line": 61,
+          "column": 1
+        },
+        {
+          "title": "TC-G10-3 80.1 → ไม่แดง",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11591,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:33:47.011Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/test-e2e/final1/test-results/08-report-TC-G10-3-80-1-→-ไม่แดง/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "800be8890e48b8d66442-80dfd7adb60dff67adaa",
+          "file": "08-report.spec.ts",
+          "line": 74,
+          "column": 1
+        },
+        {
+          "title": "TC-G11-1 CSV คอลัมน์ตามลำดับ และตัวเลขตรง report-row",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [
+                {
+                  "type": "csv",
+                  "description": "date,unit,total,ok,warn,alert,invalid,error,ok_rate / 2026-12-16,U1,3,1,1,0,1,0,50.0 / 2026-12-16,U2,3,2,0,0,0,1,100.0"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5066,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:33:58.607Z",
+                  "annotations": [
+                    {
+                      "type": "csv",
+                      "description": "date,unit,total,ok,warn,alert,invalid,error,ok_rate / 2026-12-16,U1,3,1,1,0,1,0,50.0 / 2026-12-16,U2,3,2,0,0,0,1,100.0"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/test-e2e/final1/test-results/08-report-TC-G11-1-CSV-คอล-688c9-ดับ-และตัวเลขตรง-report-row/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "800be8890e48b8d66442-4ee20add430d1333c8cd",
+          "file": "08-report.spec.ts",
+          "line": 79,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "09-g12.spec.ts",
+      "file": "09-g12.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-G12-1 ผู้ส่งงานเห็นเฉพาะแผนกตน · ผู้ตรวจทานเห็นทุกแผนก",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5797,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:34:03.691Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/test-e2e/final1/test-results/09-g12-TC-G12-1-ผู้ส่งงานเ-3e18e-กตน-·-ผู้ตรวจทานเห็นทุกแผนก/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9d81330b355aa5ec7d57-8a6cc497e0f48717a626",
+          "file": "09-g12.spec.ts",
+          "line": 7,
+          "column": 1
+        },
+        {
+          "title": "TC-G12-2 ผู้ส่งงานเปิด /report และ /telemetry ไม่ได้",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2649,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:34:09.494Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/test-e2e/final1/test-results/09-g12-TC-G12-2-ผู้ส่งงานเปิด-report-และ-telemetry-ไม่ได้/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9d81330b355aa5ec7d57-0b9fc7238b376b2b5618",
+          "file": "09-g12.spec.ts",
+          "line": 27,
+          "column": 1
+        },
+        {
+          "title": "TC-G12-3 ผู้ดูแลระบบดู /telemetry อย่างเดียว · ผู้ตรวจทานส่งงานไม่ได้",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2981,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:34:12.150Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/test-e2e/final1/test-results/09-g12-TC-G12-3-ผู้ดูแลระบ-3b5d1-ยว-·-ผู้ตรวจทานส่งงานไม่ได้/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "9d81330b355aa5ec7d57-b851a9b4a444a1bbe5dd",
+          "file": "09-g12.spec.ts",
+          "line": 38,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "10-lb-fo.spec.ts",
+      "file": "10-lb-fo.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-LB-1 30 รายการกระจาย 2 upstream (แบบ V15)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [
+                {
+                  "type": "telemetry",
+                  "description": "[{\"upstream\":\"172.19.0.3:8000\",\"state\":\"up\",\"count\":14},{\"upstream\":\"172.19.0.4:8000\",\"state\":\"up\",\"count\":16}]"
+                },
+                {
+                  "type": "nginx upstream_addr",
+                  "description": "172.19.0.4:8000 · 172.19.0.3:8000"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4888,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:34:15.167Z",
+                  "annotations": [
+                    {
+                      "type": "telemetry",
+                      "description": "[{\"upstream\":\"172.19.0.3:8000\",\"state\":\"up\",\"count\":14},{\"upstream\":\"172.19.0.4:8000\",\"state\":\"up\",\"count\":16}]"
+                    },
+                    {
+                      "type": "nginx upstream_addr",
+                      "description": "172.19.0.4:8000 · 172.19.0.3:8000"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/test-e2e/final1/test-results/10-lb-fo-TC-LB-1-30-รายการกระจาย-2-upstream-แบบ-V15-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b82a9541586ccc31e7cf-f580e4d7046ed5a1f64c",
+          "file": "10-lb-fo.spec.ts",
+          "line": 15,
+          "column": 1
+        },
+        {
+          "title": "TC-FO-1 หยุด mock-ai-1 แล้วส่ง 20 ไม่มี ERROR (แบบ V16)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [
+                {
+                  "type": "rows",
+                  "description": "fo20.jpg:OK/1 fo19.jpg:OK/1 fo18.jpg:OK/1 fo17.jpg:OK/1 fo16.jpg:OK/1 fo15.jpg:OK/1 fo14.jpg:OK/1 fo13.jpg:OK/1 fo12.jpg:OK/1 fo11.jpg:OK/1 fo10.jpg:OK/1 fo09.jpg:OK/1 fo08.jpg:OK/1 fo07.jpg:OK/1 fo06.jpg:OK/1 fo05.jpg:OK/1 fo04.jpg:OK/1 fo03.jpg:OK/1 fo02.jpg:OK/1 fo01.jpg:OK/1"
+                },
+                {
+                  "type": "telemetry",
+                  "description": "[{\"upstream\":\"172.19.0.3:8000\",\"state\":\"down\",\"count\":0},{\"upstream\":\"172.19.0.4:8000\",\"state\":\"up\",\"count\":20}]"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 28066,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:34:20.060Z",
+                  "annotations": [
+                    {
+                      "type": "rows",
+                      "description": "fo20.jpg:OK/1 fo19.jpg:OK/1 fo18.jpg:OK/1 fo17.jpg:OK/1 fo16.jpg:OK/1 fo15.jpg:OK/1 fo14.jpg:OK/1 fo13.jpg:OK/1 fo12.jpg:OK/1 fo11.jpg:OK/1 fo10.jpg:OK/1 fo09.jpg:OK/1 fo08.jpg:OK/1 fo07.jpg:OK/1 fo06.jpg:OK/1 fo05.jpg:OK/1 fo04.jpg:OK/1 fo03.jpg:OK/1 fo02.jpg:OK/1 fo01.jpg:OK/1"
+                    },
+                    {
+                      "type": "telemetry",
+                      "description": "[{\"upstream\":\"172.19.0.3:8000\",\"state\":\"down\",\"count\":0},{\"upstream\":\"172.19.0.4:8000\",\"state\":\"up\",\"count\":20}]"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/test-e2e/final1/test-results/10-lb-fo-TC-FO-1-หยุด-mock-d119d-ส่ง-20-ไม่มี-ERROR-แบบ-V16-/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b82a9541586ccc31e7cf-0335c634682152e0c08d",
+          "file": "10-lb-fo.spec.ts",
+          "line": 37,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "11-misc.spec.ts",
+      "file": "11-misc.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-RES-1 /results 300 แถวในหน้าเดียว ใหม่อยู่บน",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 49281,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:34:48.156Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/test-e2e/final1/test-results/11-misc-TC-RES-1-results-300-แถวในหน้าเดียว-ใหม่อยู่บน/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e0f27472c6e98c1893b8-0af7c119fd8da8892d85",
+          "file": "11-misc.spec.ts",
+          "line": 9,
+          "column": 1
+        },
+        {
+          "title": "TC-BUG-1 BUG_MODE=1 ทำให้ไม่ผ่าน ≥ 3 กติกา · BUG_MODE=0 ผ่านครบ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "run in D5 (bug hunt): RUN_BUGHUNT=1",
+                  "location": {
+                    "file": "/workspace/plans/invoiceflow/test-e2e/specs/11-misc.spec.ts",
+                    "line": 39,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 432,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:35:37.439Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "run in D5 (bug hunt): RUN_BUGHUNT=1",
+                      "location": {
+                        "file": "/workspace/plans/invoiceflow/test-e2e/specs/11-misc.spec.ts",
+                        "line": 39,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/test-e2e/final1/test-results/11-misc-TC-BUG-1-BUG-MODE--c7e25--กติกา-·-BUG-MODE-0-ผ่านครบ/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "e0f27472c6e98c1893b8-0212117705381a965bef",
+          "file": "11-misc.spec.ts",
+          "line": 38,
+          "column": 1
+        },
+        {
+          "title": "TC-ML-1 ไฟล์ผลของไปป์ไลน์เทรนสอดคล้องกติกา",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "not run — waits for phases M/C (missing: train/split.json, train/model-card.json, train/train-config.json, serving/summary.json)",
+                  "location": {
+                    "file": "/workspace/plans/invoiceflow/test-e2e/specs/11-misc.spec.ts",
+                    "line": 97,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 2,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:35:37.876Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "not run — waits for phases M/C (missing: train/split.json, train/model-card.json, train/train-config.json, serving/summary.json)",
+                      "location": {
+                        "file": "/workspace/plans/invoiceflow/test-e2e/specs/11-misc.spec.ts",
+                        "line": 97,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "e0f27472c6e98c1893b8-a71f9e9baf6741d0c2ca",
+          "file": "11-misc.spec.ts",
+          "line": 92,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "12-sec.spec.ts",
+      "file": "12-sec.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-SEC-1 NGINX ตรวจ API key · เปิดออกเฉพาะ 8080 · ไม่มีความลับใน repo",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [
+                {
+                  "type": "published",
+                  "description": "{\"db\":[],\"mock-ai-0\":[],\"mock-ai-1\":[],\"nginx\":[\"0.0.0.0:8080->8080\",\":::8080->8080\"],\"web\":[\"127.0.0.1:3430->3000\"]}"
+                },
+                {
+                  "type": "key scan",
+                  "description": "140 tracked files · 0 hits "
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3340,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": ""
+                    },
+                    {
+                      "text": ""
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-12-16T07:35:37.892Z",
+                  "annotations": [
+                    {
+                      "type": "published",
+                      "description": "{\"db\":[],\"mock-ai-0\":[],\"mock-ai-1\":[],\"nginx\":[\"0.0.0.0:8080->8080\",\":::8080->8080\"],\"web\":[\"127.0.0.1:3430->3000\"]}"
+                    },
+                    {
+                      "type": "key scan",
+                      "description": "140 tracked files · 0 hits "
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/invoiceflow/test-e2e/final1/test-results/12-sec-TC-SEC-1-NGINX-ตรวจ-831c7--8080-·-ไม่มีความลับใน-repo/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b9e836c9ef39b3e3619c-370a73da685594ea29da",
+          "file": "12-sec.spec.ts",
+          "line": 24,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-16T07:29:49.148Z",
+    "duration": 352414.908,
+    "expected": 55,
+    "skipped": 2,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

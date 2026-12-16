@@ -30,6 +30,8 @@ AI_API_KEY="$AI_API_KEY" ./bin/render_nginx.py nginx.conf run/nginx.conf
 nginx -p "$PWD" -c run/nginx.conf
 ```
 
+The renderer also replaces `__SERVING_DIR__` with `$HW_RESULTS/serving` (default `~/hw/results/serving`), so `nginx_access.log` and `nginx_error.log` are written straight into the results folder the recorder watches, as the homework requires (never write them elsewhere and copy them in). Keep `HW_RESULTS` the same for every profile so the log stays one continuous file.
+
 Run the same command with `nginx_c1.conf` or `nginx_c2.conf` for those profiles. Set the deployed NGINX `log_format` tag to the assigned tag if this package is reused for a different machine.
 
 ## Runtime compatibility
