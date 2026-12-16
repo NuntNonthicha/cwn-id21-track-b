@@ -93,3 +93,84 @@ python3 $T run /workspace/.agent-team/invoiceflow-20261216-113001/graph.json --r
 python3 $T run ... --resume invoiceflow-20261216-113001 --set "B09.criteria=..." --set "B09.prompt=..." --set "B11.prompt=..." --set B09.timeout=1800
 python3 $D report invoiceflow                             # 12/12 ok · 1,604,288 tokens
 ```
+
+## D3 · ตรวจไขว้ Test Plan ด้วย CLI อีกค่าย
+
+Codex CLI (`cyolo1`) ผ่าน agent-team ใน container `multi-account` · run `20261216-131833-pkwy` · โหนด `D3B` (`cwd` `/workspace/d3/b` มีสำเนา TEST-PLAN · โจทย์ · REQUIREMENTS · USER-STORIES · DESIGN · TEST-DATA · ไม่มี BUGS-SECRET) · ผลดิบ `test/PLAN-REVIEW-raw.md` · agent หลัก (Claude Code) แก้ TEST-PLAN ตามข้อที่รุนแรงสูงแล้วสรุปใน `test/PLAN-REVIEW.md`
+
+````text
+คุณคือผู้ตรวจไขว้ Test Plan (ขั้น D3) ของโจทย์ 3 InvoiceFlow · Test Plan เขียนโดย Claude Code (ค่าย Anthropic) คุณเป็น Codex CLI (ค่าย OpenAI)
+อ่าน /workspace/d3/b/TEST-PLAN.md เทียบกับ /workspace/d3/b/PROBLEM.md (ไฟล์โจทย์ โดยเฉพาะหัวข้อ Test Case ขั้นต่ำ) /workspace/d3/b/REQUIREMENTS.md /workspace/d3/b/USER-STORIES.md /workspace/d3/b/DESIGN.md /workspace/d3/b/TEST-DATA.md
+หาข้อบกพร่องของแผน: Test Case ขั้นต่ำของโจทย์ที่ขาดหรือเจตนาไม่ตรง · ค่าขอบที่ผิดหรือขาด (ต่ำกว่า/เท่ากับ/สูงกว่าเส้น) · ผลที่คาดหวังที่ขัดกับ REQUIREMENTS · FR หรือ BR ที่ไม่มี Test Case · Exit Criteria ที่วัดไม่ได้ · ขั้นตอนที่ทำจริงไม่ได้หรือกำกวม
+เขียนผลเป็นภาษาไทยลงไฟล์ /workspace/d3/b/REVIEW.md เท่านั้น รูปแบบ: ตาราง | # | รุนแรง (สูง/กลาง/ต่ำ) | Test Case หรือหัวข้อ | ปัญหา | หลักฐาน (ไฟล์:บรรทัด) | ข้อเสนอแก้ | แล้วสรุปจำนวนแต่ละระดับ
+"สูง" = ทำให้ Test Case ผ่านทั้งที่เว็บผิด หรือขาด Test Case ขั้นต่ำ/FR/BR · ห้ามแก้ไฟล์อื่น
+````
+
+## D4 · Playwright ทุก Test Case + GIF
+
+ส่งให้ subagent (Claude Code) เขียนและรันในคอนเทนเนอร์ทดสอบ · หลังได้ผล agent หลักแก้เว็บตามข้อที่เป็นเว็บผิด แก้สคริปต์ที่ผิด แล้วรันครบ 2 รอบใหม่ (รายละเอียดใน `test/TEST-REPORT.md`)
+
+````text
+You are implementing and running phase D4 (Playwright end-to-end tests with GIF evidence) for a homework web app called InvoiceFlow. Work carefully and report honestly; a test that you could not make pass must be reported as failing, never faked.
+
+## Where things are
+- The app runs inside a Docker container named `multi-account` (run commands with `docker exec multi-account bash -lc '...'`). It is NOT reachable from the Windows host. Inside the container the app's compose project is at `/workspace/plans/invoiceflow/app` (compose project name `app`; services web, db, nginx, mock-ai-0, mock-ai-1). Web: `http://127.0.0.1:3430` (inside the container). NGINX: `http://127.0.0.1:8080`. NGINX access log: `/workspace/plans/invoiceflow/app/logs/nginx_access.log`. It is already up and healthy (`/api/health` 200). It runs with defaults: AI_MODE=mock, ENABLE_TEST_API=1, TEST_KEY=hw-test-key, BUG_MODE=0, MOCK_DELAY_MS=200, STUDENT_TAG=hw-21b-2ogiw8.
+- Playwright is installed inside the container: `/workspace/e2e` has `@playwright/test@1.66.0` in node_modules; Chromium headless shell is in `/opt/ms-playwright`; `ffmpeg` is installed. Put the test project in `/workspace/plans/invoiceflow/test-e2e/` (you can symlink or reuse `/workspace/e2e/node_modules`).
+- The test plan to implement: host file `D:\chanwanich\cwn-id21\repos\cwn-id21-track-b\hw\test\TEST-PLAN.md` (56 test cases, TC-…, with shared steps in section 3 and exit criteria in section 6). Supporting docs you may read: `hw/docs/DESIGN.md` (section 4 has data-testids and Test API), `hw/docs/TEST-DATA.md`, `hw/docs/REQUIREMENTS.md`, and the app source under `hw/app/` (same code as in the container) for selectors and API paths.
+- All data-testids used in the plan exist in the web code (verified).
+
+## Hard rules
+- DO NOT open or read `hw/docs/BUGS-SECRET.md`, `hw/app/web/lib/__tests__/bugmode.test.mts`, and do not grep for or read code paths handling `BUG_MODE`. The later bug-hunt phase must stay blind. Never set BUG_MODE=1. For TC-BUG-1: implement the spec so it can be run later with a grep, but do not execute the BUG_MODE=1 part; in the report mark it "run in D5 (bug hunt)".
+- TC-ML-1 depends on GPU training results that don't exist yet: implement it, and report it as "not run — waits for phases M/C" (still give it a GIF of the HTML report if it runs and fails for missing files, or note pending).
+- Do not modify the application code under `hw/app/` or in the container's app dir. If the web behaves differently from the plan, the test fails and you classify it. Do not touch git (no commit/push). Do not print or copy any secrets; do not read `.env` files other than the app's `.env.example`.
+- TC-FO-1 may `docker compose stop mock-ai-1` and must always restart it in teardown (`docker compose start mock-ai-1`), even on failure.
+- Tests share one database, so run with `workers: 1`, fully serial; every test starts with RESET as the plan says.
+
+## GIF evidence (graded)
+- Record video for every test (`video: 'on'`, viewport width ~960). Convert each test's video to `evidence/gif/TC-<id>.gif`: 10 fps, width 960 px, each ≤ 3 MB and ≤ 20 seconds, total ≤ 90 MB. If a test runs longer than 20 s, speed the video up (ffmpeg `setpts`) to fit 20 s; reduce colors/palette to stay under 3 MB. For unit-level cases (TC-G5-3, TC-G9-2, TC-ML-1) record a short page visit of the Playwright HTML report for that test, as the plan says.
+- Write a small script that does the conversion and checks size/duration; report the max file size, max duration and total.
+
+## Outputs (write the final versions to the host repo; copy from the container with `docker cp`)
+1. `D:\chanwanich\cwn-id21\repos\cwn-id21-track-b\hw\test\e2e\` — playwright.config, helpers (RESET/PAUSE/RESUME/LOGIN/SUBMIT/WAIT_FINAL…), the test-file generator (64×64 real JPG/PNG, exact-byte PNGs via tEXt chunk, as TEST-DATA §5 says; do not commit huge files — generate at runtime), spec files, the GIF conversion script, and a README with the run command. No node_modules, no test-results, no videos.
+2. `D:\chanwanich\cwn-id21\repos\cwn-id21-track-b\hw\evidence\gif\TC-<id>.gif` — one per test case.
+3. `D:\chanwanich\cwn-id21\repos\cwn-id21-track-b\hw\test\TEST-REPORT.md` in Thai, matching the style of the plan: run date, environment, the exact command, a per-test-case table (id · ★ · result ผ่าน/ไม่ผ่าน/ยังไม่รัน · duration · GIF path · note), totals, then every failure classified as exactly one of เว็บผิด / แผนผิด / สคริปต์ผิด with the evidence (actual vs expected). Then the exit criteria E1–E6 from the plan, each with the measured number and pass/fail. E5 requires running the full suite 2 times in a row and comparing per-test results (flaky count).
+- Fix "สคริปต์ผิด" failures in your own test code before the final two runs; for "แผนผิด" (the plan's expectation contradicts REQUIREMENTS/DESIGN), keep the test asserting the documented requirement and explain; list each plan correction you think is needed.
+
+## Report back to me (final message)
+Pass/fail counts, the list of failing TCs with classification and one-line evidence, which E1–E6 pass, GIF stats (count, max size, max duration, total), the two-run flaky comparison, the exact files you wrote, and anything you were unsure of. Keep it under 600 words.
+````
+
+## D5 · ล่าบั๊ก `BUG_MODE=1`
+
+ไม่มีพรอมต์แยก · agent หลักรัน TC-BUG-1 ของชุด D4 เอง แล้วเปิด `BUGS-SECRET.md` หลังรันเสร็จเพื่อเทียบ
+
+```bash
+cd hw/test/e2e
+RUN_BUGHUNT=1 APP_DIR=<clone>/hw/app REPO_DIR=<clone> E2E_OUT=bughunt npx playwright test --grep TC-BUG-1
+node bug-gif.mjs   # ตารางผลรายข้อ → evidence/gif/TC-BUG-1.gif
+```
+
+## D1 · Test Charter + EXPLORATION ด้วย playwright-cli
+
+Test Charter 5 ใบเขียนโดย agent หลัก (`test/CHARTERS.md`) · การสำรวจส่งให้ subagent (Claude Code) · agent หลักทำซ้ำข้อที่ไม่ตรงด้วย curl ก่อน commit
+
+````text
+Do exploratory testing (homework phase D1) of the InvoiceFlow web app using `playwright-cli`, and write `EXPLORATION.md`. Be honest: record what you actually observed, including "found nothing" when that is the case.
+
+## Setup
+- The app runs inside Docker container `multi-account` (use `docker exec multi-account bash -lc '...'`; with Git Bash on Windows prefix commands with `export MSYS_NO_PATHCONV=1` so `/workspace` paths aren't rewritten). Not reachable from the Windows host. Stack started from a fresh clone at `/workspace/clone-b/hw/app` (compose project `app`). Web `http://127.0.0.1:3430`, NGINX `http://127.0.0.1:8080`, NGINX log `/workspace/clone-b/hw/app/logs/nginx_access.log`. Mock mode, BUG_MODE=0 (do NOT change BUG_MODE or edit `.env`).
+- `playwright-cli` 0.1.26 is installed globally in the container (run `playwright-cli --help` first to learn its commands; it drives a headless Chromium). Test API: `POST /api/test/reset` and `POST /api/test/dispatcher` `{"paused":true|false}` with header `X-Test-Key: hw-test-key`. Accounts staff1, staff2 (units U1/U2), reviewer1, admin1, password `Hw-test-pass`. Mock filenames encode the answer, e.g. `n10000_v700_g10702_m0.jpg` (net/vat/gross in cents, m = missing fields); see `D:\chanwanich\cwn-id21\repos\cwn-id21-track-b\hw\docs\TEST-DATA.md` for how to generate real 64×64 JPG/PNG files; the e2e generator `hw/test/e2e/files.ts` shows how.
+- Read first: `D:\chanwanich\cwn-id21\repos\cwn-id21-track-b\hw\test\CHARTERS.md` (5 charters CH-1…CH-5) and `hw/docs/REQUIREMENTS.md` (rules G1–G12, R1–R4) for the expected behaviour.
+
+## Rules
+- DO NOT open `hw/docs/BUGS-SECRET.md`, `hw/app/web/lib/__tests__/bugmode.test.mts`, `rules.test.mts`, `run.sh` or the header comment of `rules.ts`.
+- Do not modify app code, do not commit/push, do not print secrets.
+- Run charters one at a time; POST reset before each charter. Timebox each charter to ~20 minutes of real exploration. Vary inputs beyond what the formal test plan does (that's the point of exploration): odd filenames, unicode, double-click submit, back button, very long override reasons, concurrent tabs, direct API calls with wrong roles, etc.
+- Save evidence: for each charter keep a few `playwright-cli` snapshots/screenshots and the command log under `/workspace/clone-b/explore/CH-n/` then copy (docker cp) the useful small files (≤ 300 KB each, total ≤ 5 MB, PNG/TXT/MD only) to `D:\chanwanich\cwn-id21\repos\cwn-id21-track-b\hw\test\evidence\exploration\CH-n\`.
+
+## Output: `D:\chanwanich\cwn-id21\repos\cwn-id21-track-b\hw\test\EXPLORATION.md` (Thai)
+Header: date/time UTC, environment, tool (`playwright-cli` version), commit `2e677cc`. Then for EACH charter CH-1…CH-5 a section with: start/end time, what you explored, then a table `| # | สิ่งที่ทำ | ผลที่คาด | ผลที่พบ | สรุป (ตรง / ไม่ตรง / ข้อสังเกต) | หลักฐาน |` — the expected-result column must be written from REQUIREMENTS before you run the step (the grading checks "ผลที่คาดก่อนผลที่พบ"). At least 5 rows per charter. End each charter with "สิ่งที่พบ" (findings, or "ไม่พบปัญหา" with what was covered) and any new test case ideas (`TC-…` proposal) for findings worth automating. Finish with a summary table of all findings with severity (สูง/กลาง/ต่ำ).
+
+## Report back (≤ 400 words)
+Per charter: number of rows, findings with severity, any real defects with the exact repro. Files written. Anything you couldn't do.
+````
