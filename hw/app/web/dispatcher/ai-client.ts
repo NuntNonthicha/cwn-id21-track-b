@@ -57,6 +57,39 @@ export function completionsUrl(baseUrl: string): string {
   return /\/v1$/.test(b) ? `${b}/chat/completions` : `${b}/v1/chat/completions`;
 }
 
+/**
+ * Serving image contract (ai/train/serving-image.json · common.prepare_image_bytes): long edge 1280 px, keep ratio,
+ * each side rounded to a multiple of 32, RGB JPEG quality 90. The trained model saw exactly this size; a full-size
+ * invoice scan is ~8.7k tokens and vLLM (max_model_len 8192) answers 400. Python round() is half-to-even.
+ */
+export const IMAGE_SIZE = 1280;
+const IMAGE_MULTIPLE = 32;
+const JPEG_QUALITY = 90;
+const roundHalfEven = (x: number): number => {
+  const f = Math.floor(x), d = x - f;
+  return d > 0.5 ? f + 1 : d < 0.5 ? f : f % 2 === 0 ? f : f + 1;
+};
+export function targetSize(w: number, h: number, longEdge = IMAGE_SIZE): [number, number] {
+  const s = longEdge / Math.max(w, h);
+  return [Math.max(IMAGE_MULTIPLE, roundHalfEven((w * s) / IMAGE_MULTIPLE) * IMAGE_MULTIPLE),
+          Math.max(IMAGE_MULTIPLE, roundHalfEven((h * s) / IMAGE_MULTIPLE) * IMAGE_MULTIPLE)];
+}
+
+/** Resized JPEG per the contract · bytes sharp cannot decode are sent unchanged (upstream rejects them as before). */
+export async function prepareImage(raw: Buffer): Promise<Buffer> {
+  try {
+    const sharp = (await import('sharp')).default;
+    const img = sharp(raw).rotate();  // EXIF orientation first, like ImageOps.exif_transpose
+    const m = await img.metadata();
+    const [w, h] = (m.orientation ?? 1) >= 5 ? [m.height!, m.width!] : [m.width!, m.height!];
+    const [nw, nh] = targetSize(w, h);
+    return await img.removeAlpha().toColourspace('srgb').resize(nw, nh, { fit: 'fill', kernel: 'cubic' })
+      .jpeg({ quality: JPEG_QUALITY }).toBuffer();
+  } catch {
+    return raw;
+  }
+}
+
 function mimeOf(buf: Uint8Array): string {
   return buf.length >= 4 && buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47 ? 'image/png' : 'image/jpeg';
 }
@@ -94,7 +127,7 @@ export async function callAi(input: AiCallInput, cfg: AiConfig): Promise<AiCallR
   let image: Buffer;
   try {
     const p = path.isAbsolute(input.filePath) ? input.filePath : path.resolve(cfg.uploadDir ?? process.cwd(), input.filePath);
-    image = await readFile(p);
+    image = await prepareImage(await readFile(p));
   } catch (e) {
     return done({ httpStatus: null, upstream: null, requestId: null, bodyText: null, transportError: `cannot read image: ${(e as Error).message}` });
   }
