@@ -1,0 +1,38 @@
+{
+  "tag": "hw-21b-2ogiw8",
+  "base_model": "Qwen/Qwen3-VL-2B-Instruct",
+  "method": "lora",
+  "train_seconds": 1137.5,
+  "wall_seconds_incl_load": 1228.7,
+  "best_epoch": 3.0,
+  "selected_checkpoint": "epoch_3",
+  "val_acc_all_best": 100.0,
+  "val_loss_best": 0.018377,
+  "image_size": 1280,
+  "seed": 1958928984,
+  "files": [
+    {
+      "name": "adapter.tar.gz",
+      "sha256": "da80589a667200d5aafcb7723ece950080b7374291424ba68063f0da3cac5b4c",
+      "bytes": 64414456
+    }
+  ],
+  "seed_source": "sha256(NONCE)[:8]",
+  "serving": {
+    "vllm": "--served-model-name invoiceflow-vlm --enable-lora --max-lora-rank >= 16 --lora-modules invoiceflow=<untarred>/adapter",
+    "models": {
+      "baseline": "invoiceflow-vlm",
+      "trained": "invoiceflow"
+    },
+    "image_size": 1280,
+    "image_contract": "serving-image.json (client resizes with common.prepare_image_bytes before POST)"
+  },
+  "validation": {
+    "n": 50,
+    "baseline_acc_all": 0.0,
+    "trained_acc_all": 100.0,
+    "delta_acc_all": 100.0,
+    "image_size": 1280,
+    "source": "val_predictions.jsonl"
+  }
+}

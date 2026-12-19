@@ -1,0 +1,35 @@
+{
+  "tag": "hw-21b-2ogiw8",
+  "t0_utc": "2026-12-19T21:15:56.185Z",
+  "stop_utc": "2026-12-19T21:16:28.942Z",
+  "scheduled_stop_utc": "2026-12-19T21:16:26.200Z",
+  "restart_utc": "2026-12-19T21:17:32.061Z",
+  "stopped_upstreams": [
+    "127.0.0.1:8002"
+  ],
+  "n_users": 128,
+  "requests_0_30": 620,
+  "requests_30_40": 202,
+  "requests_40_90": 835,
+  "errors_0_30": 1,
+  "errors_30_40": 0,
+  "errors_40_90": 0,
+  "stream_broken_0_30": 0,
+  "stream_broken_30_40": 0,
+  "stream_broken_40_90": 0,
+  "requests": 1657,
+  "nginx_error_log_matches": [
+    "2026/12/19 21:16:26 [error] 21875#21875: *34692 connect() failed (111: Unknown error) while connecting to upstream, client: 127.0.0.1, server: , request: \"POST /v1/chat/completions HTTP/1.1\", upstream: \"http://127.0.0.1:8002/v1/chat/completions\", host: \"127.0.0.1:8080\"",
+    "2026/12/19 21:16:26 [warn] 21875#21875: *34692 upstream server temporarily disabled while connecting to upstream, client: 127.0.0.1, server: , request: \"POST /v1/chat/completions HTTP/1.1\", upstream: \"http://127.0.0.1:8002/v1/chat/completions\", host: \"127.0.0.1:8080\"",
+    "2026/12/19 21:16:38 [error] 21876#21876: *35198 connect() failed (111: Unknown error) while connecting to upstream, client: 127.0.0.1, server: , request: \"POST /v1/chat/completions HTTP/1.1\", upstream: \"http://127.0.0.1:8002/v1/chat/completions\", host: \"127.0.0.1:8080\"",
+    "2026/12/19 21:16:38 [warn] 21876#21876: *35198 upstream server temporarily disabled while connecting to upstream, client: 127.0.0.1, server: , request: \"POST /v1/chat/completions HTTP/1.1\", upstream: \"http://127.0.0.1:8002/v1/chat/completions\", host: \"127.0.0.1:8080\"",
+    "2026/12/19 21:16:57 [error] 21874#21874: *35817 connect() failed (111: Unknown error) while connecting to upstream, client: 127.0.0.1, server: , request: \"POST /v1/chat/completions HTTP/1.1\", upstream: \"http://127.0.0.1:8002/v1/chat/completions\", host: \"127.0.0.1:8080\"",
+    "2026/12/19 21:16:57 [warn] 21874#21874: *35817 upstream server temporarily disabled while connecting to upstream, client: 127.0.0.1, server: , request: \"POST /v1/chat/completions HTTP/1.1\", upstream: \"http://127.0.0.1:8002/v1/chat/completions\", host: \"127.0.0.1:8080\"",
+    "2026/12/19 21:16:58 [error] 21875#21875: *35839 connect() failed (111: Unknown error) while connecting to upstream, client: 127.0.0.1, server: , request: \"POST /v1/chat/completions HTTP/1.1\", upstream: \"http://127.0.0.1:8002/v1/chat/completions\", host: \"127.0.0.1:8080\"",
+    "2026/12/19 21:16:58 [warn] 21875#21875: *35839 upstream server temporarily disabled while connecting to upstream, client: 127.0.0.1, server: , request: \"POST /v1/chat/completions HTTP/1.1\", upstream: \"http://127.0.0.1:8002/v1/chat/completions\", host: \"127.0.0.1:8080\"",
+    "2026/12/19 21:17:28 [error] 21874#21874: *33635 connect() failed (111: Unknown error) while connecting to upstream, client: 127.0.0.1, server: , request: \"POST /v1/chat/completions HTTP/1.1\", upstream: \"http://127.0.0.1:8002/v1/chat/completions\", host: \"172.18.0.1:18081\"",
+    "2026/12/19 21:17:28 [warn] 21874#21874: *33635 upstream server temporarily disabled while connecting to upstream, client: 127.0.0.1, server: , request: \"POST /v1/chat/completions HTTP/1.1\", upstream: \"http://127.0.0.1:8002/v1/chat/completions\", host: \"172.18.0.1:18081\""
+  ],
+  "error_log_time_within_1s": true,
+  "pass": true
+}

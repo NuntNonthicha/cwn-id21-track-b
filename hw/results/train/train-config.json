@@ -1,0 +1,113 @@
+{
+  "tag": "hw-21b-2ogiw8",
+  "base_model": "Qwen/Qwen3-VL-2B-Instruct",
+  "method": "lora",
+  "seed": 1958928984,
+  "epochs": 3,
+  "epochs_planned": 3,
+  "batch_size": 8,
+  "micro_batch_size": 2,
+  "grad_accum_steps": 4,
+  "learning_rate": 0.0002,
+  "lr_schedule": "linear warmup 5 steps + cosine to 10%",
+  "optimizer": "AdamW (wd 0)",
+  "image_size": 1280,
+  "image_resize": "longest edge 1280, each side rounded to multiple of 32, RGB BICUBIC, JPEG q90; 2481x3508 -> 896x1280",
+  "lora_rank": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0.05,
+  "lora_target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "gpus": 1,
+  "gpu_mode": "single GPU (cuda:0), no DDP",
+  "precision": "bf16 base + fp32 LoRA, autocast bf16",
+  "gradient_checkpointing": true,
+  "max_tokens": 256,
+  "temperature": 0,
+  "train_items": 425,
+  "val_items": 50,
+  "steps_per_epoch": 54,
+  "time_budget_minutes": 40.0,
+  "selection_rule": "highest val acc_all, tie -> lower val_loss (validation split only)",
+  "selected_checkpoint": "epoch_3",
+  "dataset": {
+    "repo": "katanaml-org/invoices-donut-data-v1",
+    "revision": "d2cde298e79c94fb05bc320999deb4b7889b0464",
+    "splits_used": [
+      "train",
+      "validation"
+    ]
+  },
+  "versions": {
+    "torch": "2.14.0",
+    "torchvision": "0.29.2",
+    "transformers": "5.25.1",
+    "peft": "0.22.0",
+    "accelerate": "1.16.0",
+    "huggingface_hub": "2.7.0",
+    "tokenizers": "0.23.3",
+    "pillow": "13.0.0"
+  },
+  "device": "NVIDIA GeForce RTX 3090",
+  "disk_free_gb": {
+    "hw_home": 42.1,
+    "hf_cache": 42.1
+  },
+  "smoke": false,
+  "status": "done",
+  "seed_source": "sha256(NONCE)[:8]",
+  "seed_verified_from_nonce": true,
+  "seed_check": "sha256(NONCE)[:8] = 1958928984 == EXPECTED_SEED 1958928984; NONCE prefix == tag hw-21b-2ogiw8",
+  "optimizer_steps": 162,
+  "selected_epoch": 3.0,
+  "selected_val_acc_all": 100.0,
+  "stop_reason": "planned epochs done",
+  "evals": [
+    {
+      "name": "epoch_1",
+      "epoch": 1.0,
+      "step": 54,
+      "val_loss": 0.026683281064033507,
+      "n": 50,
+      "acc_invoice_no": 100.0,
+      "acc_invoice_date": 100.0,
+      "acc_gross": 100.0,
+      "acc_all": 100.0,
+      "correct_all": 50,
+      "seconds": 87.5
+    },
+    {
+      "name": "epoch_2",
+      "epoch": 2.0,
+      "step": 108,
+      "val_loss": 0.02112100401893258,
+      "n": 50,
+      "acc_invoice_no": 100.0,
+      "acc_invoice_date": 100.0,
+      "acc_gross": 100.0,
+      "acc_all": 100.0,
+      "correct_all": 50,
+      "seconds": 88.0
+    },
+    {
+      "name": "epoch_3",
+      "epoch": 3.0,
+      "step": 162,
+      "val_loss": 0.018377117970958354,
+      "n": 50,
+      "acc_invoice_no": 100.0,
+      "acc_invoice_date": 100.0,
+      "acc_gross": 100.0,
+      "acc_all": 100.0,
+      "correct_all": 50,
+      "seconds": 88.3
+    }
+  ]
+}

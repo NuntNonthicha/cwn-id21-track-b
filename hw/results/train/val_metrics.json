@@ -1,0 +1,23 @@
+{
+  "tag": "hw-21b-2ogiw8",
+  "split": "validation",
+  "baseline": {
+    "n": 50,
+    "acc_invoice_no": 0.0,
+    "acc_invoice_date": 0.0,
+    "acc_gross": 0.0,
+    "acc_all": 0.0,
+    "correct_all": 0,
+    "errors": 50
+  },
+  "trained": {
+    "n": 50,
+    "acc_invoice_no": 100.0,
+    "acc_invoice_date": 100.0,
+    "acc_gross": 100.0,
+    "acc_all": 100.0,
+    "correct_all": 50,
+    "errors": 0
+  },
+  "delta_acc_all": 100.0
+}
