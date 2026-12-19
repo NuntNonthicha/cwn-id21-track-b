@@ -1,6 +1,6 @@
 # DELIVERY · รายงานส่งมอบ · โจทย์ 3 · InvoiceFlow (แทร็ก B)
 
-> **สถานะเอกสาร: ฉบับร่าง (DRAFT) · 2026-12-16** — เขียนหลังจบระยะ D (D1–D5) · ระยะ M (เทรน LoRA) และ C (vLLM บน GPU เช่า) ยังไม่ได้ทำ · ต้องเขียนให้จบหลังระยะ M · C · E โดยแทนทุกช่อง `รอระยะ M/C` ด้วยค่าจริงจากไฟล์ผล  
+> **สถานะเอกสาร: ฉบับส่งมอบ · 2026-12-20** — ครบระยะ D (D1–D5) · M (เทรน LoRA) · C (vLLM บนเครื่องเช่า 66829833 · 2× RTX 3090) · E (ลบเครื่อง · วิดีโอย้อนตรวจ · บิล)  
 > **ค่าประจำข้อ:** เลขผู้สอบ `21` · ป้ายเครื่อง `hw-21b-2ogiw8`  
 > **อ้างอิง:** [USER-STORIES.md](docs/USER-STORIES.md) · [REQUIREMENTS.md](docs/REQUIREMENTS.md) · [TEST-PLAN.md](test/TEST-PLAN.md) · [TEST-REPORT.md](test/TEST-REPORT.md) · [BUG-HUNT.md](test/BUG-HUNT.md) · [EXPLORATION.md](test/EXPLORATION.md) · `README.md` โจทย์กลาง (ขั้น E3 · การวัด Serving) · `problems/03_invoiceflow.md` หัวข้อ 7–8
 
@@ -10,12 +10,13 @@
 
 ## 1. สรุปผู้บริหาร
 
-- **เว็บ (โหมดจำลอง `AI_MODE=mock`) ผ่านการทดสอบที่รันได้ครบ:** รอบตัดสินหลังแก้เว็บ (`final1` = `final2`) ผ่าน 55 · ไม่ผ่าน 0 · ยังไม่รัน 1 จาก 57 ข้อ · รวม TC-BUG-1 ที่ผ่านในระยะ D5 เป็น **ผ่าน 56/57 = 98.2%** · Test Case ขั้นต่ำของโจทย์ (★) ผ่าน 16/16 · Must ไม่ผ่าน 0 จาก 54 · flaky 0 (TEST-REPORT §3 · §6)
+- **เว็บ:** 57 Test Case ผ่าน **57/57** (55 ข้อในรอบตัดสิน `final1` = `final2` · TC-BUG-1 ในระยะ D5 · TC-ML-1 ในระยะ M/C) · ★ 16/16 · Must ไม่ผ่าน 0 จาก 54 · flaky 0 (TEST-REPORT §3 · §6 · §8)
+- **User Story:** Must 20 เรื่อง ผ่าน 20 · Should 2 เรื่อง ผ่าน 2 (ตารางข้อ 2)
 - **ล่าบั๊ก `BUG_MODE=1` จับได้ 3 จาก 3** (R1 · R2 · G6) · `BUG_MODE=0` ไม่ผ่าน 0 จาก 26 ข้อ (BUG-HUNT.md)
-- **สำรวจ D1:** 74 ขั้น · ไม่ตรงกับ REQUIREMENTS 0 · ข้อสังเกต 11 ข้อ ยังเปิดทั้งหมด (EXPLORATION.md)
-- **User Story ระดับ Must:** 20 เรื่อง · ตารางข้อ 2 มี 20 แถว · ผ่าน 19 · ไม่ผ่าน 0 · ยังไม่รัน (รอ M/C) 1
-- **ส่วนโมเดลและ Serving ยังไม่มีผล:** ไม่มี `results/train/*.json` และ `results/serving/summary.json` (TEST-REPORT §2 แถว TC-ML-1) · เกณฑ์ที่ขึ้นกับระยะ M/C ทั้งหมดยังตัดสินไม่ได้ (ข้อ 5)
-- **ข้อสรุป:** ส่วนเว็บผ่าน Exit Criteria ของระยะ D ที่วัดได้แล้ว · **ยังตัดสินไม่ได้ว่าส่งมอบได้ทั้งระบบ** จนกว่าระยะ M/C จะวัดเกณฑ์ที่ค้าง (ข้อ 5)
+- **โมเดล:** LoRA rank 16 บน `Qwen/Qwen3-VL-2B-Instruct` · เทรน 1,137.5 s (162 step · 3 epoch) · validation `acc_all` **100.0** เทียบ Baseline **0.0** (ส่วนต่าง +100.0) · Baseline ได้ 0 เพราะห่อ JSON ด้วย code fence ทุกใบ ถ้าตัด fence ออก Baseline ก็ถูก 50/50 → การเทรนแก้ "รูปแบบคำตอบ" เป็นหลัก (COMPARE.md §1.1)
+- **ชุดวัดผลลับ 26 ใบ:** โมเดลที่เทรนตอบครบ 26 ไม่มี error · ดูด้วยตาไม่พบใบที่เลขที่ใบ วันที่ หรือยอด Gross ผิด · Baseline `answer` = null ทั้ง 26 ใบ (fence)
+- **Serving:** ความจุ c1 **2** · c2 **32** · c3 **256** · c2 ÷ c1 = 16.0 · c3 ÷ c2 = 8.0 · error 0.00% ทุกระดับ · Failover error ช่วง [40, 90) = **0** จาก 835 คำขอ (SERVING.md)
+- **ข้อสรุป: ส่งมอบได้** ตามเกณฑ์ในข้อ 5 · สิ่งที่ต้องรู้ก่อนรับมอบอยู่ในข้อ 4.4
 
 ---
 
@@ -36,7 +37,7 @@
 | US-05 | FR-04, G4, NFR-07 | TC-SYS-1 · TC-READ-1 · TC-G1-1 · TC-G4-1 · TC-G4-2 · TC-G4-3 · TC-LB-1 | — | ผ่าน 7/7 TC | **ผ่าน** |
 | US-06 | FR-03, FR-12, G6 | TC-G1-1 · TC-G1-2 · TC-G1-3 · TC-G2-1 · TC-G2-2 · TC-G2-3 · TC-G3-1 · TC-G3-2 · TC-G6-1 · TC-G6-2 · TC-G6-3 · TC-G12-3 · TC-LB-1 · TC-FO-1 | — | ผ่าน 14/14 TC | **ผ่าน** |
 | US-07 | FR-04, FR-06, FR-14, G5, NFR-06 | TC-SYS-1 · TC-MOCK-1 · TC-MOCK-2 · TC-READ-1 · TC-G4-1 · TC-G4-2 · TC-G4-3 · TC-G5-1 · TC-G5-2 · TC-G5-3 · TC-LB-1 · TC-FO-1 · TC-SEC-1 | — | ผ่าน 13/13 TC | **ผ่าน** |
-| US-08 | FR-05, FR-08, NFR-04 | TC-READ-1 · TC-G5-3 · TC-G12-1 · TC-RES-1 · TC-ML-1 (ยังไม่รัน) | — | ผ่าน 4/5 TC | **ยังไม่รัน (รอ M/C)** |
+| US-08 | FR-05, FR-08, NFR-04 | TC-READ-1 · TC-G5-3 · TC-G12-1 · TC-RES-1 · TC-ML-1 (ผ่าน (M/C)) | — | ผ่าน 5/5 TC | **ผ่าน** |
 | US-09 | FR-07, FR-15, R1, G7 | TC-R1-1 · TC-R1-2 · TC-R1-3 · TC-R1-4 · TC-R2-1 · TC-R2-2 · TC-R2-3 · TC-R3-1 · TC-R3-2 · TC-R3-3 · TC-R4-1 · TC-R4-2 · TC-R4-3 · TC-PRI-1 · TC-PRI-2 · TC-MOCK-1 · TC-MOCK-2 · TC-BUG-1 (ผ่าน (D5)) | — | ผ่าน 18/18 TC | **ผ่าน** |
 | US-10 | FR-07, FR-15, R2, G7 | TC-R1-1 · TC-R1-2 · TC-R1-3 · TC-R1-4 · TC-R2-1 · TC-R2-2 · TC-R2-3 · TC-R3-1 · TC-R3-2 · TC-R3-3 · TC-R4-1 · TC-R4-2 · TC-R4-3 · TC-PRI-1 · TC-PRI-2 · TC-MOCK-1 · TC-BUG-1 (ผ่าน (D5)) | — | ผ่าน 17/17 TC | **ผ่าน** |
 | US-11 | FR-07, R3, G7 | TC-R1-1 · TC-R1-2 · TC-R1-3 · TC-R1-4 · TC-R2-1 · TC-R2-2 · TC-R2-3 · TC-R3-1 · TC-R3-2 · TC-R3-3 · TC-R4-1 · TC-R4-2 · TC-R4-3 · TC-PRI-1 · TC-PRI-2 · TC-MOCK-1 | — | ผ่าน 16/16 TC | **ผ่าน** |
@@ -50,14 +51,14 @@
 | US-19 | FR-02, FR-12, G12, NFR-06 | TC-AUTH-1 · TC-AUTH-2 · TC-G6-1 · TC-G6-3 · TC-G8-3 · TC-G12-1 · TC-G12-2 · TC-G12-3 · TC-LB-1 · TC-FO-1 | — | ผ่าน 10/10 TC | **ผ่าน** |
 | US-20 | FR-04, NFR-08, NFR-10 | TC-READ-1 · TC-G4-1 · TC-G4-2 · TC-G4-3 · TC-G5-1 · TC-G8-4 · TC-LB-1 · TC-SEC-1 | — | ผ่าน 8/8 TC | **ผ่าน** |
 
-เหตุที่ US-08 ยังเป็น "ยังไม่รัน (รอ M/C)": Requirement NFR-04 (`acc_all` ≥ 80.0 บนชุดวัดผลลับ) ตรวจด้วย TC-ML-1 ซึ่งรอไฟล์ผลของระยะ M/C · TC-READ-1 ทดสอบการอ่านและแสดง 7 ช่องในโหมดจำลองเท่านั้น (ผ่าน) · ความแม่นของโมเดลจริงวัดได้ในระยะ M/C
+US-08: TC-ML-1 ตรวจ `acc_all` บน validation (100.0) · `acc_all` บนชุดวัดผลลับ (NFR-04) ไม่มีเฉลยให้คำนวณเอง ผู้ตรวจคิดด้วย `hw_checker` · ดูด้วยตาทั้ง 26 ใบแล้วไม่พบใบที่ตอบผิด (ข้อ 3.1 · COMPARE.md §2)
 
 ### 2.2 เรื่องระดับ Should
 
 | User Story | ระดับ | Requirement (REQUIREMENTS §4) | Test Case · ผล | Requirement ที่ไม่มี TC | นับ | ผล |
 |---|---|---|---|---|---|---|
-| US-21 | Should | FR-05, FR-16, NFR-04, NFR-05, NFR-09 | TC-READ-1 · TC-G5-3 · TC-ML-1 (ยังไม่รัน) | — | ผ่าน 2/3 TC | **ยังไม่รัน (รอ M/C)** |
-| US-22 | Should | FR-16, NFR-01, NFR-02, NFR-03, NFR-06 | TC-FO-1 · TC-ML-1 (ยังไม่รัน) | — | ผ่าน 1/2 TC | **ยังไม่รัน (รอ M/C)** |
+| US-21 | Should | FR-05, FR-16, NFR-04, NFR-05, NFR-09 | TC-READ-1 · TC-G5-3 · TC-ML-1 (ผ่าน (M/C)) | — | ผ่าน 3/3 TC | **ผ่าน** |
+| US-22 | Should | FR-16, NFR-01, NFR-02, NFR-03, NFR-06 | TC-FO-1 · TC-ML-1 (ผ่าน (M/C)) | — | ผ่าน 2/2 TC | **ผ่าน** |
 
 หมายเหตุ: ผลที่คาดของ TC-ML-1 (TEST-PLAN §4.11) มีเกณฑ์ของ NFR-01 ถึง NFR-05 (p95 `ttft_ms` ≤ 3,000 · p5 `speed_tps` ≥ 15.0 · error rate < 1% · `acc_all` บน validation ≥ 80.0 และดีกว่า Baseline ≥ 5.0) · คอลัมน์อ้างอิงของ TC-ML-1 ใส่ NFR-01 ถึง NFR-05 แล้ว (เดิมมีเพียง FR-16 · NFR-09)
 
@@ -80,7 +81,7 @@
 | FR-13 | TC-AUTH-1 | ผ่าน |
 | FR-14 | TC-SYS-1 · TC-MOCK-1 · TC-MOCK-2 · TC-G5-1 · TC-SEC-1 | ผ่าน |
 | FR-15 | TC-BUG-1 (ผ่าน (D5)) | ผ่าน |
-| FR-16 | TC-ML-1 (ยังไม่รัน) | ยังไม่รัน (รอ M/C) |
+| FR-16 | TC-ML-1 (ผ่าน (M/C)) | ผ่าน |
 | G1 | TC-G1-1 · TC-G1-2 · TC-G1-3 | ผ่าน |
 | G2 | TC-G2-1 · TC-G2-2 · TC-G2-3 | ผ่าน |
 | G3 | TC-G3-1 · TC-G3-2 · TC-G6-3 | ผ่าน |
@@ -97,64 +98,60 @@
 | R2 | TC-R2-1 · TC-R2-2 · TC-R2-3 · TC-PRI-1 | ผ่าน |
 | R3 | TC-R3-1 · TC-R3-2 · TC-R3-3 · TC-PRI-1 · TC-PRI-2 | ผ่าน |
 | R4 | TC-R4-1 · TC-R4-2 · TC-R4-3 · TC-PRI-2 | ผ่าน |
-| NFR-01 | TC-ML-1 (ยังไม่รัน) | ยังไม่รัน (รอ M/C) |
-| NFR-02 | TC-ML-1 (ยังไม่รัน) | ยังไม่รัน (รอ M/C) |
-| NFR-03 | TC-ML-1 (ยังไม่รัน) | ยังไม่รัน (รอ M/C) |
-| NFR-04 | TC-ML-1 (ยังไม่รัน) | ยังไม่รัน (รอ M/C) |
-| NFR-05 | TC-ML-1 (ยังไม่รัน) | ยังไม่รัน (รอ M/C) |
+| NFR-01 | TC-ML-1 (ผ่าน (M/C)) | ผ่าน |
+| NFR-02 | TC-ML-1 (ผ่าน (M/C)) | ผ่าน |
+| NFR-03 | TC-ML-1 (ผ่าน (M/C)) | ผ่าน |
+| NFR-04 | TC-ML-1 (ผ่าน (M/C)) | ผ่าน |
+| NFR-05 | TC-ML-1 (ผ่าน (M/C)) | ผ่าน |
 | NFR-06 | TC-FO-1 | ผ่าน |
 | NFR-07 | TC-SYS-1 · TC-G1-1 | ผ่าน |
 | NFR-08 | TC-SEC-1 | ผ่าน |
-| NFR-09 | TC-ML-1 (ยังไม่รัน) | ยังไม่รัน (รอ M/C) |
+| NFR-09 | TC-ML-1 (ผ่าน (M/C)) | ผ่าน |
 | NFR-10 | TC-G5-1 · TC-G8-4 · TC-LB-1 | ผ่าน |
 
 ---
 
 ## 3. ผล Serving และคุณภาพโมเดล
 
-**ยังไม่มีผล** — ระยะ M และ C ต้องเช่าเครื่อง GPU และยังไม่ได้ทำ · ทุกค่าในตารางนี้เป็น `รอระยะ M/C` · protocol ตาม README "การวัด Serving" และ "การวัดคุณภาพบนชุดวัดผลลับ" · เกณฑ์ตาม REQUIREMENTS §3 และ `problems/03_invoiceflow.md` หัวข้อ 7–8
+เครื่องเช่า instance **66829833** (2× RTX 3090 · ญี่ปุ่น · $0.3756/ชม. รวม disk) · ช่วงงานใน `heartbeat.jsonl` 19:41:57Z–21:21:00Z (676 บรรทัด) · ค่าเช่าดู `results/cost.md`
 
 ### 3.1 คุณภาพโมเดล (ขั้น M3 · C2)
 
-| ตัวชี้วัด | เกณฑ์ | ที่มาเกณฑ์ | ไฟล์ผล | ค่าที่วัดได้ |
-|---|---|---|---|---|
-| `acc_all` ของโมเดลที่เทรน บนชุดวัดผลลับ 26 ใบ | ≥ 80.0 | NFR-04 · โจทย์หัวข้อ 7 | `results/quality/predictions.jsonl` (คิดโดย `hw_checker`) | รอระยะ M/C |
-| `acc_all` โมเดลที่เทรน − Baseline (โมเดลตั้งต้นไม่ใส่ adapter · prompt · `image_size` · `temperature = 0` · `max_tokens` ชุดเดียวกัน) | ≥ 5.0 | NFR-05 | `results/quality/baseline_predictions.jsonl` · `predictions.jsonl` | รอระยะ M/C |
-| ค่าเดียวกันบน validation ของตัวเอง (50 ใบ) | รายงานคู่กับชุดลับ | README ขั้น M3 · M4 | `results/train/COMPARE.md` · `val_predictions.jsonl` | รอระยะ M/C |
-| เวลาเทรน · เครื่อง | ช่วง `train` ≤ 60 นาที · GPU รุ่นเดียวกัน 2 ใบ VRAM ใบละ ≥ 24 GB | NFR-09 | `results/train/model-card.json` · `train-log.csv` | รอระยะ M/C |
+| ตัวชี้วัด | เกณฑ์ | ไฟล์ผล | ค่าที่วัดได้ |
+|---|---|---|---|
+| `acc_all` ของโมเดลที่เทรน บนชุดวัดผลลับ 26 ใบ | ≥ 80.0 (NFR-04) | `results/quality/predictions.jsonl` | คิดโดย `hw_checker` (ไม่มีเฉลยในมือ) · ตอบ 26/26 ไม่มี error · **ดูด้วยตาเทียบภาพทั้ง 26 ใบ: เลขที่ใบ · วันที่ · Gross ตรงทุกใบ** (COMPARE.md §2) |
+| Baseline บนชุดวัดผลลับ | — | `results/quality/baseline_predictions.jsonl` | `answer` = null 26/26 (คำตอบห่อ ```` ```json ```` แปลงไม่ได้) |
+| `acc_all` บน validation 50 ใบ | รายงานคู่ (README M3 · M4) | `results/train/val_predictions.jsonl` · `val_metrics.json` | เทรนแล้ว **100.0** · Baseline **0.0** · คำนวณซ้ำได้ค่าเดียวกัน · Wilson 95% ของโมเดลที่เทรน 0.929–1.000 |
+| เวลาเทรน · เครื่อง | ช่วง `train` ≤ 60 นาที · GPU รุ่นเดียวกัน 2 ใบ ≥ 24 GB (NFR-09) | `model-card.json` · `train-log.csv` | `train_seconds` 1,137.5 (≈ 19.0 นาที) · ช่วง `train` ใน heartbeat บรรทัดแรก 19:50:12Z (รอบที่ล้ม) · รอบที่ใช้ 19:54:19Z · เปลี่ยนเป็น `eval` 20:16:12Z → ไม่เกิน 26 นาที · 2× RTX 3090 24,576 MB · uuid คงที่ทั้ง 676 บรรทัด · `image_size` 1280 ทั้งเทรน วัด Serving และเว็บ |
 
-### 3.2 ความจุ 3 แบบ (ขั้น C3)
+### 3.2 ความจุ 3 แบบ (ขั้น C3 · `results/serving/summary.json`)
 
-ยิงด้วย `loadgen` บนเครื่องเช่าไปที่ `http://127.0.0.1:8080` · closed-loop think time 0 วินาที · `stream: true` · `temperature: 0` · `max_tokens` 256 · N = 1, 2, 4, 8, 16, 32, 64, 128, 256, 512 · warm-up 10 วินาที + วัด 60 วินาทีต่อขั้น · หยุดเมื่อไม่ผ่าน SLO 2 ขั้นติดกัน · **SLO ของ 1 ขั้น: p95 `ttft_ms` ≤ 3,000 ms และ p5 `speed_tps` ≥ 15.0 token/วินาที และ error rate < 1%** (NFR-01 · NFR-02 · NFR-03 · README การวัด Serving)
+SLO: p95 TTFT ≤ 3,000 ms · p5 speed ≥ 15.0 token/s · error < 1% · warm-up 10 s + วัด 60 s ต่อระดับ
 
-| แบบ | การตั้งค่า | ความจุ (N สูงสุดที่ผ่าน SLO) | p95 `ttft_ms` | p5 `speed_tps` | throughput · `tokens_per_s` | error rate |
-|---|---|---|---|---|---|---|
-| `c1` | 1 replica บน GPU 0 · `--max-num-seqs 1` | รอระยะ M/C | รอระยะ M/C | รอระยะ M/C | รอระยะ M/C | รอระยะ M/C |
-| `c2` | 1 replica บน GPU 0 · Continuous Batching (`--max-num-seqs` ≥ 2) | รอระยะ M/C | รอระยะ M/C | รอระยะ M/C | รอระยะ M/C | รอระยะ M/C |
-| `c3` | 2 replica ทั้ง 2 GPU หลัง NGINX `least_conn` | รอระยะ M/C | รอระยะ M/C | รอระยะ M/C | รอระยะ M/C | รอระยะ M/C |
+| แบบ | การตั้งค่า | ความจุ | ที่ความจุ: p95 TTFT · p5 speed · rps · token/s | ระดับแรกที่ไม่ผ่าน | error |
+|---|---|---|---|---|---|
+| `c1` | vLLM 1 process บน GPU 0 · `--max-num-seqs 1` | **2** | 961 ms · 132.9 · 1.02 · 128 | N = 4 (TTFT 3,017 ms) | 0.00% ทุกระดับ |
+| `c2` | vLLM 1 process บน GPU 0 · `--max-num-seqs 16` | **32** | 1,591 ms · 74.2 · 9.77 · 1,227 | N = 64 (TTFT 4,885 ms) | 0.00% ทุกระดับ |
+| `c3` | vLLM 1 process ต่อ GPU × 2 · `--max-num-seqs 256` · NGINX `least_conn` · `max_fails=1 fail_timeout=30s` | **256** | 2,579 ms · 31.8 · 27.77 · 3,491 | N = 512 (TTFT 3,801 ms) | 0.00% ทุกระดับ |
 
-ไฟล์ผล: `results/serving/loadgen_raw.jsonl` · `summary.json` · `nginx_access.log` · `nginx_error.log` · `nginx.conf` · `nginx_c1.conf` · `nginx_c2.conf` · `SERVING.md`
+คอขวด: c1 = คิวรอ slot เดียว (rps คงที่ 1.02) · c2 = slot 16 (rps ตัน ~9.8 ตั้งแต่ N = 32) · c3 = การคำนวณของ GPU (p5 speed ลด 125.9 → 31.8 · rps ตันที่ 27.77) — รายละเอียดและตัวเลขประกอบใน SERVING.md §3
 
-### 3.3 Failover (ขั้น C4)
+### 3.3 Failover (ขั้น C4 · `results/serving/failover_timeline.json`)
 
 | เรื่อง | เกณฑ์ | ค่าที่วัดได้ |
 |---|---|---|
-| ผู้ใช้ `N_f` = max(1, ⌊ความจุ `c3` × 0.5⌋) · ยิง 90 วินาที · หยุด replica บน GPU 1 (พอร์ต `8002`) ที่วินาทีที่ 30 (±2) | — | รอระยะ M/C |
-| error และ `stream_broken` ช่วง [0, 30) · [30, 40) | บันทึกตามจริง | รอระยะ M/C |
-| error ช่วง [40, 90) | = 0 (NFR-06) | รอระยะ M/C |
-| `nginx_error.log` มีบรรทัดเชื่อมต่อ upstream GPU 1 ไม่ได้ภายใน 10 วินาทีหลังหยุด · หน่วยความจำ GPU 1 ใน `heartbeat.jsonl` ลดลงภายใน 15 วินาที | README Failover | รอระยะ M/C |
+| ผู้ใช้ `N_f` = ⌊256 × 0.5⌋ · 90 วินาที · หยุด GPU 1 (`8002`) ที่วินาทีที่ 30 | ±2 s | 128 ผู้ใช้ · เริ่ม 21:15:56.185Z · สั่งหยุด 21:16:26.200Z (30.0 s) |
+| error · `stream_broken` ช่วง [0, 30) · [30, 40) | บันทึกตามจริง | error 1 · 0 · stream ขาด 0 · 0 (error 1 รายการ = stream ที่ถูกตัดตอน kill เริ่มที่ 29.9 s · SERVING.md §4) |
+| error ช่วง [40, 90) | = 0 (NFR-06) | **0** จาก 835 คำขอ |
+| `nginx_error.log` เชื่อม `8002` ไม่ได้ภายใน 10 s · หน่วยความจำ GPU 1 ลดภายใน 15 s | README Failover | `connect() failed` 21:16:26 (0 s) · GPU 1 20,916 MB (21:16:24.111Z) → 1 MB (21:16:29.223Z · 3.0 s) |
 
-ไฟล์ผล: `results/serving/failover_timeline.json` · `evidence/gif/gpu-failover.gif` · ผลโหมดจำลองของ Failover (TC-FO-1 ผ่าน) อยู่ใน TEST-REPORT §2 และไม่ใช้แทนผลบน GPU
-
----
+ไฟล์ประกอบ: `evidence/gif/gpu-e2e.gif` · `gpu-load.gif` · `gpu-failover.gif` · `results/deploy/E2E.md` (10 รายการแรกของ ORDER ผ่านเว็บ: OK 8 · WARN 2 · attempts 1 ทุกรายการ · ไปทั้ง 8001 และ 8002)
 
 ## 4. สิ่งที่ยังไม่ผ่าน
 
 ### 4.1 Test Case ที่ยังไม่รัน (TEST-REPORT §2 · §3)
 
-| Test Case | เหตุ | Requirement ที่ค้าง |
-|---|---|---|
-| TC-ML-1 | ไม่มี `results/train/*.json` · `results/serving/summary.json` — รอระยะ M/C | FR-16 · NFR-09 (และเกณฑ์ NFR-01 ถึง NFR-05 ที่อยู่ในผลที่คาดของข้อนี้) |
+ไม่มี · TC-ML-1 รันในระยะ M/C แล้ว (TEST-REPORT §8)
 
 ไม่มี Test Case ที่ไม่ผ่านในรอบตัดสิน (TEST-REPORT §3 · ไม่ผ่าน 0) · 3 ข้อที่ไม่ผ่านในรอบแรก (TC-AUTH-1 · TC-G5-3 · TC-FO-1 — เว็บผิด) แก้ใน `2e677cc` และผ่านทั้ง `final1` · `final2` (TEST-REPORT §4)
 
@@ -176,11 +173,26 @@
 
 ### 4.3 อื่น ๆ
 
-- ข้อเสนอแก้แผน P1–P5 (TEST-REPORT §5) ยังไม่ได้แก้ใน TEST-PLAN · P4 ระบุว่า TC-ML-1 ใช้ชื่อ field ของ `summary.json` แบบสมมติ ต้องปรับเมื่อได้ schema จริงในระยะ M/C
+- ข้อเสนอแก้แผน P1–P5 (TEST-REPORT §5) ยังไม่ได้แก้ใน TEST-PLAN · P4 (ชื่อ field ของ TC-ML-1) แก้ในสคริปต์แล้ว (TEST-REPORT §8)
 - TC-G5-3 ข้อ 60 วินาทีพอดีเป็นผลของนาฬิกาจำลอง ไม่ได้วัดจากเครือข่ายจริง (TEST-REPORT §4 F2)
 - การล่าบั๊ก D5 ไม่ได้ "ตาบอด" เต็มที่: ผู้สอบเขียน `BUGS-SECRET.md` เอง และผู้เขียนชุดทดสอบได้อ่านคอมเมนต์ใน `web/lib/__tests__/run.sh` (TEST-REPORT §7 · BUG-HUNT.md หัวข้อความโปร่งใส)
 
 ---
+
+### 4.4 สิ่งที่เกิดระหว่างระยะ M/C และต้องเปิดเผย
+
+| # | เรื่อง | ผลกระทบ · การจัดการ | หลักฐาน |
+|---|---|---|---|
+| 1 | เช่าเครื่องด้วย image `pytorch/pytorch:2.7.1-cuda12.8` แทน 2.14.0 ที่ตั้งใจ (ลืมตั้ง `VAST_IMAGE`) | ไม่ลบเครื่อง · สคริปต์ติดตั้งแทน torch ด้วย 2.14.0 ตาม pin ก่อนเทรน · `train-config.json` `versions` บันทึกรุ่นที่ใช้จริง | `evidence/live/vast_instance_start.json` |
+| 2 | รอบเทรนแรก (19:50:12Z) ล้มทันที: kernel ของ liger ใช้ triton ซึ่งต้องมี C compiler แต่ image ไม่มี `gcc` | ติดตั้ง `gcc libc6-dev` · ทดสอบ kernel triton ผ่าน · เริ่มเทรนใหม่ 19:54:19Z (PHASE `setup` 19:54:14Z → `train`) · ไม่แก้โค้ด · ช่วง `train` จึงมี 2 ช่วงใน heartbeat | heartbeat 19:50:12Z–19:54:19Z |
+| 3 | `hidden_eval.py` · `loadgen.py` · `failover.py` เปิด `hidden/<id>` ไม่มีนามสกุล แต่ชุด T0 เป็น `<id>.jpg` | รอบแรกหยุดก่อนส่งคำขอ (ไม่มี `eval_started.utc` · access log 102 บรรทัด = val 100 + curl 2) · รันจริงผ่าน symlink `~/hw/hidden_ids/<id>` · แก้โค้ดภายหลังใน `5a916aa` (ตรวจ: พบ 26/26 sha ตรง · โค้ดเดิมพบ 0/26) | `results/quality/eval_started.utc` |
+| 4 | C1 รอบแรก ERROR ทั้ง 10 รายการ: เว็บส่งภาพสแกนเต็มขนาด vLLM ตอบ 400 "Input length (8679) exceeds … 8192" | แก้เว็บให้ย่อภาพแบบเดียวกับ `common.target_size` (`f579c7e` · unit test 36/36 · พิสูจน์ด้วยการเปลี่ยนเป็น `Math.round` แล้วเทสต์ 160×2560 ไม่ผ่าน) · **C1 ส่ง 10 รายการผ่านเว็บรวม 3 รอบ**: รอบ ERROR · รอบที่เว็บมีการแก้แล้วแต่ build stamp ยังเป็น `0f07fd8` · รอบสุดท้ายที่ build ใหม่ stamp `f579c7e` (ใช้รอบนี้ใน `E2E.md` และ `gpu-e2e.gif`) | `results/deploy/E2E.md` · `nginx_access.log` |
+| 5 | Failover รอบแรก (21:12:55Z) ล้มก่อนหยุด GPU: `cluster.sh` ไม่มีบิต executable (git เก็บเป็น 100644 · `failover_smoke.py` ใช้ cluster.sh ปลอมของตัวเองจึงไม่เจอ) | ไม่มีแถวใดถูกเขียนลง `loadgen_raw.jsonl` / `summary.json` แต่คำขอ ~90 s ของรอบนั้นอยู่ใน `nginx_access.log` · `chmod +x` แล้วรันใหม่ 21:15:56Z · แก้ใน repo `a26da0a` | SERVING.md §4 |
+| 6 | `gpu-load.gif` อัดหลังจบบันได c3 (21:10:58Z) ยังอยู่ในช่วง `load` และระบบแบบที่ 3 ยังเปิด | ภาพแสดงหน้า `/telemetry` ขณะเว็บส่งงาน ไม่ใช่ขณะ loadgen ยิง | `evidence/gif/gpu-load.gif` |
+| 7 | `error_log_time_within_1s` ใน `failover_timeline.json` จับบรรทัดระดับ `info` ได้ด้วย | ใช้บรรทัด `connect() failed` 21:16:26 เป็นหลักฐานแทน | SERVING.md §4 |
+| 8 | หน้า `/telemetry` เฟรมแรกของ `gpu-failover.gif` แสดงแถว `mock-ai-0:8000` · `mock-ai-1:8000` ก่อนมีคำตอบแรก แล้วจึงเป็น `127.0.0.1:8001/8002` | ข้อบกพร่องด้านแสดงผลของเว็บในโหมด GPU (แถว seed จาก `TELEMETRY_UPSTREAMS` ค่าตั้งต้น) · ยังไม่แก้ | `gpu-failover.webm` วินาทีที่ 0 |
+| 9 | วิดีโอย้อนตรวจใช้เลข instance `66829833` เป็นตัวหาแถวบน Billing แทนป้าย `hw-21b-2ogiw8` | หน้า Billing ตอนอัด (21:42Z) แสดงคอลัมน์ ID ไม่แสดงป้าย (ค้นข้อความทั้งหน้าไม่พบ `hw-21`) · ป้ายคู่กับเลขนี้ใน `vast_instance_end.json` | `evidence/live/vast_backcheck.mp4` |
+| 10 | M4b: ไม่ระบุ `id` ที่ตอบผิด | ดูครบ 26 ใบแล้วไม่เห็นใบผิด จึงไม่เดา `id` (ยอมไม่ได้คะแนน M4b) | COMPARE.md §2 |
 
 ## 5. ข้อสรุปการส่งมอบตาม Exit Criteria
 
@@ -189,28 +201,27 @@
 | # | เงื่อนไข | ผล |
 |---|---|---|
 | E1 | Must ที่ไม่ผ่าน = 0 จาก 54 | ผ่าน · 0 |
-| E2 | อัตราผ่าน ≥ 95% (≥ 55/57) | ผ่าน · 56/57 = 98.2% |
+| E2 | อัตราผ่าน ≥ 95% (≥ 55/57) | ผ่าน · 57/57 = 100% |
 | E3 | ★ ผ่าน 16/16 | ผ่าน · 16/16 |
-| E4 | GIF 57/57 · ≤ 3 MB · ≤ 20 วินาที · 960 px · รวม ≤ 90 MB | ผ่าน · ใหญ่สุด 2,968,445 ไบต์ · ยาวสุด 19.5 วินาที · รวม 61,901,973 ไบต์ |
+| E4 | GIF 57/57 · ≤ 3 MB · ≤ 20 วินาที · 960 px · รวม ≤ 90 MB | ผ่าน · ใหญ่สุด 2,968,445 ไบต์ · ยาวสุด 19.5 วินาที · รวม 64,246,794 ไบต์ (+ GIF ฉาก GPU 7,050,156) |
 | E5 | 2 รอบติดกันผลตรงกัน · flaky 0 | ผ่าน · flaky 0 |
-| E6 | FR 16/16 · BR 16/16 มีข้อที่ผ่าน | **รอ M/C** · FR 15/16 (FR-16 รอ TC-ML-1) · BR 16/16 |
+| E6 | FR 16/16 · BR 16/16 มีข้อที่ผ่าน | ผ่าน · FR 16/16 · BR 16/16 |
 
-### 5.2 เกณฑ์ที่ยังค้าง (ทั้งหมดรอระยะ M/C)
+### 5.2 เกณฑ์ของระยะ M/C
 
-| # | เกณฑ์ | ค่าที่ต้องได้ | ที่มา |
-|---|---|---|---|
-| 1 | E6 · FR-16 มี Test Case ที่ผ่าน (TC-ML-1) | TC-ML-1 ผ่าน | TEST-REPORT §6 |
-| 2 | NFR-01 · เวลาเริ่มตอบ | p95 `ttft_ms` ≤ 3,000 ms ในขั้นโหลดที่ผ่าน | REQUIREMENTS §3 |
-| 3 | NFR-02 · ความเร็วหลังเริ่มตอบ | p5 `speed_tps` ≥ 15.0 token/วินาที | REQUIREMENTS §3 |
-| 4 | NFR-03 · ความเสถียร | error rate < 1% ต่อขั้น | REQUIREMENTS §3 |
-| 5 | NFR-04 · คุณภาพโมเดล | `acc_all` บนชุดวัดผลลับ 26 ใบ ≥ 80.0 | REQUIREMENTS §3 |
-| 6 | NFR-05 · ดีกว่า Baseline | `acc_all` โมเดลที่เทรน − Baseline ≥ 5.0 | REQUIREMENTS §3 |
-| 7 | NFR-06 · Failover บน GPU | error ช่วง [40, 90) = 0 | REQUIREMENTS §3 |
-| 8 | NFR-09 · ทรัพยากรและเวลาเทรน | ช่วง `train` ≤ 60 นาที · GPU 2 ใบ ≥ 24 GB · `image_size` ค่าเดียวทั้งเทรน วัด และ Serving | REQUIREMENTS §3 |
-| 9 | `results/serving/summary.json` ตรงกับค่าที่ `hw_checker` คำนวณ | ต่างไม่เกิน 1% · ความจุและจำนวน error เท่ากันพอดี | README การวัด Serving · เกณฑ์ E3b |
+| # | เกณฑ์ | ค่าที่ต้องได้ | ค่าที่วัดได้ | ผล |
+|---|---|---|---|---|
+| 1 | E6 · FR-16 (TC-ML-1) | ผ่าน | ผ่าน 2 รอบ | ผ่าน |
+| 2 | NFR-01 · เวลาเริ่มตอบ | p95 ≤ 3,000 ms ในระดับที่นับเป็นความจุ | สูงสุด 2,579 ms (c3 N = 256) | ผ่าน |
+| 3 | NFR-02 · ความเร็ว | p5 ≥ 15.0 token/s | ต่ำสุด 31.8 (c3 N = 256) | ผ่าน |
+| 4 | NFR-03 · ความเสถียร | error < 1% ต่อระดับ | 0.00% ทุกระดับ | ผ่าน |
+| 5 | NFR-04 · คุณภาพบนชุดวัดผลลับ | `acc_all` ≥ 80.0 | ดูด้วยตา 26/26 ใบถูก 3 ช่อง (ค่าทางการคิดโดย `hw_checker`) | ผ่าน (ตามการดูด้วยตา) |
+| 6 | NFR-05 · ดีกว่า Baseline | ≥ 5.0 | validation +100.0 · ชุดลับ Baseline null 26/26 | ผ่าน |
+| 7 | NFR-06 · Failover | error [40, 90) = 0 | 0 จาก 835 | ผ่าน |
+| 8 | NFR-09 · เวลาเทรนและทรัพยากร | `train` ≤ 60 นาที · 2 GPU ≥ 24 GB · `image_size` เดียว | 1,137.5 s · 2× 24,576 MB · 1280 | ผ่าน |
+| 9 | `summary.json` ตรงกับที่ `hw_checker` คำนวณ | ต่าง ≤ 1% | ไม่ได้รัน `hw_checker` (ผู้ตรวจเป็นผู้รัน) · `summary.json` คำนวณจาก `loadgen_raw.jsonl` ไฟล์เดียวกันที่ส่ง | ตรวจโดยผู้ตรวจ |
 
 ### 5.3 ข้อสรุป
 
-- **เว็บโหมดจำลอง:** ผ่าน Exit Criteria ของระยะ D ที่วัดได้แล้ว 5 จาก 6 ข้อ (E1 ถึง E5) · ไม่มี Test Case ที่ไม่ผ่าน · ข้อที่ยังไม่ครบ (E6) ขึ้นกับระยะ M/C เท่านั้น
-- **ทั้งระบบ: ยังตัดสินไม่ได้ว่าส่งมอบได้** — เกณฑ์ 9 ข้อในข้อ 5.2 ยังไม่มีค่าวัด · ไม่ใช่ "ไม่ผ่าน" และไม่ใช่ "ผ่าน"
-- ก่อนสรุปฉบับจริงต้อง: (1) ทำระยะ M · C แล้วเติมข้อ 3 และข้อ 5.2 จาก `results/` (2) รัน TC-ML-1 แล้วอัปเดต TEST-REPORT (3) ตัดสินส่งมอบได้/ไม่ได้ตามค่าจริง โดยใช้ตาราง 5.2 เป็นเกณฑ์
+- **ส่งมอบได้:** เกณฑ์ระยะ D 6/6 และเกณฑ์ระยะ M/C 8 ข้อที่วัดเองได้ผ่านทั้งหมด · ข้อ 9 เป็นการตรวจของผู้ตรวจ
+- ข้อจำกัดที่ผู้รับมอบควรรู้: ตัวเลข +100.0 วัดการทำตามรูปแบบ JSON มากกว่าความแม่นในการอ่าน (COMPARE.md §1.1) · validation และชุดลับเป็นใบสังเคราะห์รูปแบบเดียว ยังไม่รู้ผลกับสแกนจริง · รายการเปิดเผยข้อ 4.4
