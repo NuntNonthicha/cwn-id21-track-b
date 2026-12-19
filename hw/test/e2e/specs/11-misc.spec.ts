@@ -105,17 +105,20 @@ test('TC-ML-1 ไฟล์ผลของไปป์ไลน์เทรนส
   expect.soft(read('train/model-card.json').train_seconds).toBeLessThanOrEqual(3600);
   expect.soft(read('train/train-config.json')).toHaveProperty('image_size');
   const card = read('train/model-card.json');
-  expect.soft(card.acc_all, 'acc_all (validation)').toBeGreaterThanOrEqual(80.0);
-  expect.soft(card.acc_all - card.baseline_acc_all, 'acc_all − baseline').toBeGreaterThanOrEqual(5.0);
+  // schema of model-card.json / summary.json as written by train_lora.py and loadgen.py on the GPU box
+  const v = card.validation ?? {};
+  expect.soft(v.trained_acc_all, 'acc_all (validation)').toBeGreaterThanOrEqual(80.0);
+  expect.soft(v.trained_acc_all - v.baseline_acc_all, 'acc_all − baseline').toBeGreaterThanOrEqual(5.0);
   const sum = read('serving/summary.json');
   for (const k of ['c1', 'c2', 'c3', 'failover']) expect.soft(sum, k).toHaveProperty(k);
-  // field names below follow the plan wording; adjust once phases M/C fix the JSON schema
   for (const k of ['c1', 'c2', 'c3']) {
-    const stages = Array.isArray(sum[k]) ? sum[k] : sum[k]?.stages ?? [];
-    for (const st of stages.filter((x: any) => x.pass === true)) {
-      expect.soft(st.ttft_ms_p95, `${k} p95 ttft_ms`).toBeLessThanOrEqual(3000);
-      expect.soft(st.speed_tps_p5, `${k} p5 speed_tps`).toBeGreaterThanOrEqual(15.0);
-      expect.soft(st.error_rate, `${k} error rate`).toBeLessThan(0.01);
+    const levels = sum[k]?.levels ?? [];
+    expect.soft(levels.length, `${k} levels measured`).toBeGreaterThan(0);
+    expect.soft(sum[k]?.capacity, `${k} capacity`).toBeGreaterThanOrEqual(1);
+    for (const st of levels.filter((x: any) => x.pass === true)) {
+      expect.soft(st.ttft_p95_ms, `${k} N=${st.n} p95 ttft_ms`).toBeLessThanOrEqual(3000);
+      expect.soft(st.speed_p5_tps, `${k} N=${st.n} p5 speed_tps`).toBeGreaterThanOrEqual(15.0);
+      expect.soft(st.error_rate_pct, `${k} N=${st.n} error rate %`).toBeLessThan(1);
     }
   }
   expect.soft(sum.failover?.errors_40_90, 'failover errors in [40, 90)').toBe(0);
