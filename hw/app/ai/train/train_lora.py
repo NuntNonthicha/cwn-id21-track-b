@@ -431,6 +431,9 @@ def main() -> None:
     from transformers import AutoModelForImageTextToText, AutoProcessor
 
     seed_everything(seed)
+    if not torch.cuda.is_available() and os.environ.get("ALLOW_CPU") != "1":
+        # never fall back to CPU silently: on the rented box that burns the budget and fails K4
+        raise SystemExit("no CUDA GPU visible (torch.cuda.is_available() is False) - fix torch/driver, or ALLOW_CPU=1")
     device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
     if device.type == "cuda":
         torch.backends.cuda.matmul.allow_tf32 = True
