@@ -96,6 +96,15 @@ def order_ids(nonce: str, ids: list[str]) -> list[str]:
     return sorted(ids, key=lambda i: hashlib.sha256(f"{nonce}:{i}".encode()).hexdigest())
 
 
+def hidden_input(folder, ident: str) -> Path:
+    """The T0 zip names files <id>.jpg while manifest.csv lists bare ids: accept both."""
+    folder = Path(folder).expanduser()
+    for name in (ident, ident + ".jpg", ident + ".jpeg", ident + ".png"):
+        if (folder / name).is_file():
+            return folder / name
+    return folder / ident
+
+
 # --------------------------------------------------------------------------- time
 def utc_now_iso() -> str:
     now = _dt.datetime.now(_dt.timezone.utc)

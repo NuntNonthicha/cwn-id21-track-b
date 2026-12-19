@@ -55,7 +55,7 @@ def main():
     if C.seed_from_nonce(nonce)!=C.EXPECTED_SEED: raise SystemExit("NONCE does not match expected seed")
     ordered=C.order_ids(nonce,list(manifest_map)); items=[]
     for ident in ordered:
-        p=hidden/ident
+        p=C.hidden_input(hidden,ident)
         if not p.is_file(): raise SystemExit(f"missing hidden input {p}")
         if hashlib.sha256(p.read_bytes()).hexdigest()!=manifest_map[ident]: raise SystemExit(f"sha256 mismatch for {ident}")
         items.append((ident,p.read_bytes()))

@@ -16,7 +16,7 @@ def load_items(folder,manifest,nonce):
     p=Path(manifest).expanduser() if manifest else Path(folder).expanduser()/"manifest.csv"
     with p.open(newline="",encoding="utf-8-sig") as f: rows=list(csv.DictReader(f))
     ids=C.order_ids(nonce,[r["id"].strip() for r in rows])
-    return [(i,Path(folder).expanduser()/i) for i in ids]
+    return [(i,C.hidden_input(folder,i)) for i in ids]
 def one_request(args, item_id, path, config,n,run,user,level_start,client_start):
     start=None; rid=ups=None; status=0; first=None; end=None; ntok=0; broken=False; error=None; started=False; done=False
     try:
